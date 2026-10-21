@@ -1,0 +1,53 @@
+import { AuthHeader } from "@/components/auth-header";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Field } from "@/components/ui/field";
+
+/** Sign In screen — pure presentational UI (no API / auth logic). */
+export function SignInForm() {
+  return (
+    <div className="mx-auto min-h-screen w-full max-w-[390px] bg-[#f4f8f5] text-[#14291c]">
+      <AuthHeader
+        title="স্বাগতম"
+        subtitle="সঞ্চয়-এ আপনার অ্যাকাউন্টে লগইন করুন"
+      />
+
+      <Card className="-mt-12 mx-5">
+        <form noValidate>
+          <Field
+            className="mt-1.5"
+            label="ইমেইল"
+            type="email"
+            name="email"
+            autoComplete="email"
+            inputMode="email"
+            placeholder="name@example.com"
+          />
+          <Field
+            className="mt-4"
+            label="পাসওয়ার্ড"
+            type="password"
+            name="password"
+            autoComplete="current-password"
+            placeholder="••••••••"
+          />
+
+          <div className="mt-1 flex justify-end">
+            <span className="p-2 text-[14px] font-semibold text-[#0b8a45]">
+              পাসওয়ার্ড ভুলে গেছেন?
+            </span>
+          </div>
+
+          <Button type="button" size="lg" fullWidth className="mt-[22px]">
+            লগইন করুন
+          </Button>
+        </form>
+      </Card>
+
+      <p className="mt-[22px] mb-8 px-5 text-center text-[15px] text-[#44574b]">
+        অ্যাকাউন্ট নেই?{" "}
+        <span className="font-bold text-[#0b8a45]">সাইন আপ করুন</span>
+      </p>
+    </div>
+  );
+}

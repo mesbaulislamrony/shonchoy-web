@@ -23,7 +23,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "font-hind-siliguri rounded font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none";
+    "font-hind-siliguri rounded-[14px] font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none";
   const variants: Record<string, string> = {
     primary: `bg-[#0b8a45] text-white`,
     secondary: `bg-white border border-[#d5e0d9] text-[#14291c]`,
@@ -64,7 +64,7 @@ export function Button({
               d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
             ></path>
           </svg>
-          লোড होছে...
+          লোড হচ্ছে...
         </span>
       ) : (
         children
