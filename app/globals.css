@@ -28,7 +28,7 @@
 
   --shadow-card: 0 2px 12px rgba(10, 60, 30, 0.08);
 
-  --font-sans: "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-hind-siliguri), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {

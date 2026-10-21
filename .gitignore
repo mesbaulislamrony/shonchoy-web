@@ -2,7 +2,7 @@
 
 # dependencies
 /node_modules
-/rules
+/docs
 /.pnp
 .pnp.*
 .yarn/*
