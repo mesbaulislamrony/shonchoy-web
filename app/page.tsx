@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SignInForm } from "./login/sign-in-form";
+import { SignInForm } from "./signin/sign-in-form";
 
 export const metadata: Metadata = {
   title: "লগইন — সঞ্চয়",
