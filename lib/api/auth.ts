@@ -1,4 +1,4 @@
-import { request, type AuthResponse } from "./api";
+import { request, type AuthResponse } from "../api";
 
 /* ─────────────────────────────────────────────────────────────────
    3.1 Auth

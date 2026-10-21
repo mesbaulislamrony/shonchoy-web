@@ -3,7 +3,7 @@ import {
   type MutationResponse,
   type PaginatedResponse,
   paginationParams,
-} from "./api";
+} from "../api";
 
 /* ─────────────────────────────────────────────────────────────────
    3.6 Transactions

@@ -4,7 +4,7 @@ import {
   type MutationResponse,
   type PaginatedResponse,
   paginationParams,
-} from "./api";
+} from "../api";
 
 /* ─────────────────────────────────────────────────────────────────
    3.4 Wallets

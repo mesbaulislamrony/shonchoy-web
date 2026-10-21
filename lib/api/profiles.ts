@@ -1,4 +1,4 @@
-import { request, type DataResponse, type MutationResponse } from "./api";
+import { request, type DataResponse, type MutationResponse } from "../api";
 
 /* ─────────────────────────────────────────────────────────────────
    3.3 Profiles
