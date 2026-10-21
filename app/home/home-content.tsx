@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { BottomNav } from "@/components/bottom-nav";
+import { ROUTES } from "@/lib/routes";
 
 /** Home screen — pure presentational UI (no API / data logic). */
 export function HomeContent() {
@@ -43,24 +45,24 @@ export function HomeContent() {
       </div>
 
       <div className="mx-4 mt-3.5 flex gap-2.5">
-        <button type="button" className="flex min-h-[76px] flex-1 flex-col items-center justify-center gap-1.5 rounded-[16px] border-0 bg-white px-1 text-[14px] font-semibold text-[#14291c] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+        <Link href={ROUTES.deposit} className="flex min-h-[76px] flex-1 flex-col items-center justify-center gap-1.5 rounded-[16px] border-0 bg-white px-1 text-[14px] font-semibold text-[#14291c] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b8a45" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 4v14M12 18l-5-5M12 18l5-5" />
           </svg>
           টাকা জমা
-        </button>
-        <button type="button" className="flex min-h-[76px] flex-1 flex-col items-center justify-center gap-1.5 rounded-[16px] border-0 bg-white px-1 text-[14px] font-semibold text-[#14291c] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+        </Link>
+        <Link href={ROUTES.withdraw} className="flex min-h-[76px] flex-1 flex-col items-center justify-center gap-1.5 rounded-[16px] border-0 bg-white px-1 text-[14px] font-semibold text-[#14291c] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b8a45" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 20V6M12 6l-5 5M12 6l5 5" />
           </svg>
           টাকা তুলুন
-        </button>
-        <button type="button" className="flex min-h-[76px] flex-1 flex-col items-center justify-center gap-1.5 rounded-[16px] border-0 bg-white px-1 text-[14px] font-semibold text-[#14291c] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+        </Link>
+        <Link href={ROUTES.transfer} className="flex min-h-[76px] flex-1 flex-col items-center justify-center gap-1.5 rounded-[16px] border-0 bg-white px-1 text-[14px] font-semibold text-[#14291c] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b8a45" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 8h14M18 8l-4-4M18 8l-4 4M20 16H6M6 16l4-4M6 16l4 4" />
           </svg>
           ট্রান্সফার
-        </button>
+        </Link>
       </div>
 
       <div className="mx-4 mt-[22px] rounded-[20px] bg-white p-[18px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
@@ -153,7 +155,7 @@ export function HomeContent() {
         </div>
       </div>
 
-      <BottomNav active="home" />
+      <BottomNav />
     </div>
   );
 }

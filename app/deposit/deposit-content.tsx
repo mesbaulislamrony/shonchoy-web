@@ -1,6 +1,9 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
+import { ROUTES } from "@/lib/routes";
 
 const WALLETS = [
   { name: "বিকাশ", balance: "২৮,৪০০" },
@@ -21,25 +24,7 @@ export function DepositContent() {
     <div className="relative mx-auto min-h-screen w-full max-w-[390px] overflow-hidden bg-[#f4f8f5] text-[#14291c]">
       <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="পিছনে যান"
-            className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]"
-          >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
-          </button>
+          <BackLink href={ROUTES.home} />
           <span className="flex-1 text-[20px] font-bold">টাকা জমা দিন</span>
         </div>
         <div className="mt-[14px] text-[14px] opacity-95">
@@ -157,12 +142,12 @@ export function DepositContent() {
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
-        <button
-          type="button"
+        <Link
+          href={ROUTES.home}
           className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white"
         >
           টাকা জমা দিন
-        </button>
+        </Link>
       </div>
     </div>
   );

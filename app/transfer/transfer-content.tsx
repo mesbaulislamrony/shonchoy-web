@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { BackLink } from "@/components/BackLink";
+import { ROUTES } from "@/lib/routes";
 
 const QUICK_AMOUNTS = ["১,০০০", "২,৫০০", "৫,০০০", "সব টাকা"];
 const TO_WALLETS = [
@@ -17,25 +19,7 @@ export function WalletTransferContent() {
     <div className="relative mx-auto min-h-screen w-full max-w-[390px] overflow-hidden bg-[#f4f8f5] text-[#14291c]">
       <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="পিছনে যান"
-            className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]"
-          >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
-          </button>
+          <BackLink href={ROUTES.home} />
           <span className="flex-1 text-[20px] font-bold">ওয়ালেট ট্রান্সফার</span>
         </div>
         <div className="mt-[14px] text-[14px] opacity-95">

@@ -49,10 +49,7 @@ export function SignUpForm() {
       </Card>
 
       <p className="mt-[22px] mb-8 px-5 text-center text-[15px] text-[#44574b]">
-        আগে থেকেই অ্যাকাউন্ট আছে?{" "}
-        <Link href="/login" className="font-bold text-[#0b8a45]">
-          লগইন করুন
-        </Link>
+        আগে থেকেই অ্যাকাউন্ট আছে? <Link href="/" className="font-bold text-[#0b8a45]">ফিরে যান</Link>
       </p>
     </div>
   );

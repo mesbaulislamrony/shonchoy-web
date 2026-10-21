@@ -201,7 +201,7 @@ export function ProfileContent() {
         </button>
       </div>
 
-      <BottomNav active="profile" />
+      <BottomNav />
     </div>
   );
 }

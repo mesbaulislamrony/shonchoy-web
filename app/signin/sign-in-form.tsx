@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AuthHeader } from "@/components/auth-header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -45,8 +46,7 @@ export function SignInForm() {
       </Card>
 
       <p className="mt-[22px] mb-8 px-5 text-center text-[15px] text-[#44574b]">
-        অ্যাকাউন্ট নেই?{" "}
-        <span className="font-bold text-[#0b8a45]">সাইন আপ করুন</span>
+        অ্যাকাউন্ট নেই? <Link href="/signup" className="font-bold text-[#0b8a45]">সাইন আপ করুন</Link>
       </p>
     </div>
   );
