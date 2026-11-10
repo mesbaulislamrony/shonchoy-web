@@ -10,14 +10,17 @@ const hindSiliguri = Hind_Siliguri({
 });
 
 export const metadata: Metadata = {
-  title: "সঞ্চয় — Wallet & Expense Manager",
-  description: "Uttorpoorbo Bangla — Wallet, expense, budget and bokeya manager.",
+  title: "সঞ্চয়",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="bn" className={`${hindSiliguri.variable} h-full antialiased`}>
-      <body className="min-h-full">{children}</body>
+      <body className={`${hindSiliguri.variable} antialiased`}>{children}</body>
     </html>
   );
 }
