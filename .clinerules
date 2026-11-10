@@ -1,0 +1,12 @@
+PROJECT RULES (apply to every task)
+- Stack: Next.js App Router, TypeScript, Tailwind CSS. Mobile-first, content centered, max width 390px.
+- UI ONLY. Do NOT add: API calls, fetch, Supabase, auth logic, env vars, server actions, form submission, loading/error states, mock data files, demo pages, or new dependencies.
+- Hard-code the Bangla text and numbers exactly as in the reference HTML in design/. Do not translate or change numbers.
+- Reference HTML in design/ already uses Tailwind classes. Convert 1:1: class -> className, close void tags (<input />), SVG attributes to camelCase (stroke-width -> strokeWidth). Do NOT change colors, spacing, radius, font sizes or text.
+- Reuse components from components/ui. If the same markup appears twice, extract it into a component. Do not duplicate.
+- Pages are Server Components. Add "use client" only to small components that need useState or usePathname.
+- Navigation: use next/link and ROUTES from lib/routes.ts. A "submit/save" button is just a Link to the next screen. Never use href="#".
+- Local useState is allowed only for visual toggles (selected chip, segmented tab, switch).
+- Touch only the files named in the task.
+- Icon-only buttons need a Bangla aria-label. Touch targets are at least 44px.
+- When done: run `npm run build` and `npm run lint`, fix errors, then list the files you changed.
