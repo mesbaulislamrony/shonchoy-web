@@ -8,6 +8,9 @@ type PasswordFieldProps = {
   placeholder?: string;
   value?: string;
   locked?: boolean;
+  className?: string;
+  name?: string;
+  autoComplete?: string;
 };
 
 /** Field with eye toggle (design/add-wallet.html). */

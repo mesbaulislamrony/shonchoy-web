@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { AuthHeader } from "@/components/auth-header";
-import { Button } from "@/components/ui/button";
+import { ROUTES } from "@/lib/routes";
+import { AuthHeader } from "@/components/ui/AuthHeader";
 import { Card } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
+import { PasswordField } from "@/components/ui/PasswordField";
 
 /** Sign Up screen — pure presentational UI (no API / auth logic). */
 export function SignUpForm() {
@@ -32,25 +33,28 @@ export function SignUpForm() {
             inputMode="email"
             placeholder="name@example.com"
           />
-          <Field
+          <PasswordField
             className="mt-4"
             label="পাসওয়ার্ড"
-            type="password"
             name="password"
             autoComplete="new-password"
             placeholder="••••••••"
           />
           <p className="mt-2 text-[12px] text-[#5d6f64]">কমপক্ষে ৬টি অক্ষর দিন</p>
-
-          <Button type="button" size="lg" fullWidth className="mt-[22px]">
-            সাইন আপ করুন
-          </Button>
         </form>
-      </Card>
 
-      <p className="mt-[22px] mb-8 px-5 text-center text-[15px] text-[#44574b]">
-        আগে থেকেই অ্যাকাউন্ট আছে? <Link href="/" className="font-bold text-[#0b8a45]">ফিরে যান</Link>
-      </p>
+        <div className="mt-5 flex flex-col items-center justify-center gap-3 pb-[18px]">
+          <Link
+            href={ROUTES.home}
+            className="w-full rounded-[14px] bg-[#0b8a45] px-[18px] py-[14px] text-center text-[16px] font-[600] text-white transition-colors hover:bg-[#0a6e38]"
+          >
+            সাইন আপ করুন
+          </Link>
+          <p className="text-center text-[12px] text-[#5d6f64]">
+            পাসওয়ার্থ ভুলে গেছেন?
+          </p>
+        </div>
+      </Card>
     </div>
   );
 }

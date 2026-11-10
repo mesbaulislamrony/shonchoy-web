@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { ROUTES } from "@/lib/routes";
 import { AuthHeader } from "@/components/auth-header";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 
@@ -39,9 +39,12 @@ export function SignInForm() {
             </span>
           </div>
 
-          <Button type="button" size="lg" fullWidth className="mt-[22px]">
+          <Link
+            href={ROUTES.home}
+            className="w-full rounded-[14px] bg-[#0b8a45] px-[18px] py-[14px] text-center text-[16px] font-[600] text-white transition-colors hover:bg-[#0a6e38]"
+          >
             লগইন করুন
-          </Button>
+          </Link>
         </form>
       </Card>
 
