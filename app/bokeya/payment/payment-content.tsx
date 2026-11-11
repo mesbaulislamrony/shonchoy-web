@@ -116,7 +116,7 @@ export function PaymentContent() {
           পরিশোধের পর বাকি থাকবে ৪,২০০ টাকা
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 px-5 pb-5 pt-3 bg-[linear-gradient(to_top,#fff_75%,rgba(255,255,255,0))]">
+        <div className="px-5 pb-5 pt-3 bg-[linear-gradient(to_top,#fff_75%,rgba(255,255,255,0))]">
           <button
             type="button"
             className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#c2334d] text-[18px] font-semibold text-white"

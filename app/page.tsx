@@ -1,5 +1,10 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { LoginForm } from "./login/login-form";
 
-export default function Home() {
-  redirect("/login");
+export const metadata: Metadata = {
+  title: "সাইন ইন — সঞ্চয়",
+};
+
+export default function LoginPage() {
+  return <LoginForm />;
 }

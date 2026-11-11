@@ -115,7 +115,7 @@ export function ChangePasswordContent() {
         </div>
       </Card>
 
-      <div className="absolute bottom-0 left-0 right-0 px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
+      <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
         <Button type="button" size="lg" fullWidth>
           পাসওয়ার্ড পরিবর্তন করুন
         </Button>
