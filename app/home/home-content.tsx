@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { BottomNav } from "@/components/bottom-nav";
 import { ROUTES } from "@/lib/routes";
 
 /** Home screen — pure presentational UI (no API / data logic). */
 export function HomeContent() {
   return (
-    <div className="relative mx-auto min-h-screen w-full max-w-[390px] bg-[#f4f8f5] pb-[72px] text-[#14291c]">
+    <>
       <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-[26px] pb-[92px] text-white">
         <div className="flex items-start justify-between">
           <div>
@@ -159,9 +158,7 @@ export function HomeContent() {
           <div className="mt-0.5 text-[12px] text-[#44574b]">নগদ • ১৫ অক্টোবর ২০২৬, ১১:২০ AM</div>
         </div>
       </div>
-
-      <BottomNav />
-    </div>
+    </>
   );
 }
 
