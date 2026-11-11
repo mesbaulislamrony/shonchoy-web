@@ -14,7 +14,7 @@ const ITEMS: { key: NavKey; label: string; href: string }[] = [
 ];
 
 /** A tab is active on its own route and on any nested route below it
- *  (e.g. /expenses/create still highlights খরচ). */
+ *  (e.g. /expense/create still highlights খরচ). */
 function isActiveRoute(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
