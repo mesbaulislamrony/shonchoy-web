@@ -12,17 +12,17 @@ export function HomeContent() {
             <div className="text-[15px] font-medium opacity-95">মোট ব্যালেন্স</div>
             <div className="text-[40px] font-bold leading-[1.2]">৬৩,৪৫০ টাকা</div>
           </div>
-          <button
-            type="button"
-            aria-label="নোটিফিকেশন"
-            className="relative flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]"
-          >
+          <Link
+          href={ROUTES.notifications}
+          aria-label="নোটিফিকেশন"
+          className="relative flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]"
+        >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
               <path d="M10 21a2 2 0 0 0 4 0" />
             </svg>
             <span className="absolute top-[10px] right-[11px] h-[9px] w-[9px] rounded-full border-2 border-[#0b8a45] bg-[#ffd24a]" />
-          </button>
+          </Link>
         </div>
       </header>
 
@@ -117,7 +117,12 @@ export function HomeContent() {
             </div>
           </div>
         </div>
-        <div className="mt-3 text-center text-[14px] font-semibold text-[#0b8a45]">সব বিষয় দেখুন ›</div>
+        <div className="mt-3 text-center text-[14px] font-semibold text-[#0b8a45]">
+          <Link href={ROUTES.expense} className="flex min-h-[76px] flex-1 flex-col items-center justify-center gap-1.5 rounded-[16px] border-0 bg-white px-1 text-[14px] font-semibold text-[#14291c] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b8a45" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 4v14M12 18l-5-5M12 18l5-5" />
+            </svg>
+         Bsbd</Link>'''সব বিষয় দেখুন ›</div>
       </div>
 
       <div className="mx-4 mt-[22px]">
