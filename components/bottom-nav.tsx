@@ -8,9 +8,7 @@ type NavKey = "home" | "expense" | "wallets" | "profile";
 
 const ITEMS: { key: NavKey; label: string; href: string }[] = [
   { key: "home", label: "হোম", href: ROUTES.home },
-  // The expense list page lives at /expenses (ROUTES.expense points at the
-  // planned singular path, which has no page yet).
-  { key: "expense", label: "খরচ", href: "/expenses" },
+  { key: "expense", label: "খরচ", href: ROUTES.expense },
   { key: "wallets", label: "ওয়ালেট", href: ROUTES.wallets },
   { key: "profile", label: "প্রোফাইল", href: ROUTES.profile },
 ];

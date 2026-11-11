@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { ROUTES } from "@/lib/routes";
 
 type BackLinkProps = {
-  href?: string;
+  href: string;
   className?: string;
 };
 
 /** 44×44 translucent back button: next/link with Bangla aria-label. */
-export function BackLink({ href = ROUTES.home, className }: BackLinkProps) {
+export function BackLink({ href, className }: BackLinkProps) {
   return (
     <Link
       href={href}
