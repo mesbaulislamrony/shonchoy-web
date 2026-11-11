@@ -4,8 +4,8 @@ import { AuthHeader } from "@/components/auth-header";
 import { Card } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 
-/** Sign In screen — pure presentational UI (no API / auth logic). */
-export function SignInForm() {
+/** Login screen — pure presentational UI (no API / auth logic). */
+export function LoginForm() {
   return (
     <div className="mx-auto min-h-screen w-full max-w-[390px] bg-[#f4f8f5] text-[#14291c]">
       <AuthHeader
@@ -38,19 +38,19 @@ export function SignInForm() {
               পাসওয়ার্ড ভুলে গেছেন?
             </span>
           </div>
-
+        </form>
+        <div className="mt-5 flex flex-col items-center justify-center gap-3 pb-[18px]">
           <Link
             href={ROUTES.home}
             className="w-full rounded-[14px] bg-[#0b8a45] px-[18px] py-[14px] text-center text-[16px] font-[600] text-white transition-colors hover:bg-[#0a6e38]"
           >
             লগইন করুন
           </Link>
-        </form>
+          <p className="px-5 text-center text-[15px] text-[#44574b]">
+            অ্যাকাউন্ট নেই? <Link href={ROUTES.signup} className="font-bold text-[#0b8a45]">সাইন আপ করুন</Link>
+          </p>
+        </div>
       </Card>
-
-      <p className="mt-[22px] mb-8 px-5 text-center text-[15px] text-[#44574b]">
-        অ্যাকাউন্ট নেই? <Link href="/signup" className="font-bold text-[#0b8a45]">সাইন আপ করুন</Link>
-      </p>
     </div>
   );
 }

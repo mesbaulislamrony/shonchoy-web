@@ -50,8 +50,9 @@ export function SignUpForm() {
           >
             সাইন আপ করুন
           </Link>
-          <p className="text-center text-[12px] text-[#5d6f64]">
-            পাসওয়ার্থ ভুলে গেছেন?
+
+          <p className="px-5 text-center text-[15px] text-[#44574b]">
+            অ্যাকাউন্ট আছে? <Link href={ROUTES.login} className="font-bold text-[#0b8a45]">লগইন করুন</Link>
           </p>
         </div>
       </Card>

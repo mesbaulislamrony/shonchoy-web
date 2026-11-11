@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { SignInForm } from "./sign-in-form";
+import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = {
   title: "সাইন ইন — সঞ্চয়",
 };
 
-export default function SignInPage() {
-  return <SignInForm />;
+export default function LoginPage() {
+  return <LoginForm />;
 }
