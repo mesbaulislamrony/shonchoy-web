@@ -1,6 +1,8 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
+import { ROUTES } from '@/lib/routes';
 
 export function ProfileContent() {
   const [notifications, setNotifications] = React.useState(true);
@@ -16,8 +18,7 @@ export function ProfileContent() {
             <div className="text-[22px] font-bold">রাফি আহমেদ</div>
             <div className="text-[14px] opacity-95">rafi@example.com</div>
           </div>
-          <button
-            type="button"
+          <Link href={ROUTES.profileEdit}
             aria-label="প্রোফাইল সম্পাদনা"
             className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]">
             <svg
@@ -32,7 +33,7 @@ export function ProfileContent() {
               aria-hidden="true">
               <path d="M4 20h4L19 9l-4-4L4 16v4z" />
             </svg>
-          </button>
+          </Link>
         </div>
       </header>
 
@@ -57,7 +58,11 @@ export function ProfileContent() {
           <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#fde7ee] text-[16px] font-bold text-[#d12053]">
             ও
           </div>
-          <div className="flex-1 text-[15px] font-medium">আমার ওয়ালেট</div>
+          <div className="flex-1 text-[15px] font-medium">
+              <Link href={ROUTES.wallets} className="hover:underline">
+                আমার ওয়ালেট
+              </Link>
+            </div>
           <span className="text-[13px] text-[#44574b]">৪টি</span>
           <svg
             width="18"
@@ -76,7 +81,11 @@ export function ProfileContent() {
           <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#e3f4e9] text-[16px] font-bold text-[#0b8a45]">
             খ
           </div>
-          <div className="flex-1 text-[15px] font-bold">খরচের বিষয়</div>
+          <div className="flex-1 text-[15px] font-bold">
+              <Link href={ROUTES.expense} className="hover:underline">
+                খরচের বিষয়
+              </Link>
+            </div>
           <span className="text-[13px] text-[#44574b]">৮টি</span>
           <svg
             width="18"
@@ -95,7 +104,11 @@ export function ProfileContent() {
           <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#fdeedd] text-[16px] font-bold text-[#c25f00]">
             ব
           </div>
-          <div className="flex-1 text-[15px] font-medium">মাসিক বাজেট</div>
+          <div className="flex-1 text-[15px] font-medium">
+              <Link href={ROUTES.budget} className="hover:underline">
+                মাসিক বাজেট
+              </Link>
+            </div>
           <span className="text-[13px] text-[#44574b]">২৫,০০০ টাকা</span>
           <svg
             width="18"
@@ -145,7 +158,11 @@ export function ProfileContent() {
           </svg>
         </div>
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-[14px]">
-          <div className="flex-1 text-[15px] font-medium">পাসওয়ার্ড ও নিরাপত্তা</div>
+          <div className="flex-1 text-[15px] font-medium">
+              <Link href={ROUTES.changePassword} className="hover:underline">
+                পাসওয়ার্ড ও নিরাপত্তা
+              </Link>
+            </div>
           <span className="text-[13px] text-[#44574b]" />
           <svg
             width="18"

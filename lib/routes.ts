@@ -22,5 +22,5 @@ export const ROUTES = {
   debtPay: "/debts/pay",
   profile: "/profile",
   profileEdit: "/profile/edit",
-  password: "/password",
+  changePassword: "/change-password",
 } as const;
