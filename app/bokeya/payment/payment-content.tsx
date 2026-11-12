@@ -1,19 +1,19 @@
-"use client";
+'use client';
 
-import * as React from "react";
+import * as React from 'react';
 
 export function PaymentContent() {
   const [wallet, setWallet] = React.useState(0);
 
   const wallets = [
-    { name: "বিকাশ", balance: "২৮,৪০০" },
-    { name: "নগদ", balance: "১৯,২৫০" },
-    { name: "রকেট", balance: "৯,৩০০" },
-    { name: "ব্যাংক", balance: "৬,৫০০" },
+    { name: 'বিকাশ', balance: '২৮,৪০০' },
+    { name: 'নগদ', balance: '১৯,২৫০' },
+    { name: 'রকেট', balance: '৯,৩০০' },
+    { name: 'ব্যাংক', balance: '৬,৫০০' },
   ];
 
   return (
-    <div className="relative mx-auto min-h-screen w-full max-w-[390px] overflow-hidden bg-[#f4f8f5] text-[#14291c]">
+    <>
       <div className="h-[200px] bg-[linear-gradient(160deg,#c2334d,#8f1f36)]" />
       <div className="absolute inset-0 bg-[rgba(20,41,28,0.55)]" />
       <div className="absolute left-0 right-0 bottom-0 top-[40px] rounded-t-[24px] bg-white px-5 pt-[10px] pb-0">
@@ -23,8 +23,7 @@ export function PaymentContent() {
           <button
             type="button"
             aria-label="বন্ধ করুন"
-            className="flex h-11 w-11 items-center justify-center rounded-[12px] border-0 bg-[#f1f4f2] text-[20px] text-[#44574b]"
-          >
+            className="flex h-11 w-11 items-center justify-center rounded-[12px] border-0 bg-[#f1f4f2] text-[20px] text-[#44574b]">
             ✕
           </button>
         </div>
@@ -74,19 +73,16 @@ export function PaymentContent() {
               onClick={() => setWallet(i)}
               className="flex min-h-[56px] flex-1 flex-col items-center justify-center rounded-[14px] text-[14px] font-semibold text-[#14291c]"
               style={{
-                border: i === wallet ? "2px solid #c2334d" : "1px solid #d5e0d9",
-                background: i === wallet ? "#fde8ec" : "#fff",
-              }}
-            >
+                border: i === wallet ? '2px solid #c2334d' : '1px solid #d5e0d9',
+                background: i === wallet ? '#fde8ec' : '#fff',
+              }}>
               {w.name}
               <br />
               <span className="text-[11px] font-normal text-[#44574b]">{w.balance}</span>
             </button>
           ))}
         </div>
-        <div className="mt-2 text-[12px] font-semibold text-[#8f1f36]">
-          বিকাশ থেকে ২,০০০ টাকা কমবে
-        </div>
+        <div className="mt-2 text-[12px] font-semibold text-[#8f1f36]">বিকাশ থেকে ২,০০০ টাকা কমবে</div>
 
         <div className="mt-4 text-[14px] text-[#44574b]">তারিখ</div>
         <div className="flex min-h-[48px] items-center justify-between rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
@@ -100,8 +96,7 @@ export function PaymentContent() {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            aria-hidden="true"
-          >
+            aria-hidden="true">
             <rect x="3" y="5" width="18" height="16" rx="2" />
             <path d="M3 10h18M8 3v4M16 3v4" />
           </svg>
@@ -119,12 +114,11 @@ export function PaymentContent() {
         <div className="px-5 pb-5 pt-3 bg-[linear-gradient(to_top,#fff_75%,rgba(255,255,255,0))]">
           <button
             type="button"
-            className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#c2334d] text-[18px] font-semibold text-white"
-          >
+            className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#c2334d] text-[18px] font-semibold text-white">
             পরিশোধ নিশ্চিত করুন
           </button>
         </div>
       </div>
-    </div>
+    </>
   );
 }

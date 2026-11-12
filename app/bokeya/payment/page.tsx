@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
-import { PaymentContent } from "./payment-content";
+import AppLayout from '../../app-layout';
+import type { Metadata } from 'next';
+import { PaymentContent } from './payment-content';
 
 export const metadata: Metadata = {
-  title: "টাকা পরিশোধ করুন — সঞ্চয়",
+  title: 'টাকা পরিশোধ করুন — সঞ্চয়',
 };
 
 export default function RecordPaymentPage() {
-  return <PaymentContent />;
+  return (
+    <AppLayout>
+      <PaymentContent />
+    </AppLayout>
+  );
 }

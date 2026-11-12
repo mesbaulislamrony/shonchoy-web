@@ -1,21 +1,52 @@
 /** Wallets screen — pure presentational UI (no API / data logic). */
 export function WalletsContent() {
   const wallets = [
-    { name: "বিকাশ", last4: "০১৩৪", balance: "২৮,৪০০", letter: "ব", boxBg: "#fde7ee", boxColor: "#d12053", principal: true },
-    { name: "নগদ", last4: "২৪৬৭", balance: "১৯,২৫০", letter: "ন", boxBg: "#fdeedd", boxColor: "#c25f00", principal: false },
-    { name: "রকেট", last4: "৭৮৯০", balance: "৯,৩০০", letter: "র", boxBg: "#efe6f8", boxColor: "#7a4bb0", principal: false },
-    { name: "ব্যাংক অ্যাকাউন্ট", last4: "৪৫২১", balance: "৬,৫০০", letter: "ব", boxBg: "#e2effa", boxColor: "#1a6fb5", principal: false },
+    {
+      name: 'বিকাশ',
+      last4: '০১৩৪',
+      balance: '২৮,৪০০',
+      letter: 'ব',
+      boxBg: '#fde7ee',
+      boxColor: '#d12053',
+      principal: true,
+    },
+    {
+      name: 'নগদ',
+      last4: '২৪৬৭',
+      balance: '১৯,২৫০',
+      letter: 'ন',
+      boxBg: '#fdeedd',
+      boxColor: '#c25f00',
+      principal: false,
+    },
+    {
+      name: 'রকেট',
+      last4: '৭৮৯০',
+      balance: '৯,৩০০',
+      letter: 'র',
+      boxBg: '#efe6f8',
+      boxColor: '#7a4bb0',
+      principal: false,
+    },
+    {
+      name: 'ব্যাংক অ্যাকাউন্ট',
+      last4: '৪৫২১',
+      balance: '৬,৫০০',
+      letter: 'ব',
+      boxBg: '#e2effa',
+      boxColor: '#1a6fb5',
+      principal: false,
+    },
   ];
 
   return (
-    <div className="relative mx-auto min-h-screen w-full max-w-[390px] overflow-hidden bg-[#f4f8f5] text-[#14291c]">
+    <>
       <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <button
             type="button"
             aria-label="পিছনে যান"
-            className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]"
-          >
+            className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]">
             <svg
               width="22"
               height="22"
@@ -25,8 +56,7 @@ export function WalletsContent() {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              aria-hidden="true"
-            >
+              aria-hidden="true">
               <path d="M15 6l-6 6 6 6" />
             </svg>
           </button>
@@ -42,12 +72,10 @@ export function WalletsContent() {
       {wallets.map((w) => (
         <div
           key={w.name}
-          className="mx-4 mt-3 flex items-center gap-[14px] rounded-[20px] bg-white px-4 py-[14px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]"
-        >
+          className="mx-4 mt-3 flex items-center gap-[14px] rounded-[20px] bg-white px-4 py-[14px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
           <div
             className="flex h-12 w-12 items-center justify-center rounded-[14px] text-[20px] font-bold"
-            style={{ background: w.boxBg, color: w.boxColor }}
-          >
+            style={{ background: w.boxBg, color: w.boxColor }}>
             {w.letter}
           </div>
           <div className="flex-1">
@@ -68,8 +96,7 @@ export function WalletsContent() {
           <button
             type="button"
             aria-label="আরও অপশন"
-            className="flex h-11 w-9 items-center justify-center border-0 bg-transparent text-[22px] text-[#44574b]"
-          >
+            className="flex h-11 w-9 items-center justify-center border-0 bg-transparent text-[22px] text-[#44574b]">
             ⋮
           </button>
         </div>
@@ -82,11 +109,10 @@ export function WalletsContent() {
       <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
         <button
           type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white"
-        >
+          className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
           + নতুন ওয়ালেট যোগ করুন
         </button>
       </div>
-    </div>
+    </>
   );
 }

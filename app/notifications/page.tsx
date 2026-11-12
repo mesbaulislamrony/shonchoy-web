@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
-import { NotificationsContent } from "./notifications-content";
+import AppLayout from '../app-layout';
+import type { Metadata } from 'next';
+import { NotificationsContent } from './notifications-content';
 
 export const metadata: Metadata = {
-  title: "নোটিফিকেশন — সঞ্চয়",
+  title: 'নোটিফিকেশন — সঞ্চয়',
 };
 
 export default function NotificationsPage() {
-  return <NotificationsContent />;
+  return (
+    <AppLayout>
+      <NotificationsContent />
+    </AppLayout>
+  );
 }

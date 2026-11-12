@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
-import { MonthlyBudgetContent } from "@/app/budget/budget-content";
+import AppLayout from '../app-layout';
+import type { Metadata } from 'next';
+import { MonthlyBudgetContent } from '@/app/budget/budget-content';
 
 export const metadata: Metadata = {
-  title: "মাসিক বাজেট — সঞ্চয়",
+  title: 'মাসিক বাজেট — সঞ্চয়',
 };
 
 export default function MonthlyBudgetPage() {
-  return <MonthlyBudgetContent />;
+  return (
+    <AppLayout>
+      <MonthlyBudgetContent />
+    </AppLayout>
+  );
 }

@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import { BackLink } from "@/components/BackLink";
-import { ROUTES } from "@/lib/routes";
+import * as React from 'react';
+import { BackLink } from '@/components/BackLink';
+import { ROUTES } from '@/lib/routes';
 
-const QUICK_AMOUNTS = ["১,০০০", "২,৫০০", "৫,০০০", "সব টাকা"];
+const QUICK_AMOUNTS = ['১,০০০', '২,৫০০', '৫,০০০', 'সব টাকা'];
 const TO_WALLETS = [
-  { name: "নগদ", balance: "১৯,২৫০" },
-  { name: "রকেট", balance: "৯,৩০০" },
-  { name: "ব্যাংক", balance: "৬,৫০০" },
+  { name: 'নগদ', balance: '১৯,২৫০' },
+  { name: 'রকেট', balance: '৯,৩০০' },
+  { name: 'ব্যাংক', balance: '৬,৫০০' },
 ];
 
 export function WalletTransferContent() {
@@ -16,7 +16,7 @@ export function WalletTransferContent() {
   const [selectedQuick, setSelectedQuick] = React.useState(2);
 
   return (
-    <div className="relative mx-auto min-h-screen w-full max-w-[390px] overflow-hidden bg-[#f4f8f5] text-[#14291c]">
+    <>
       <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.home} />
@@ -37,9 +37,7 @@ export function WalletTransferContent() {
             </div>
             <div className="text-right">
               <div className="text-[12px] text-[#44574b]">ব্যালেন্স</div>
-              <div className="text-[18px] font-bold text-[#0a6e38]">
-                ২৮,৪০০ টাকা
-              </div>
+              <div className="text-[18px] font-bold text-[#0a6e38]">২৮,৪০০ টাকা</div>
             </div>
           </div>
         </div>
@@ -48,8 +46,7 @@ export function WalletTransferContent() {
           <button
             type="button"
             aria-label="ওয়ালেট অদলবদল করুন"
-            className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-[#f4f8f5] bg-[#0b8a45]"
-          >
+            className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-[#f4f8f5] bg-[#0b8a45]">
             <svg
               width="20"
               height="20"
@@ -59,40 +56,33 @@ export function WalletTransferContent() {
               strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M8 4v16M8 20l-4-4M8 20l4-4M16 20V4M16 4l-4 4M16 4l4 4" />
-          </svg>
-        </button>
-      </div>
+              aria-hidden="true">
+              <path d="M8 4v16M8 20l-4-4M8 20l4-4M16 20V4M16 4l-4 4M16 4l4 4" />
+            </svg>
+          </button>
+        </div>
 
-      <div className="rounded-[20px] bg-white p-[14px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <div className="mb-2 text-[13px] text-[#44574b]">কোন ওয়ালেটে পাবে</div>
-        <div className="flex gap-2">
-          {TO_WALLETS.map((w, i) => (
-            <button
-              key={w.name}
-              type="button"
-              onClick={() => setSelectedTo(i)}
-              className="flex min-h-[60px] flex-1 flex-col items-center justify-center rounded-[14px] text-[14px] font-semibold"
-              style={{
-                border:
-                  i === selectedTo
-                    ? "2px solid #0b8a45"
-                    : "1px solid #d5e0d9",
-                background: i === selectedTo ? "#eef8f1" : "#fff",
-              }}
-            >
-              {w.name}
-              <br />
-              <span className="text-[12px] font-normal text-[#44574b]">
-                {w.balance}
-              </span>
-            </button>
-          ))}
+        <div className="rounded-[20px] bg-white p-[14px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+          <div className="mb-2 text-[13px] text-[#44574b]">কোন ওয়ালেটে পাবে</div>
+          <div className="flex gap-2">
+            {TO_WALLETS.map((w, i) => (
+              <button
+                key={w.name}
+                type="button"
+                onClick={() => setSelectedTo(i)}
+                className="flex min-h-[60px] flex-1 flex-col items-center justify-center rounded-[14px] text-[14px] font-semibold"
+                style={{
+                  border: i === selectedTo ? '2px solid #0b8a45' : '1px solid #d5e0d9',
+                  background: i === selectedTo ? '#eef8f1' : '#fff',
+                }}>
+                {w.name}
+                <br />
+                <span className="text-[12px] font-normal text-[#44574b]">{w.balance}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
 
       <div className="mx-4 mt-4 rounded-[20px] bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-2 text-[14px] text-[#44574b]">ট্রান্সফারের পরিমাণ</div>
@@ -106,11 +96,10 @@ export function WalletTransferContent() {
               onClick={() => setSelectedQuick(i)}
               className="cursor-pointer rounded-[10px] px-[10px] py-[6px]"
               style={{
-                background: i === selectedQuick ? "#eef8f1" : "#f1f4f2",
-                color: i === selectedQuick ? "#0a6e38" : "#14291c",
+                background: i === selectedQuick ? '#eef8f1' : '#f1f4f2',
+                color: i === selectedQuick ? '#0a6e38' : '#14291c',
                 fontWeight: i === selectedQuick ? 600 : 400,
-              }}
-            >
+              }}>
               {a}
             </span>
           ))}
@@ -127,8 +116,7 @@ export function WalletTransferContent() {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            aria-hidden="true"
-          >
+            aria-hidden="true">
             <rect x="3" y="5" width="18" height="16" rx="2" />
             <path d="M3 10h18M8 3v4M16 3v4" />
           </svg>
@@ -153,11 +141,10 @@ export function WalletTransferContent() {
       <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
         <button
           type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white"
-        >
+          className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
           ট্রান্সফার করুন
         </button>
       </div>
-    </div>
+    </>
   );
 }

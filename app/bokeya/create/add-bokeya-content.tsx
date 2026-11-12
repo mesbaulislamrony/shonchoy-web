@@ -1,20 +1,20 @@
-"use client";
+'use client';
 
-import * as React from "react";
+import * as React from 'react';
 
 export function AddBokeyaContent() {
   const [tab, setTab] = React.useState(1); // 0 = আমি টাকা দেবো, 1 = আমি টাকা পাবো
   const [wallet, setWallet] = React.useState(0);
 
   const wallets = [
-    { name: "বিকাশ", balance: "২৮,৪০০" },
-    { name: "নগদ", balance: "১৯,২৫০" },
-    { name: "রকেট", balance: "৯,৩০০" },
-    { name: "ব্যাংক", balance: "৬,৫০০" },
+    { name: 'বিকাশ', balance: '২৮,৪০০' },
+    { name: 'নগদ', balance: '১৯,২৫০' },
+    { name: 'রকেট', balance: '৯,৩০০' },
+    { name: 'ব্যাংক', balance: '৬,৫০০' },
   ];
 
   return (
-    <div className="relative mx-auto min-h-screen w-full max-w-[390px] overflow-hidden bg-[#f4f8f5] text-[#14291c]">
+    <>
       <div className="h-[200px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)]" />
       <div className="absolute inset-0 bg-[rgba(20,41,28,0.55)]" />
       <div className="absolute left-0 right-0 bottom-0 top-[40px] rounded-t-[24px] bg-white px-5 pt-[10px] pb-0">
@@ -24,8 +24,7 @@ export function AddBokeyaContent() {
           <button
             type="button"
             aria-label="বন্ধ করুন"
-            className="flex h-11 w-11 items-center justify-center rounded-[12px] border-0 bg-[#f1f4f2] text-[20px] text-[#44574b]"
-          >
+            className="flex h-11 w-11 items-center justify-center rounded-[12px] border-0 bg-[#f1f4f2] text-[20px] text-[#44574b]">
             ✕
           </button>
         </div>
@@ -36,12 +35,11 @@ export function AddBokeyaContent() {
             onClick={() => setTab(0)}
             className="flex min-h-[48px] flex-1 items-center justify-center rounded-[11px] text-[15px] font-bold"
             style={{
-              background: tab === 0 ? "#0b8a45" : "transparent",
-              color: tab === 0 ? "#fff" : "#44574b",
+              background: tab === 0 ? '#0b8a45' : 'transparent',
+              color: tab === 0 ? '#fff' : '#44574b',
               border: 0,
-              boxShadow: tab === 0 ? "0 2px 8px rgba(0,0,0,.15)" : "none",
-            }}
-          >
+              boxShadow: tab === 0 ? '0 2px 8px rgba(0,0,0,.15)' : 'none',
+            }}>
             আমি টাকা দেবো
           </button>
           <button
@@ -49,12 +47,11 @@ export function AddBokeyaContent() {
             onClick={() => setTab(1)}
             className="flex min-h-[48px] flex-1 items-center justify-center rounded-[11px] text-[15px] font-bold"
             style={{
-              background: tab === 1 ? "#0b8a45" : "transparent",
-              color: tab === 1 ? "#fff" : "#44574b",
+              background: tab === 1 ? '#0b8a45' : 'transparent',
+              color: tab === 1 ? '#fff' : '#44574b',
               border: 0,
-              boxShadow: tab === 1 ? "0 2px 8px rgba(0,0,0,.15)" : "none",
-            }}
-          >
+              boxShadow: tab === 1 ? '0 2px 8px rgba(0,0,0,.15)' : 'none',
+            }}>
             আমি টাকা পাবো
           </button>
         </div>
@@ -88,19 +85,16 @@ export function AddBokeyaContent() {
               onClick={() => setWallet(i)}
               className="flex min-h-[56px] flex-1 flex-col items-center justify-center rounded-[14px] text-[14px] font-semibold text-[#14291c]"
               style={{
-                border: i === wallet ? "2px solid #0b8a45" : "1px solid #d5e0d9",
-                background: i === wallet ? "#e3f4e9" : "#fff",
-              }}
-            >
+                border: i === wallet ? '2px solid #0b8a45' : '1px solid #d5e0d9',
+                background: i === wallet ? '#e3f4e9' : '#fff',
+              }}>
               {w.name}
               <br />
               <span className="text-[11px] font-normal text-[#44574b]">{w.balance}</span>
             </button>
           ))}
         </div>
-        <div className="mt-2 text-[12px] font-semibold text-[#0a6e38]">
-          বিকাশ থেকে ৫,০০০ টাকা কমবে
-        </div>
+        <div className="mt-2 text-[12px] font-semibold text-[#0a6e38]">বিকাশ থেকে ৫,০০০ টাকা কমবে</div>
 
         <div className="mt-4 text-[14px] text-[#44574b]">ফেরত পাওয়ার মেয়াদ (ঐচ্ছিক)</div>
         <div className="flex min-h-[48px] items-center justify-between rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
@@ -114,8 +108,7 @@ export function AddBokeyaContent() {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            aria-hidden="true"
-          >
+            aria-hidden="true">
             <rect x="3" y="5" width="18" height="16" rx="2" />
             <path d="M3 10h18M8 3v4M16 3v4" />
           </svg>
@@ -129,12 +122,11 @@ export function AddBokeyaContent() {
         <div className="px-5 pb-5 pt-3 bg-[linear-gradient(to_top,#fff_75%,rgba(255,255,255,0))]">
           <button
             type="button"
-            className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white"
-          >
+            className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
             বকেয়া সংরক্ষণ করুন
           </button>
         </div>
       </div>
-    </div>
+    </>
   );
 }

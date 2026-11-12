@@ -1,18 +1,17 @@
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Field } from "@/components/ui/field";
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Field } from '@/components/ui/field';
 
 /** Change Password screen — pure presentational UI. */
 export function ChangePasswordContent() {
   return (
-    <div className="relative mx-auto min-h-screen w-full max-w-[390px] overflow-hidden bg-[#f4f8f5] text-[#14291c]">
+    <>
       <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <button
             type="button"
             aria-label="পিছনে যান"
-            className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]"
-          >
+            className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]">
             <svg
               width="22"
               height="22"
@@ -22,16 +21,13 @@ export function ChangePasswordContent() {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              aria-hidden="true"
-            >
+              aria-hidden="true">
               <path d="M15 6l-6 6 6 6" />
             </svg>
           </button>
           <span className="text-[20px] font-bold">পাসওয়ার্ড পরিবর্তন</span>
         </div>
-        <div className="mt-[14px] text-[14px] opacity-95">
-          নিরাপত্তার জন্য নতুন পাসওয়ার্ড বেছে নিন
-        </div>
+        <div className="mt-[14px] text-[14px] opacity-95">নিরাপত্তার জন্য নতুন পাসওয়ার্ড বেছে নিন</div>
       </header>
 
       <Card className="-mt-10 mx-4 !px-4 !pt-3 !pb-4">
@@ -44,9 +40,7 @@ export function ChangePasswordContent() {
           defaultValue="••••••••"
         />
         <div className="mt-[6px] flex justify-end">
-          <span className="py-2 text-[13px] font-semibold text-[#0b8a45]">
-            পাসওয়ার্ড ভুলে গেছেন?
-          </span>
+          <span className="py-2 text-[13px] font-semibold text-[#0b8a45]">পাসওয়ার্ড ভুলে গেছেন?</span>
         </div>
       </Card>
 
@@ -120,6 +114,6 @@ export function ChangePasswordContent() {
           পাসওয়ার্ড পরিবর্তন করুন
         </Button>
       </div>
-    </div>
+    </>
   );
 }
