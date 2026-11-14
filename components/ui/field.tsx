@@ -40,7 +40,7 @@ export function Field({
         type={type}
         placeholder={placeholder}
         disabled={locked}
-        className={`w-full bg-[#f4f8f5] border border-[#d5e0d9] rounded-[12px] px-[14px] py-[13px] text-[16px] text-[#14291c] placeholder:text-[#5d6f64] outline-none transition-colors ${
+        className={`w-full bg-slate-50 border border-slate-300 rounded px-4 py-3 text-base text-slate-900 placeholder:text-[#5d6f64] outline-none transition-colors ${
           locked ? "cursor-not-allowed opacity-70" : "hover:bg-white"
         } ${children ? "pr-[44px]" : ""}`}
       />

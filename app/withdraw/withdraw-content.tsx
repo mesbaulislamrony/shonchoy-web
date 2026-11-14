@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { BackLink } from '@/components/BackLink';
+import { BackLink } from '@/components/ui/BackLink';
 import { ROUTES } from '@/lib/routes';
 
 const WALLETS = [

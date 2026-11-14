@@ -12,7 +12,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-[20px] bg-white px-[18px] pt-[18px] pb-5 shadow-[0_2px_12px_rgba(10,60,30,0.08)] ${className}`}
+      className={`rounded-2xl bg-white p-4 pt-4 pb-5 shadow shadow-slate-100/80 ${className}`}
     >
       {children}
     </div>

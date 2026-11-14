@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { Field } from '@/components/ui/field';
-import { BackLink } from '@/components/BackLink';
+import { BackLink } from '@/components/ui/BackLink';
 
 const COLORS = ['#d12053', '#c25f00', '#7a4bb0', '#1a6fb5', '#0b8a45'];
 
