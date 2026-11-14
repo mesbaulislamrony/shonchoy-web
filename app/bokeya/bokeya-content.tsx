@@ -1,5 +1,7 @@
 'use client';
 
+import { ROUTES } from '@/lib/routes';
+import { BackLink } from '@/components/ui/BackLink';
 import * as React from 'react';
 
 type DebtItem = {
@@ -186,23 +188,7 @@ export function BokeyaContent() {
     <>
       <header className="rounded-b-[28px] px-5 pt-6 pb-[96px] text-white" style={{ background: headerGrad }}>
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="পিছনে যান"
-            className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true">
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
-          </button>
+          <BackLink href={ROUTES.profile} />
           <span className="flex-1 text-[20px] font-bold">বকেয়া হিসাব</span>
         </div>
         <div className="mt-3 text-[14px] opacity-95">কার কাছে কত পাবেন, কাকে কত দেবেন</div>

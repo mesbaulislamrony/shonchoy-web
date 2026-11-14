@@ -123,6 +123,29 @@ export function ProfileContent() {
             <path d="M9 6l6 6-6 6" />
           </svg>
         </div>
+        <div className="flex items-center gap-3 border-t border-[#e8efea] py-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#fdeedd] text-[16px] font-bold text-[#c25f00]">
+            ব
+          </div>
+          <div className="flex-1 text-[15px] font-medium">
+              <Link href={ROUTES.bokeya} className="hover:underline">
+                বকেয়া হিসাব
+              </Link>
+            </div>
+          <span className="text-[13px] text-[#44574b]">২৫,০০০ টাকা</span>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#7b8c82"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </div>
       </div>
 
       <div className="mx-4 mt-4 rounded-[20px] bg-white px-4 py-2 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">

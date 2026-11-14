@@ -1,6 +1,8 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
+import { ROUTES } from '@/lib/routes';
 
 const TABS = ['এই সপ্তাহ', 'গত ৭ দিন', 'এই মাস'];
 
@@ -62,38 +64,7 @@ export function ExpensesContent() {
     <>
       <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="পিছনে যান"
-            className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true">
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
-          </button>
-          <span className="text-[20px] font-bold">খরচ</span>
-        </div>
-        <div className="mt-[14px] flex gap-[6px] text-[14px] font-semibold">
-          {TABS.map((t, i) => (
-            <span
-              key={t}
-              onClick={() => setSelectedTab(i)}
-              className="cursor-pointer rounded-[10px] px-[14px] py-[6px]"
-              style={{
-                background: i === selectedTab ? '#fff' : 'rgba(255,255,255,.18)',
-                color: i === selectedTab ? '#0a6e38' : '#fff',
-              }}>
-              {t}
-            </span>
-          ))}
+          <span className="text-[20px] font-bold">আমার খরচ</span>
         </div>
         <div className="mt-[14px] text-[14px] opacity-95">মোট খরচ</div>
         <div className="text-[38px] font-bold leading-[1.2]">১৮,৫৪০ টাকা</div>
@@ -120,6 +91,20 @@ export function ExpensesContent() {
       </div>
 
       <div className="mx-4 mt-4 rounded-[20px] bg-white px-4 py-[6px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+        <div className="mt-[14px] flex gap-[6px] text-[14px] font-semibold">
+          {TABS.map((t, i) => (
+            <span
+              key={t}
+              onClick={() => setSelectedTab(i)}
+              className="cursor-pointer rounded-[10px] px-[14px] py-[6px]"
+              style={{
+                background: i === selectedTab ? '#fff' : 'rgba(255,255,255,.18)',
+                color: i === selectedTab ? '#0a6e38' : '#887e7e',
+              }}>
+              {t}
+            </span>
+          ))}
+        </div>
         <div className="flex items-center justify-between py-3">
           <span className="text-[18px] font-bold">বিষয় অনুযায়ী খরচ</span>
           <span className="text-[14px] font-semibold text-[#0b8a45]">সব দেখুন</span>
@@ -188,11 +173,11 @@ export function ExpensesContent() {
       </div>
 
       <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
-        <button
-          type="button"
+        <Link
+          href={ROUTES.expenseCreate}
           className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
           + খরচ যোগ করুন
-        </button>
+        </Link>
       </div>
     </>
   );

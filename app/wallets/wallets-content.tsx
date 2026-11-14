@@ -1,3 +1,6 @@
+import { ROUTES } from '@/lib/routes';
+import Link from 'next/link';
+
 /** Wallets screen — pure presentational UI (no API / data logic). */
 export function WalletsContent() {
   const wallets = [
@@ -43,23 +46,6 @@ export function WalletsContent() {
     <>
       <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="পিছনে যান"
-            className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true">
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
-          </button>
           <span className="text-[20px] font-bold">আমার ওয়ালেট</span>
         </div>
         <div className="mt-[14px] text-[14px] opacity-95">মোট ব্যালেন্স</div>
@@ -102,16 +88,12 @@ export function WalletsContent() {
         </div>
       ))}
 
-      <div className="mx-4 mt-3 flex min-h-[56px] items-center justify-center gap-2 rounded-[20px] border border-dashed border-[#9db3a5] px-4 text-[15px] text-[#44574b]">
-        অন্য ওয়ালেট বা ব্যাংক যোগ করতে নিচের বাটনে চাপুন
-      </div>
-
       <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
-        <button
-          type="button"
+        <Link
+          href={ROUTES.walletCreate}
           className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
           + নতুন ওয়ালেট যোগ করুন
-        </button>
+        </Link>
       </div>
     </>
   );

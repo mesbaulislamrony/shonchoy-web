@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { Field } from '@/components/ui/field';
+import { BackLink } from '@/components/BackLink';
 
 const COLORS = ['#d12053', '#c25f00', '#7a4bb0', '#1a6fb5', '#0b8a45'];
 
@@ -13,23 +14,7 @@ export function AddWalletContent() {
     <>
       <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="পিছনে যান"
-            className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true">
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
-          </button>
+          <BackLink href="/wallets" />
           <span className="text-[20px] font-bold">নতুন ওয়ালেট যোগ করুন</span>
         </div>
         <div className="mt-[14px] text-[14px] opacity-95">ওয়ালেটের নাম ও নম্বর দিয়ে যুক্ত করুন</div>
