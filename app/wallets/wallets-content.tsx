@@ -79,12 +79,12 @@ export function WalletsContent() {
             <div className="text-[12px] text-[#44574b]">ব্যালেন্স</div>
             <b className="text-[17px]">{w.balance}</b>
           </div>
-          <button
-            type="button"
+          <Link
+            href={ROUTES.walletEdit}
             aria-label="আরও অপশন"
             className="flex h-11 w-9 items-center justify-center border-0 bg-transparent text-[22px] text-[#44574b]">
             ⋮
-          </button>
+          </Link>
         </div>
       ))}
 

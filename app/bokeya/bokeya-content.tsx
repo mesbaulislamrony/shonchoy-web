@@ -2,6 +2,7 @@
 
 import { ROUTES } from '@/lib/routes';
 import { BackLink } from '@/components/ui/BackLink';
+import Link from 'next/link';
 import * as React from 'react';
 
 type DebtItem = {
@@ -287,12 +288,13 @@ export function BokeyaContent() {
             </div>
             {it.buttons && (
               <div className="mt-3 flex gap-[10px]">
-                <button
+                <Link
+                  href={ROUTES.bokeyaPayment}
                   type="button"
                   className="flex min-h-[44px] flex-[1.2] items-center justify-center rounded-[12px] border-0 text-[15px] font-semibold text-white"
                   style={{ background: it.buttonColor }}>
                   {it.buttonLabel}
-                </button>
+                </Link>
                 <button
                   type="button"
                   className="flex min-h-[44px] flex-1 items-center justify-center gap-[6px] rounded-[12px] border border-[#d5e0d9] bg-white text-[15px] font-semibold text-[#14291c]">
@@ -318,12 +320,13 @@ export function BokeyaContent() {
       </div>
 
       <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
-        <button
+        <Link
+          href={ROUTES.bokeyaCreate}
           type="button"
           className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 text-[18px] font-semibold text-white"
           style={{ background: accent }}>
           + নতুন বকেয়া যোগ করুন
-        </button>
+        </Link>
       </div>
     </>
   );
