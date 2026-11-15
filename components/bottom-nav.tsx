@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ROUTES } from "@/lib/routes";
+import { House, ReceiptText, WalletCards, UserRound } from "lucide-react";
 
 type NavKey = "home" | "expense" | "wallets" | "profile";
 
-const ITEMS: { key: NavKey; label: string; href: string }[] = [
-  { key: "home", label: "হোম", href: ROUTES.home },
-  { key: "expense", label: "খরচ", href: ROUTES.expense },
-  { key: "wallets", label: "ওয়ালেট", href: ROUTES.wallets },
-  { key: "profile", label: "প্রোফাইল", href: ROUTES.profile },
+const ITEMS: { key: NavKey; label: string; href: string; icon: typeof House }[] = [
+  { key: "home", label: "হোম", href: ROUTES.home, icon: House },
+  { key: "expense", label: "খরচ", href: ROUTES.expense, icon: ReceiptText },
+  { key: "wallets", label: "ওয়ালেট", href: ROUTES.wallets, icon: WalletCards },
+  { key: "profile", label: "প্রোফাইল", href: ROUTES.profile, icon: UserRound },
 ];
 
 /** A tab is active on its own route and on any nested route below it
@@ -19,9 +20,7 @@ function isActiveRoute(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Bottom navigation (design-guidelines §4): 72px high, white, 1px top border
- *  `#e0e9e3`, four text items (হোম, খরচ, ওয়ালেট, প্রোফাইল). Active item
- *  uses the primary color at weight 700. */
+/** Bottom navigation: 72px high with icon-and-label tabs and route-aware active state. */
 export function BottomNav() {
   const pathname = usePathname();
   return (
@@ -32,11 +31,13 @@ export function BottomNav() {
           <Link
             key={item.key}
             href={item.href}
-            className={`min-h-[48px] min-w-[64px] border-0 bg-transparent ${
+            aria-current={isActive ? "page" : undefined}
+            className={`flex min-h-[48px] min-w-[64px] flex-col items-center justify-center gap-1 border-0 bg-transparent transition-colors ${
               isActive ? "font-bold text-[#0b8a45]" : "text-[#44574b]"
             }`}
           >
-            {item.label}
+            <item.icon size={20} aria-hidden="true" />
+            <span>{item.label}</span>
           </Link>
         );
       })}
