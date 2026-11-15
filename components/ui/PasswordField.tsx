@@ -20,7 +20,7 @@ export function PasswordField({ label, placeholder, value, locked = false }: Pas
       <button
         type="button"
         aria-label="পাসওয়ার্ড দেখুন"
-        className="absolute top-1/2 right-[6px] flex h-11 w-11 -translate-y-1/2 items-center justify-center">
+        className="absolute right-0 top-0 flex size-12 items-center justify-center text-slate-600">
         <Eye />
       </button>
     </Field>

@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Calendar } from 'lucide-react';
 
 type DateFieldProps = {
@@ -10,14 +9,14 @@ type DateFieldProps = {
 export function DateField({ value }: DateFieldProps) {
   return (
     <div>
-      <label className="mb-1.5 block text-[14px] font-[500] text-[#44574b]">তারিখ</label>
-      <div className="relative flex min-h-[48px] items-center rounded-[12px] border border-[#d5e0d9] bg-[#f4f8f5] px-[14px]">
-        <Calendar />
+      <label className="mb-2 block text-sm font-normal text-slate-600">তারিখ</label>
+      <div className="flex items-center gap-2">
         <input
           value={value}
           readOnly
-          className="w-full bg-transparent text-[16px] text-[#14291c] outline-none pl-[44px]"
+          className="h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-base font-normal text-slate-900"
         />
+        <Calendar aria-hidden="true" />
       </div>
     </div>
   );

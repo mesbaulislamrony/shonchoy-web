@@ -1,17 +1,20 @@
 type ProgressBarProps = {
   percent: number;
-  color?: string;
-  height?: number;
+  tone?: 'emerald' | 'rose';
 };
 
-export function ProgressBar({ percent, color = '#0b8a45', height = 8 }: ProgressBarProps) {
+export function ProgressBar({ percent, tone = 'emerald' }: ProgressBarProps) {
   const clamped = Math.max(0, Math.min(100, percent));
+  const fillClass = {
+    emerald: 'h-2 rounded-full bg-emerald-700',
+    rose: 'h-2 rounded-full bg-rose-600',
+  };
 
   return (
-    <div className="h-0.5 w-full overflow-hidden rounded-full bg-[#e3ece6]">
+    <div className="h-2 w-full rounded-full bg-slate-200">
       <div
-        className="h-full rounded-full transition-all duration-300"
-        style={{ width: `${clamped}%`, backgroundColor: color, height: `${height}px` }}
+        className={fillClass[tone]}
+        style={{ width: `${clamped}%` }}
       />
     </div>
   );

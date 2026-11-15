@@ -10,23 +10,24 @@ type SegmentedOption = {
 type SegmentedProps = {
   options: SegmentedOption[];
   defaultIndex?: number;
-  activeColor?: string;
+  tone?: 'emerald' | 'rose';
 };
 
-export function Segmented({ options, defaultIndex = 0, activeColor = '#0b8a45' }: SegmentedProps) {
+export function Segmented({ options, defaultIndex = 0, tone = 'emerald' }: SegmentedProps) {
   const [active, setActive] = React.useState<number>(defaultIndex);
+  const selectedClass = {
+    emerald: 'flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-700 text-base font-semibold text-white',
+    rose: 'flex h-12 flex-1 items-center justify-center rounded-xl bg-rose-600 text-base font-semibold text-white',
+  };
 
   return (
-    <div className="inline-flex rounded-[14px] bg-[#f1f4f2] p-[4px] gap-[4px]">
+    <div className="flex gap-1 rounded-xl bg-slate-200 p-1">
       {options.map((option, index) => (
         <button
           key={option.value}
+          type="button"
           onClick={() => setActive(index)}
-          className={`rounded-[12px] px-[12px] py-[8px] text-[14px] font-[600] transition-all ${
-            active === index
-              ? `bg-[${activeColor}] text-white shadow-[0_2px_12px_rgba(10,60,30,0.08)]`
-              : 'bg-white text-[#44574b]'
-          }`}>
+          className={active === index ? selectedClass[tone] : 'flex h-12 flex-1 items-center justify-center rounded-xl text-base font-semibold text-slate-600'}>
           {option.label}
         </button>
       ))}

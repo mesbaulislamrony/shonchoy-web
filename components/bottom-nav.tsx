@@ -20,11 +20,16 @@ function isActiveRoute(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+const ITEM_CLASSES = {
+  active: 'flex flex-1 flex-col items-center justify-center gap-1 text-sm font-bold text-emerald-700',
+  inactive: 'flex flex-1 flex-col items-center justify-center gap-1 text-sm font-normal text-slate-600',
+};
+
 /** Bottom navigation: 72px high with icon-and-label tabs and route-aware active state. */
 export function BottomNav() {
   const pathname = usePathname();
   return (
-    <nav className="fixed bottom-0 left-1/2 z-20 flex h-[72px] w-full max-w-[390px] -translate-x-1/2 items-center justify-around border-t border-[#e0e9e3] bg-white text-[12px]">
+    <nav className="fixed inset-x-0 bottom-0 mx-auto flex h-16 max-w-sm border-t border-slate-300 bg-white">
       {ITEMS.map((item) => {
         const isActive = isActiveRoute(pathname, item.href);
         return (
@@ -32,9 +37,7 @@ export function BottomNav() {
             key={item.key}
             href={item.href}
             aria-current={isActive ? "page" : undefined}
-            className={`flex min-h-[48px] min-w-[64px] flex-col items-center justify-center gap-1 border-0 bg-transparent transition-colors ${
-              isActive ? "font-bold text-[#0b8a45]" : "text-[#44574b]"
-            }`}
+            className={isActive ? ITEM_CLASSES.active : ITEM_CLASSES.inactive}
           >
             <item.icon size={20} aria-hidden="true" />
             <span>{item.label}</span>

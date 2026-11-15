@@ -11,16 +11,20 @@ type ChipGroupProps = {
 
 export function ChipGroup({ items, defaultIndex = 0 }: ChipGroupProps) {
   const [selected, setSelected] = React.useState<number>(defaultIndex);
+  const chipClasses = {
+    selected: 'inline-flex h-12 items-center rounded-xl border border-emerald-700 bg-emerald-50 px-4 text-sm font-normal text-emerald-700',
+    idle: 'inline-flex h-12 items-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-normal text-slate-600',
+  };
 
   return (
     <div className="flex flex-wrap gap-2">
       {items.map((item, index) => (
         <button
           key={index}
+          type="button"
           onClick={() => setSelected(index)}
-          className={`min-h-[36px] rounded-[10px] px-[10px] py-[6px] text-[13px] font-[600] transition-colors ${
-            selected === index ? 'bg-[#0b8a45] text-white' : 'bg-[#f1f4f2] text-[#44574b]'
-          }`}>
+          aria-pressed={selected === index}
+          className={selected === index ? chipClasses.selected : chipClasses.idle}>
           {item}
         </button>
       ))}

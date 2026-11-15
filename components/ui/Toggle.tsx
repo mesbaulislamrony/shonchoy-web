@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { Check } from 'lucide-react';
 
 type ToggleProps = {
   defaultOn?: boolean;
@@ -10,25 +9,22 @@ type ToggleProps = {
 
 export function Toggle({ defaultOn = false, label }: ToggleProps) {
   const [on, setOn] = React.useState<boolean>(defaultOn);
+  const trackClass = on ? 'relative h-7 w-12 rounded-full bg-emerald-700' : 'relative h-7 w-12 rounded-full bg-slate-300';
+  const knobClass = on
+    ? 'absolute left-1 top-1 size-5 translate-x-5 rounded-full bg-white'
+    : 'absolute left-1 top-1 size-5 rounded-full bg-white';
 
   return (
     <>
-      {label && <span className="mb-1.5 block text-[14px] font-[500] text-[#44574b]">{label}</span>}
+      {label && <span className="mb-2 block text-sm font-normal text-slate-600">{label}</span>}
       <button
         type="button"
         role="switch"
+        aria-label={label}
         aria-checked={on}
         onClick={() => setOn((v) => !v)}
-        className={`relative h-[28px] w-[48px] rounded-full transition-colors duration-200 ${
-          on ? 'bg-[#0b8a45]' : 'bg-[#d5e0d9]'
-        }`}>
-        <span
-          className="absolute top-1 left-1 flex h-5 w-5 items-center justify-center rounded-full bg-white shadow"
-          style={{ transition: 'transform 0.2s' }}>
-          {on && (
-            <Check />
-          )}
-        </span>
+        className={trackClass}>
+        <span className={knobClass} />
       </button>
     </>
   );

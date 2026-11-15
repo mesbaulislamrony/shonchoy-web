@@ -3,9 +3,9 @@
 import * as React from 'react';
 import { LoaderCircle } from 'lucide-react';
 
-type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
-  size?: 'sm' | 'md' | 'lg';
+type ButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'className'> & {
+  variant?: 'primary' | 'payable' | 'secondary' | 'danger';
+  size?: 'md' | 'lg';
   fullWidth?: boolean;
   loading?: boolean;
   disabled?: boolean;
@@ -13,7 +13,6 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 export function Button({
-  className = '',
   variant = 'primary',
   size = 'md',
   fullWidth = false,
@@ -22,23 +21,29 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
-  const base =
-    'font-hind-siliguri rounded font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none';
-  const variants: Record<string, string> = {
-    primary: `bg-emerald-600 text-white`,
-    secondary: `bg-white border border-slate-300 text-slate-900`,
-    danger: `bg-rose-500 text-white`,
-    ghost: `text-slate-500 hover:bg-slate-100 font-semibold`,
-  };
-  const sizes: Record<string, string> = {
-    sm: 'min-h-[44px] text-sm px-4',
-    md: 'min-h-[54px] text-base px-6',
-    lg: 'min-h-[54px] text-lg px-6',
+  void fullWidth;
+  const styles: Record<NonNullable<ButtonProps['variant']>, Record<NonNullable<ButtonProps['size']>, string>> = {
+    primary: {
+      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-base font-semibold text-white',
+      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-base font-semibold text-white',
+    },
+    payable: {
+      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-base font-semibold text-white',
+      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-base font-semibold text-white',
+    },
+    secondary: {
+      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-base font-semibold text-slate-900',
+      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-base font-semibold text-slate-900',
+    },
+    danger: {
+      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-base font-semibold text-red-600',
+      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-base font-semibold text-red-600',
+    },
   };
 
   return (
     <button
-      className={`${base} ${variants[variant]} ${sizes[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
+      className={styles[variant][size]}
       disabled={disabled || loading}
       {...props}>
       {loading ? (

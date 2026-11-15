@@ -12,15 +12,19 @@ type HeaderProps = {
 };
 
 export function Header({ title, subtitle, backHref, right, tone = 'green' }: HeaderProps) {
-  const gradient =
-    tone === 'rose' ? 'linear-gradient(160deg,#c2334d,#8f1f36)' : 'linear-gradient(160deg,#0b8a45,#0a6e38)';
+  const headerClasses = {
+    green: 'rounded-b-2xl bg-emerald-700 px-4 pb-16 pt-4 text-white',
+    rose: 'rounded-b-2xl bg-rose-600 px-4 pb-16 pt-4 text-white',
+  };
 
   return (
-    <header className={`rounded-b-[28px] bg-[${gradient}] px-6 pb-[84px] pt-11 text-white`}>
-      {backHref && <BackLinkComponent href={backHref} />}
-      <h1 className="mt-[18px] text-[28px] leading-tight font-bold">{title}</h1>
-      {subtitle && <p className="mt-1 text-[15px] opacity-95">{subtitle}</p>}
-      {right && <div className="ml-auto">{right}</div>}
+    <header className={headerClasses[tone]}>
+      <div className="flex items-center gap-3">
+        {backHref && <BackLinkComponent href={backHref} />}
+        <h1 className="flex-1 text-xl font-bold">{title}</h1>
+        {right}
+      </div>
+      {subtitle && <p className="mt-4 text-sm font-normal">{subtitle}</p>}
     </header>
   );
 }

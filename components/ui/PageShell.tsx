@@ -1,15 +1,15 @@
 type PageShellProps = {
   children: React.ReactNode;
-  className?: string;
   hasBottomBar?: boolean;
 };
 
-export function PageShell({ children, className = '', hasBottomBar = false }: PageShellProps) {
+export function PageShell({ children, hasBottomBar = false }: PageShellProps) {
+  const shellClass = hasBottomBar
+    ? 'mx-auto min-h-screen max-w-sm bg-slate-50 pb-24 text-slate-900'
+    : 'mx-auto min-h-screen max-w-sm bg-slate-50 pb-8 text-slate-900';
   return (
-    <div
-      className={`relative mx-auto w-full max-w-[390px] min-h-screen overflow-hidden bg-[#f4f8f5] text-[#14291c] ${className}`}>
+    <main className={shellClass}>
       {children}
-      {hasBottomBar && <div className="pointer-events-none absolute inset-x-0 bottom-0" />}
-    </div>
+    </main>
   );
 }

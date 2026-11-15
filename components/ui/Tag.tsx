@@ -1,14 +1,19 @@
+type TagTone = 'active' | 'partial' | 'paid';
+
+const TONE_CLASSES: Record<TagTone, string> = {
+  active: 'inline-flex items-center rounded-full bg-sky-100 px-2 py-1 text-xs font-semibold text-sky-700',
+  partial: 'inline-flex items-center rounded-full bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-700',
+  paid: 'inline-flex items-center rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-700',
+};
+
 type TagProps = {
-  bg: string;
-  color: string;
+  tone?: TagTone;
   children: React.ReactNode;
 };
 
-export function Tag({ bg, color, children }: TagProps) {
+export function Tag({ tone = 'active', children }: TagProps) {
   return (
-    <span
-      className="inline-flex rounded-[10px] px-[8px] py-[4px] text-[12px] font-[600] leading-tight"
-      style={{ backgroundColor: bg, color }}>
+    <span className={TONE_CLASSES[tone]}>
       {children}
     </span>
   );

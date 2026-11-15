@@ -5,22 +5,9 @@ type StatusBadgeProps = {
 };
 
 export function StatusBadge({ status }: StatusBadgeProps) {
-  let bg: string;
-  let color: string;
-
-  if (status === 'চালু') {
-    bg = '#e2effa';
-    color = '#1a6fb5';
-  } else if (status === 'আংশিক') {
-    bg = '#fdeedd';
-    color = '#a85200';
-  } else {
-    bg = '#e3f4e9';
-    color = '#0a6e38';
-  }
-
+  const tone = status === 'চালু' ? 'active' : status === 'আংশিক' ? 'partial' : 'paid';
   return (
-    <Tag bg={bg} color={color}>
+    <Tag tone={tone}>
       {status}
     </Tag>
   );

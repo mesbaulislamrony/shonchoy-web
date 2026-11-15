@@ -11,14 +11,21 @@ type PrimaryButtonProps = {
 };
 
 export function PrimaryButton({ href, children, tone = 'green', size = 'lg' }: PrimaryButtonProps) {
-  const isRose = tone === 'rose';
+  const buttonClasses = {
+    green: {
+      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-base font-semibold text-white',
+      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-base font-semibold text-white',
+    },
+    rose: {
+      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-base font-semibold text-white',
+      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-base font-semibold text-white',
+    },
+  };
 
   return (
     <Link
       href={href}
-      className={`font-hind-siliguri rounded-[14px] font-[600] transition-colors ${
-        isRose ? 'bg-[#c2334d] text-white' : 'bg-[#0b8a45] text-white'
-      } ${size === 'lg' ? 'min-h-[54px] text-[18px] px-6' : 'min-h-[44px] text-[16px] px-5'}`}>
+      className={buttonClasses[tone][size]}>
       {children}
     </Link>
   );
