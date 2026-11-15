@@ -1,12 +1,11 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import { Spinner } from "@/components/ui/Icon";
-import { colors } from "@/lib/tokens";
+import * as React from 'react';
+import Icon from './Icon';
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "secondary" | "danger" | "ghost";
-  size?: "sm" | "md" | "lg";
+  variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
   fullWidth?: boolean;
   loading?: boolean;
   disabled?: boolean;
@@ -14,9 +13,9 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 export function Button({
-  className = "",
-  variant = "primary",
-  size = "md",
+  className = '',
+  variant = 'primary',
+  size = 'md',
   fullWidth = false,
   loading = false,
   disabled = false,
@@ -24,7 +23,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "font-hind-siliguri rounded font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none";
+    'font-hind-siliguri rounded font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none';
   const variants: Record<string, string> = {
     primary: `bg-emerald-600 text-white`,
     secondary: `bg-white border border-slate-300 text-slate-900`,
@@ -32,20 +31,19 @@ export function Button({
     ghost: `text-slate-500 hover:bg-slate-100 font-semibold`,
   };
   const sizes: Record<string, string> = {
-    sm: "min-h-[44px] text-sm px-4",
-    md: "min-h-[54px] text-base px-6",
-    lg: "min-h-[54px] text-lg px-6",
+    sm: 'min-h-[44px] text-sm px-4',
+    md: 'min-h-[54px] text-base px-6',
+    lg: 'min-h-[54px] text-lg px-6',
   };
 
   return (
     <button
-      className={`${base} ${variants[variant]} ${sizes[size]} ${fullWidth ? "w-full" : ""} ${className}`}
+      className={`${base} ${variants[variant]} ${sizes[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
       disabled={disabled || loading}
-      {...props}
-    >
+      {...props}>
       {loading ? (
         <span className="flex items-center gap-2">
-          <Spinner name="spinner" className="h-4 w-4" />
+          <Icon name="spinner" />
           লোড হচ্ছে...
         </span>
       ) : (

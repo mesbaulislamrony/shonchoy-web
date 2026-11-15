@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import * as React from "react";
+import * as React from 'react';
 
 type SegmentedOption = {
   label: string;
@@ -13,12 +13,7 @@ type SegmentedProps = {
   activeColor?: string;
 };
 
-/** Two-option segmented control. */
-export function Segmented({
-  options,
-  defaultIndex = 0,
-  activeColor = "#0b8a45",
-}: SegmentedProps) {
+export function Segmented({ options, defaultIndex = 0, activeColor = '#0b8a45' }: SegmentedProps) {
   const [active, setActive] = React.useState<number>(defaultIndex);
 
   return (
@@ -30,9 +25,8 @@ export function Segmented({
           className={`rounded-[12px] px-[12px] py-[8px] text-[14px] font-[600] transition-all ${
             active === index
               ? `bg-[${activeColor}] text-white shadow-[0_2px_12px_rgba(10,60,30,0.08)]`
-              : "bg-white text-[#44574b]"
-          }`}
-        >
+              : 'bg-white text-[#44574b]'
+          }`}>
           {option.label}
         </button>
       ))}

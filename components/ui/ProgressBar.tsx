@@ -4,12 +4,7 @@ type ProgressBarProps = {
   height?: number;
 };
 
-/** Progress bar showing `percent` (0-100). */
-export function ProgressBar({
-  percent,
-  color = "#0b8a45",
-  height = 8,
-}: ProgressBarProps) {
+export function ProgressBar({ percent, color = '#0b8a45', height = 8 }: ProgressBarProps) {
   const clamped = Math.max(0, Math.min(100, percent));
 
   return (

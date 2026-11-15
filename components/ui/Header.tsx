@@ -1,7 +1,7 @@
-import * as React from "react";
-import { BackLink as BackLinkComponent } from "./BackLink";
+import * as React from 'react';
+import { BackLink as BackLinkComponent } from './BackLink';
 
-type HeaderTone = "green" | "rose";
+type HeaderTone = 'green' | 'rose';
 
 type HeaderProps = {
   title: string;
@@ -11,18 +11,9 @@ type HeaderProps = {
   tone?: HeaderTone;
 };
 
-/** Green/rose gradient header with rounded bottom, 44px back button, optional title/subtitle and right node. */
-export function Header({
-  title,
-  subtitle,
-  backHref,
-  right,
-  tone = "green",
-}: HeaderProps) {
+export function Header({ title, subtitle, backHref, right, tone = 'green' }: HeaderProps) {
   const gradient =
-    tone === "rose"
-      ? "linear-gradient(160deg,#c2334d,#8f1f36)"
-      : "linear-gradient(160deg,#0b8a45,#0a6e38)";
+    tone === 'rose' ? 'linear-gradient(160deg,#c2334d,#8f1f36)' : 'linear-gradient(160deg,#0b8a45,#0a6e38)';
 
   return (
     <header className={`rounded-b-[28px] bg-[${gradient}] px-6 pb-[84px] pt-11 text-white`}>

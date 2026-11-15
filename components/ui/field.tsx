@@ -1,27 +1,26 @@
-import * as React from "react";
+import * as React from 'react';
 
 type FieldProps = {
   label: string;
   placeholder?: string;
   value?: string;
   defaultValue?: string;
-  type?: "text" | "tel" | "password" | "number" | "email";
+  type?: 'text' | 'tel' | 'password' | 'number' | 'email';
   locked?: boolean;
   className?: string;
   name?: string;
   autoComplete?: string;
-  inputMode?: "text" | "email" | "tel" | "search" | "url";
+  inputMode?: 'text' | 'email' | 'tel' | 'search' | 'url';
   children?: React.ReactNode;
 };
 
-/** Label + styled static input (design/add-wallet.html). */
 export function Field({
   label,
   placeholder,
   value,
-  type = "text",
+  type = 'text',
   locked = false,
-  className = "",
+  className = '',
   name,
   autoComplete,
   inputMode,
@@ -29,9 +28,7 @@ export function Field({
 }: FieldProps) {
   return (
     <div className={className}>
-      <label className="mb-1.5 block text-[14px] font-[500] text-[#44574b]">
-        {label}
-      </label>
+      <label className="mb-1.5 block text-[14px] font-[500] text-[#44574b]">{label}</label>
       <input
         name={name}
         autoComplete={autoComplete}
@@ -41,8 +38,8 @@ export function Field({
         placeholder={placeholder}
         disabled={locked}
         className={`w-full bg-slate-50 border border-slate-300 rounded px-4 py-3 text-base text-slate-900 placeholder:text-[#5d6f64] outline-none transition-colors ${
-          locked ? "cursor-not-allowed opacity-70" : "hover:bg-white"
-        } ${children ? "pr-[44px]" : ""}`}
+          locked ? 'cursor-not-allowed opacity-70' : 'hover:bg-white'
+        } ${children ? 'pr-[44px]' : ''}`}
       />
       {children}
     </div>
