@@ -86,19 +86,7 @@ export function DepositContent() {
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">তারিখ ও সময়</div>
         <div className="flex min-h-[48px] items-center justify-between rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
           <span>আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM</span>
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#7b8c82"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <rect x="3" y="5" width="18" height="16" rx="2" />
-            <path d="M3 10h18M8 3v4M16 3v4" />
-          </svg>
+          <Icon name="calender">
         </div>
 
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">নোট (ঐচ্ছিক)</div>

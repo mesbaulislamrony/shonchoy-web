@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import { Field } from './field';
-import Icon from './Icon';
 
 type PasswordFieldProps = {
   label: string;

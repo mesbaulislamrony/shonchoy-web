@@ -1,5 +1,7 @@
 'use client';
 
+import { BackLink } from '@/components/ui/BackLink';
+import { ROUTES } from '@/lib/routes';
 import * as React from 'react';
 
 const TYPE_TABS = ['খরচ', 'আয়'];
@@ -13,23 +15,7 @@ export function AddCategoryContent() {
     <>
       <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="পিছনে যান"
-            className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true">
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
-          </button>
+          <BackLink href={ROUTES.categories}>
           <span className="text-[20px] font-bold">নতুন বিষয় যোগ করুন</span>
         </div>
         <div className="mt-[14px] text-[14px] opacity-95">ধরন, নাম আর রঙ দিয়ে নতুন বিষয় বানান</div>

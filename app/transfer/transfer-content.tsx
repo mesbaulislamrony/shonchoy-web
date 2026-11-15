@@ -47,18 +47,7 @@ export function WalletTransferContent() {
             type="button"
             aria-label="ওয়ালেট অদলবদল করুন"
             className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-[#f4f8f5] bg-[#0b8a45]">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true">
-              <path d="M8 4v16M8 20l-4-4M8 20l4-4M16 20V4M16 4l-4 4M16 4l4 4" />
-            </svg>
+            <Icon name="toggle">
           </button>
         </div>
 
@@ -107,19 +96,7 @@ export function WalletTransferContent() {
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">তারিখ ও সময়</div>
         <div className="flex min-h-[48px] items-center justify-between rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
           <span>আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM</span>
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#7b8c82"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <rect x="3" y="5" width="18" height="16" rx="2" />
-            <path d="M3 10h18M8 3v4M16 3v4" />
-          </svg>
+          <Icon name="calender">
         </div>
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">নোট (ঐচ্ছিক)</div>
         <div className="min-h-[48px] rounded-[12px] border border-[#d5e0d9] px-[14px] py-3 text-[16px] text-[#5d6f64]">

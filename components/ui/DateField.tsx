@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import Icon from './Icon';
 
 type DateFieldProps = {
   value: string;

@@ -13,23 +13,7 @@ export function EditCategoryContent() {
     <>
       <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="পিছনে যান"
-            className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true">
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
-          </button>
+          <BackLink href={ROUTES.categories}>
           <span className="text-[20px] font-bold">বিষয় সম্পাদনা</span>
         </div>
         <div className="mt-[14px] text-[14px] opacity-95">নাম, ধরন, রঙ আর সীমা বদলাতে পারবেন</div>

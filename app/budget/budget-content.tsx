@@ -1,5 +1,7 @@
 'use client';
 
+import { BackLink } from '@/components/ui/BackLink';
+import { ROUTES } from '@/lib/routes';
 import * as React from 'react';
 
 const QUICK_AMOUNTS = ['১০,০০০', '১৫,০০০', '২০,০০০', '২৫,০০০', '৩০,০০০'];
@@ -13,23 +15,7 @@ export function MonthlyBudgetContent() {
     <>
       <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="পিছনে যান"
-            className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true">
-              <path d="M15 6l-6 6 6 6" />
-            </svg>
-          </button>
+          <BackLink href={ROUTES.profile} />
           <span className="text-[20px] font-bold">মাসিক বাজেট</span>
         </div>
         <div className="mt-[14px] text-[14px] opacity-95">প্রতি মাসে কত টাকা খরচ করবেন ঠিক করুন</div>
@@ -115,18 +101,7 @@ export function MonthlyBudgetContent() {
         </div>
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-[14px]">
           <div className="flex-1 text-[15px] font-semibold">বিষয় অনুযায়ী সীমা ঠিক করুন</div>
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#7b8c82"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
+          <Icon name="arrow-right" />
         </div>
       </div>
 

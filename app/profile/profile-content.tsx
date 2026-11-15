@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { ROUTES } from '@/lib/routes';
+import Icon from '@/components/ui/Icon';
 
 export function ProfileContent() {
   const [notifications, setNotifications] = React.useState(true);
@@ -18,21 +19,11 @@ export function ProfileContent() {
             <div className="text-[22px] font-bold">রাফি আহমেদ</div>
             <div className="text-[14px] opacity-95">rafi@example.com</div>
           </div>
-          <Link href={ROUTES.profileEdit}
+          <Link
+            href={ROUTES.profileEdit}
             aria-label="প্রোফাইল সম্পাদনা"
             className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true">
-              <path d="M4 20h4L19 9l-4-4L4 16v4z" />
-            </svg>
+            <Icon name="pencil" />
           </Link>
         </div>
       </header>
@@ -59,92 +50,48 @@ export function ProfileContent() {
             ও
           </div>
           <div className="flex-1 text-[15px] font-medium">
-              <Link href={ROUTES.wallets} className="hover:underline">
-                আমার ওয়ালেট
-              </Link>
-            </div>
+            <Link href={ROUTES.wallets} className="hover:underline">
+              আমার ওয়ালেট
+            </Link>
+          </div>
           <span className="text-[13px] text-[#44574b]">৪টি</span>
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#7b8c82"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
+          <Icon name="arrow-right" />
         </div>
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#e3f4e9] text-[16px] font-bold text-[#0b8a45]">
             খ
           </div>
           <div className="flex-1 text-[15px] font-bold">
-              <Link href={ROUTES.expense} className="hover:underline">
-                খরচের বিষয়
-              </Link>
-            </div>
+            <Link href={ROUTES.expense} className="hover:underline">
+              খরচের বিষয়
+            </Link>
+          </div>
           <span className="text-[13px] text-[#44574b]">৮টি</span>
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#7b8c82"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
+          <Icon name="arrow-right" />
         </div>
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#fdeedd] text-[16px] font-bold text-[#c25f00]">
             ব
           </div>
           <div className="flex-1 text-[15px] font-medium">
-              <Link href={ROUTES.budget} className="hover:underline">
-                মাসিক বাজেট
-              </Link>
-            </div>
+            <Link href={ROUTES.budget} className="hover:underline">
+              মাসিক বাজেট
+            </Link>
+          </div>
           <span className="text-[13px] text-[#44574b]">২৫,০০০ টাকা</span>
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#7b8c82"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
+          <Icon name="arrow-right" />
         </div>
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#fdeedd] text-[16px] font-bold text-[#c25f00]">
             ব
           </div>
           <div className="flex-1 text-[15px] font-medium">
-              <Link href={ROUTES.bokeya} className="hover:underline">
-                বকেয়া হিসাব
-              </Link>
-            </div>
+            <Link href={ROUTES.bokeya} className="hover:underline">
+              বকেয়া হিসাব
+            </Link>
+          </div>
           <span className="text-[13px] text-[#44574b]">২৫,০০০ টাকা</span>
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#7b8c82"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
+          <Icon name="arrow-right" />
         </div>
       </div>
 
@@ -167,54 +114,21 @@ export function ProfileContent() {
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-[14px]">
           <div className="flex-1 text-[15px] font-medium">ভাষা</div>
           <span className="text-[13px] text-[#44574b]">বাংলা</span>
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#7b8c82"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
+          <Icon name="arrow-right" />
         </div>
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-[14px]">
           <div className="flex-1 text-[15px] font-medium">
-              <Link href={ROUTES.changePassword} className="hover:underline">
-                পাসওয়ার্ড ও নিরাপত্তা
-              </Link>
-            </div>
+            <Link href={ROUTES.changePassword} className="hover:underline">
+              পাসওয়ার্ড ও নিরাপত্তা
+            </Link>
+          </div>
           <span className="text-[13px] text-[#44574b]" />
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#7b8c82"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
+          <Icon name="arrow-right" />
         </div>
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-[14px]">
           <div className="flex-1 text-[15px] font-medium">সাহায্য ও সহায়তা</div>
           <span className="text-[13px] text-[#44574b]" />
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#7b8c82"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
+          <Icon name="arrow-right" />
         </div>
       </div>
 

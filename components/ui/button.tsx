@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import Icon from './Icon';
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary' | 'danger' | 'ghost';

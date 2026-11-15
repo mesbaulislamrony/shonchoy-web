@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { Icon } from './Icon';
 
 export function AuthHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (

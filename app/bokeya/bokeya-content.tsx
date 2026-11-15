@@ -298,19 +298,7 @@ export function BokeyaContent() {
                 <button
                   type="button"
                   className="flex min-h-[44px] flex-1 items-center justify-center gap-[6px] rounded-[12px] border border-[#d5e0d9] bg-white text-[15px] font-semibold text-[#14291c]">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke={it.reminderColor}
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true">
-                    <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-                    <path d="M10 21a2 2 0 0 0 4 0" />
-                  </svg>
+                  <Icon name="reminder" />
                   রিমাইন্ডার
                 </button>
               </div>

@@ -1,6 +1,7 @@
 'use client';
 
-import { BackLink } from '@/components/BackLink';
+import { BackLink } from '@/components/ui/BackLink';
+import { ROUTES } from '@/lib/routes';
 import * as React from 'react';
 
 const QUICK_AMOUNTS = ['৫০', '১০০', '২০০', '৫০০', '১,০০০'];
@@ -27,7 +28,7 @@ export function AddExpenseContent() {
     <>
       <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
-          <BackLink href="/expense" />
+          <BackLink href={ROUTES.expense} />
           <span className="text-[20px] font-bold">খরচ যোগ করুন</span>
         </div>
         <div className="mt-[14px] text-[14px] opacity-95">কত টাকা, কোন বিষয়ে খরচ করলেন লিখে রাখুন</div>

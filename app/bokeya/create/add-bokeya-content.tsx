@@ -99,19 +99,7 @@ export function AddBokeyaContent() {
         <div className="mt-4 text-[14px] text-[#44574b]">ফেরত পাওয়ার মেয়াদ (ঐচ্ছিক)</div>
         <div className="flex min-h-[48px] items-center justify-between rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
           <span>৩০ অক্টোবর, ২০২৬</span>
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#7b8c82"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <rect x="3" y="5" width="18" height="16" rx="2" />
-            <path d="M3 10h18M8 3v4M16 3v4" />
-          </svg>
+          <Icon name="calendar" />
         </div>
 
         <div className="mt-4 text-[14px] text-[#44574b]">নোট (ঐচ্ছিক)</div>
