@@ -1,8 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { BackLink } from '@/components/BackLink';
+import { BackLink } from '@/components/ui/BackLink';
 import { ROUTES } from '@/lib/routes';
+import { ArrowDownUp, Calendar } from 'lucide-react';
 
 const QUICK_AMOUNTS = ['১,০০০', '২,৫০০', '৫,০০০', 'সব টাকা'];
 const TO_WALLETS = [
@@ -47,7 +48,7 @@ export function WalletTransferContent() {
             type="button"
             aria-label="ওয়ালেট অদলবদল করুন"
             className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-[#f4f8f5] bg-[#0b8a45]">
-            <Icon name="toggle">
+            <ArrowDownUp />
           </button>
         </div>
 
@@ -96,7 +97,7 @@ export function WalletTransferContent() {
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">তারিখ ও সময়</div>
         <div className="flex min-h-[48px] items-center justify-between rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
           <span>আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM</span>
-          <Icon name="calender">
+          <Calendar />
         </div>
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">নোট (ঐচ্ছিক)</div>
         <div className="min-h-[48px] rounded-[12px] border border-[#d5e0d9] px-[14px] py-3 text-[16px] text-[#5d6f64]">

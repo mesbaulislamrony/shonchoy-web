@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { ROUTES } from '@/lib/routes';
-import Icon from '@/components/ui/Icon';
+import { ChevronRight, Pencil } from 'lucide-react';
 
 export function ProfileContent() {
   const [notifications, setNotifications] = React.useState(true);
@@ -23,7 +23,7 @@ export function ProfileContent() {
             href={ROUTES.profileEdit}
             aria-label="প্রোফাইল সম্পাদনা"
             className="flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]">
-            <Icon name="pencil" />
+            <Pencil />
           </Link>
         </div>
       </header>
@@ -55,7 +55,7 @@ export function ProfileContent() {
             </Link>
           </div>
           <span className="text-[13px] text-[#44574b]">৪টি</span>
-          <Icon name="arrow-right" />
+          <ChevronRight />
         </div>
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#e3f4e9] text-[16px] font-bold text-[#0b8a45]">
@@ -67,7 +67,7 @@ export function ProfileContent() {
             </Link>
           </div>
           <span className="text-[13px] text-[#44574b]">৮টি</span>
-          <Icon name="arrow-right" />
+          <ChevronRight />
         </div>
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#fdeedd] text-[16px] font-bold text-[#c25f00]">
@@ -79,7 +79,7 @@ export function ProfileContent() {
             </Link>
           </div>
           <span className="text-[13px] text-[#44574b]">২৫,০০০ টাকা</span>
-          <Icon name="arrow-right" />
+          <ChevronRight />
         </div>
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#fdeedd] text-[16px] font-bold text-[#c25f00]">
@@ -91,7 +91,7 @@ export function ProfileContent() {
             </Link>
           </div>
           <span className="text-[13px] text-[#44574b]">২৫,০০০ টাকা</span>
-          <Icon name="arrow-right" />
+          <ChevronRight />
         </div>
       </div>
 
@@ -114,7 +114,7 @@ export function ProfileContent() {
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-[14px]">
           <div className="flex-1 text-[15px] font-medium">ভাষা</div>
           <span className="text-[13px] text-[#44574b]">বাংলা</span>
-          <Icon name="arrow-right" />
+          <ChevronRight />
         </div>
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-[14px]">
           <div className="flex-1 text-[15px] font-medium">
@@ -123,12 +123,12 @@ export function ProfileContent() {
             </Link>
           </div>
           <span className="text-[13px] text-[#44574b]" />
-          <Icon name="arrow-right" />
+          <ChevronRight />
         </div>
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-[14px]">
           <div className="flex-1 text-[15px] font-medium">সাহায্য ও সহায়তা</div>
           <span className="text-[13px] text-[#44574b]" />
-          <Icon name="arrow-right" />
+          <ChevronRight />
         </div>
       </div>
 

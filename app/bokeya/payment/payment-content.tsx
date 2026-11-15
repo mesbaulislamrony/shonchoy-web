@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { Calendar } from 'lucide-react';
 
 export function PaymentContent() {
   const [wallet, setWallet] = React.useState(0);
@@ -87,7 +88,7 @@ export function PaymentContent() {
         <div className="mt-4 text-[14px] text-[#44574b]">তারিখ</div>
         <div className="flex min-h-[48px] items-center justify-between rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
           <span>আজ, ১৭ অক্টোবর ২০২৬</span>
-          <Icon name="calendar" />
+          <Calendar />
         </div>
 
         <div className="mt-4 text-[14px] text-[#44574b]">নোট (ঐচ্ছিক)</div>

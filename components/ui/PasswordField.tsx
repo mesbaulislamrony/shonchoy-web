@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { Field } from './field';
+import { Eye } from 'lucide-react';
 
 type PasswordFieldProps = {
   label: string;
@@ -20,7 +21,7 @@ export function PasswordField({ label, placeholder, value, locked = false }: Pas
         type="button"
         aria-label="পাসওয়ার্ড দেখুন"
         className="absolute top-1/2 right-[6px] flex h-11 w-11 -translate-y-1/2 items-center justify-center">
-        <Icon name="eye" />
+        <Eye />
       </button>
     </Field>
   );

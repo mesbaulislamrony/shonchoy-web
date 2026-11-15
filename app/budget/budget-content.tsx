@@ -3,6 +3,7 @@
 import { BackLink } from '@/components/ui/BackLink';
 import { ROUTES } from '@/lib/routes';
 import * as React from 'react';
+import { ChevronRight } from 'lucide-react';
 
 const QUICK_AMOUNTS = ['১০,০০০', '১৫,০০০', '২০,০০০', '২৫,০০০', '৩০,০০০'];
 const THRESHOLDS = ['৫০%', '৭০%', '৮০%', '৯০%'];
@@ -101,7 +102,7 @@ export function MonthlyBudgetContent() {
         </div>
         <div className="flex items-center gap-3 border-t border-[#e8efea] py-[14px]">
           <div className="flex-1 text-[15px] font-semibold">বিষয় অনুযায়ী সীমা ঠিক করুন</div>
-          <Icon name="arrow-right" />
+          <ChevronRight />
         </div>
       </div>
 

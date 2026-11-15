@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ROUTES } from '@/lib/routes';
+import { Bell, ArrowDown, ArrowRightLeft, ArrowDownToLine, ArrowUpToLine } from 'lucide-react';
 
 /** Home screen — pure presentational UI (no API / data logic). */
 export function HomeContent() {
@@ -15,7 +16,7 @@ export function HomeContent() {
             href={ROUTES.notifications}
             aria-label="নোটিফিকেশন"
             className="relative flex h-11 w-11 items-center justify-center rounded-[14px] border-0 bg-white/[0.18]">
-            <Icon name="bell" />
+            <Bell />
             <span className="absolute top-[10px] right-[11px] h-[9px] w-[9px] rounded-full border-2 border-[#0b8a45] bg-[#ffd24a]" />
           </Link>
         </div>
@@ -43,19 +44,19 @@ export function HomeContent() {
         <Link
           href={ROUTES.deposit}
           className="flex min-h-[76px] flex-1 flex-col items-center justify-center gap-1.5 rounded-[16px] border-0 bg-white px-1 text-[14px] font-semibold text-[#14291c] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-          <Icon name="chevron-down" />
+          <ArrowUpToLine />
           টাকা জমা
         </Link>
         <Link
           href={ROUTES.withdraw}
           className="flex min-h-[76px] flex-1 flex-col items-center justify-center gap-1.5 rounded-[16px] border-0 bg-white px-1 text-[14px] font-semibold text-[#14291c] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-          <Icon name="chevron-up" />
+          <ArrowDownToLine />
           টাকা তুলুন
         </Link>
         <Link
           href={ROUTES.transfer}
           className="flex min-h-[76px] flex-1 flex-col items-center justify-center gap-1.5 rounded-[16px] border-0 bg-white px-1 text-[14px] font-semibold text-[#14291c] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-          <Icon name="chevron-bi" />
+          <ArrowRightLeft />
           ট্রান্সফার
         </Link>
       </div>
@@ -125,7 +126,7 @@ export function HomeContent() {
           <Link
             href={ROUTES.expense}
             className="flex min-h-[76px] flex-1 flex-col items-center justify-center gap-1.5 rounded-[16px] border-0 bg-white px-1 text-[14px] font-semibold text-[#14291c] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-            <Icon name="arrow-down" />
+            <ArrowDown />
             সব বিষয় দেখুন
           </Link>
         </div>

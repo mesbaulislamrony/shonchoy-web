@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { BackLink } from '@/components/ui/BackLink';
 import { ROUTES } from '@/lib/routes';
+import { Calendar } from 'lucide-react';
 
 const WALLETS = [
   { name: 'বিকাশ', balance: '২৮,৪০০' },
@@ -65,7 +66,7 @@ export function WithdrawContent() {
         <div className="mb-2 text-[14px] text-[#44574b]">তারিখ ও সময়</div>
         <div className="flex min-h-[48px] items-center justify-between rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
           <span>আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM</span>
-          <Icon name="calender">
+          <Calendar />
         </div>
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">নোট (ঐচ্ছিক)</div>
         <div className="flex min-h-[48px] items-center rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#5d6f64]">

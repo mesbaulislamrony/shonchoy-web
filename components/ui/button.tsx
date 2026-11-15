@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { LoaderCircle } from 'lucide-react';
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
@@ -42,7 +43,7 @@ export function Button({
       {...props}>
       {loading ? (
         <span className="flex items-center gap-2">
-          <Icon name="spinner" />
+          <LoaderCircle />
           লোড হচ্ছে...
         </span>
       ) : (

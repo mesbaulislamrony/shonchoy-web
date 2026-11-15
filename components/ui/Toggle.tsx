@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { Check } from 'lucide-react';
 
 type ToggleProps = {
   defaultOn?: boolean;
@@ -25,7 +26,7 @@ export function Toggle({ defaultOn = false, label }: ToggleProps) {
           className="absolute top-1 left-1 flex h-5 w-5 items-center justify-center rounded-full bg-white shadow"
           style={{ transition: 'transform 0.2s' }}>
           {on && (
-            <Icon name="toggle-indicator" />
+            <Check />
           )}
         </span>
       </button>

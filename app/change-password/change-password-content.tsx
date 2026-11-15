@@ -1,3 +1,4 @@
+import { Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Field } from '@/components/ui/field';
@@ -50,15 +51,15 @@ export function ChangePasswordContent() {
       <Card className="mt-4 mx-4 !px-4 !pt-3 !pb-4">
         <div className="mb-1 text-[14px] font-semibold">পাসওয়ার্ডে যা থাকতে হবে</div>
         <div className="flex items-center gap-[10px] py-[5px] text-[14px] text-[#14291c]">
-          <Icon name="eye">
+          <Eye />
           কমপক্ষে ৬টি অক্ষর
         </div>
         <div className="flex items-center gap-[10px] py-[5px] text-[14px] text-[#14291c]">
-          <Icon name="eye">
+          <Eye />
           নতুন ও আবার দেওয়া পাসওয়ার্ড মিলতে হবে
         </div>
         <div className="flex items-center gap-[10px] py-[5px] text-[14px] text-[#14291c]">
-          <Icon name="eye">
+          <Eye />
           বর্তমান পাসওয়ার্ড থেকে আলাদা হতে হবে
         </div>
       </Card>

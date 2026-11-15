@@ -1,3 +1,6 @@
+import { BackLink } from "@/components/ui/BackLink";
+import { ROUTES } from "@/lib/routes";
+
 type Notif = {
   title: string;
   time: string;

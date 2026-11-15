@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { Calendar } from 'lucide-react';
 
 export function AddBokeyaContent() {
   const [tab, setTab] = React.useState(1); // 0 = আমি টাকা দেবো, 1 = আমি টাকা পাবো
@@ -99,7 +100,7 @@ export function AddBokeyaContent() {
         <div className="mt-4 text-[14px] text-[#44574b]">ফেরত পাওয়ার মেয়াদ (ঐচ্ছিক)</div>
         <div className="flex min-h-[48px] items-center justify-between rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
           <span>৩০ অক্টোবর, ২০২৬</span>
-          <Icon name="calendar" />
+          <Calendar />
         </div>
 
         <div className="mt-4 text-[14px] text-[#44574b]">নোট (ঐচ্ছিক)</div>

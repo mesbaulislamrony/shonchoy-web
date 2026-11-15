@@ -4,6 +4,7 @@ import { ROUTES } from '@/lib/routes';
 import { BackLink } from '@/components/ui/BackLink';
 import Link from 'next/link';
 import * as React from 'react';
+import { BellRing } from 'lucide-react';
 
 type DebtItem = {
   initial: string;
@@ -298,7 +299,7 @@ export function BokeyaContent() {
                 <button
                   type="button"
                   className="flex min-h-[44px] flex-1 items-center justify-center gap-[6px] rounded-[12px] border border-[#d5e0d9] bg-white text-[15px] font-semibold text-[#14291c]">
-                  <Icon name="reminder" />
+                  <BellRing />
                   রিমাইন্ডার
                 </button>
               </div>
