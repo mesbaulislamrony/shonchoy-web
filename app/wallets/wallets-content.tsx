@@ -1,5 +1,6 @@
 import { ROUTES } from '@/lib/routes';
 import Link from 'next/link';
+import { Header } from '@/components/ui/Header';
 
 /** Wallets screen — pure presentational UI (no API / data logic). */
 export function WalletsContent() {
@@ -44,14 +45,7 @@ export function WalletsContent() {
 
   return (
     <>
-      <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
-        <div className="flex items-center gap-3">
-          <span className="text-[20px] font-bold">আমার ওয়ালেট</span>
-        </div>
-        <div className="mt-[14px] text-[14px] opacity-95">মোট ব্যালেন্স</div>
-        <div className="text-[36px] font-bold leading-[1.2]">৬৩,৪৫০ টাকা</div>
-        <div className="mt-[2px] text-[13px] opacity-95">৪টি ওয়ালেট যুক্ত আছে</div>
-      </header>
+      <Header title="আমার ওয়ালেট" subtitle="৬৩,৪৫০ টাকা" />
 
       <div className="h-0 -mt-[52px]" />
 

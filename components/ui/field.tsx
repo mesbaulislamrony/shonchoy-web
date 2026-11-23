@@ -37,7 +37,7 @@ export function Field({
   };
   return (
     <div className={className}>
-      <label className="mb-2 block text-sm font-normal text-slate-600">{label}</label>
+      <label className="mb-1 block text-sm font-normal text-slate-600">{label}</label>
       <div className={children ? 'relative' : ''}>
         <input
           name={name}
