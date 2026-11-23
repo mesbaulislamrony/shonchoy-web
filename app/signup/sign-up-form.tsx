@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
 import { AuthHeader } from "@/components/ui/AuthHeader";
-import { Card } from "@/components/ui/card";
+import { Card } from "@/components/ui/Card";
 import { Field } from "@/components/ui/field";
 import { PasswordField } from "@/components/ui/PasswordField";
 

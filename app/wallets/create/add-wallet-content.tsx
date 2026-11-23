@@ -1,79 +1,94 @@
 'use client';
 
 import * as React from 'react';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/Card';
 import { Field } from '@/components/ui/field';
-import { BackLink } from '@/components/ui/BackLink';
+import { Header } from '@/components/ui/Header';
 
-const COLORS = ['#d12053', '#c25f00', '#7a4bb0', '#1a6fb5', '#0b8a45'];
+const COLORS = [
+  { name: 'pink', className: 'flex size-12 items-center justify-center rounded-full bg-pink-600' },
+  { name: 'orange', className: 'flex size-12 items-center justify-center rounded-full bg-orange-600' },
+  { name: 'violet', className: 'flex size-12 items-center justify-center rounded-full bg-violet-600' },
+  { name: 'sky', className: 'flex size-12 items-center justify-center rounded-full bg-sky-600' },
+  { name: 'emerald', className: 'flex size-12 items-center justify-center rounded-full bg-emerald-700' },
+];
 
 export function AddWalletContent() {
-  const [selectedColor, setSelectedColor] = React.useState(0);
+  const [selectedColor, setSelectedColor] = React.useState(COLORS[0].name);
   const [principal, setPrincipal] = React.useState(false);
+  const toggleClasses = principal
+    ? 'relative h-7 w-12 rounded-full bg-emerald-700'
+    : 'relative h-7 w-12 rounded-full bg-slate-300';
+  const knobClasses = principal
+    ? 'absolute left-1 top-1 size-5 translate-x-5 rounded-full bg-white'
+    : 'absolute left-1 top-1 size-5 rounded-full bg-white';
 
   return (
     <>
-      <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
-        <div className="flex items-center gap-3">
-          <BackLink href="/wallets" />
-          <span className="text-[20px] font-bold">নতুন ওয়ালেট যোগ করুন</span>
-        </div>
-        <div className="mt-[14px] text-[14px] opacity-95">ওয়ালেটের নাম ও নম্বর দিয়ে যুক্ত করুন</div>
-      </header>
+      <Header title="নতুন ওয়ালেট যোগ করুন" subtitle="ওয়ালেটের নাম ও নম্বর দিয়ে যুক্ত করুন" backHref="/wallets" />
 
-      <div className="mx-4 -mt-[40px] rounded-[20px] bg-white px-4 pt-[2px] pb-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <Field className="mt-[14px]" label="ওয়ালেটের নাম" type="text" name="name" placeholder="যেমন: আমার বিকাশ" />
-        <Field
-          className="mt-[14px]"
-          label="অ্যাকাউন্ট নম্বর"
-          type="tel"
-          name="accountNumber"
-          placeholder="০১XXXXXXXXX"
-        />
-        <Field className="mt-[14px]" label="শুরুর ব্যালেন্স (ঐচ্ছিক)" type="text" name="balance" placeholder="০ টাকা" />
-        <div className="mt-[6px] text-[12px] text-[#44574b]">
-          শুধু ওয়ালেট বানানোর সময় দেওয়া যায়। পরে বদলাতে চাইলে জমা, উত্তোলন বা ট্রান্সফার করতে হবে
-        </div>
+      <div className="-mt-10 flex flex-col gap-4 px-4">
+        <Card>
+          <div className="flex flex-col gap-4">
+            <Field label="ওয়ালেটের নাম" type="text" name="name" placeholder="যেমন: আমার বিকাশ" />
+            <Field label="অ্যাকাউন্ট নম্বর" type="tel" name="accountNumber" placeholder="০১XXXXXXXXX" />
+            <Field label="শুরুর ব্যালেন্স (ঐচ্ছিক)" type="text" name="balance" placeholder="০ টাকা" />
+            <div className="text-xs font-normal text-slate-600">
+              শুধু ওয়ালেট বানানোর সময় দেওয়া যায়। পরে বদলাতে চাইলে জমা, উত্তোলন বা ট্রান্সফার করতে হবে
+            </div>
 
-        <div className="mt-[14px] text-[14px] text-[#44574b]">ওয়ালেটের রঙ (তালিকায় আলাদা করে চেনার জন্য)</div>
-        <div className="mt-[8px] flex gap-[10px]">
-          {COLORS.map((c, i) => (
+            <div className="flex flex-col gap-2">
+              <div className="text-sm font-normal text-slate-600">ওয়ালেটের রঙ (তালিকায় আলাদা করে চেনার জন্য)</div>
+              <div className="flex gap-3">
+                {COLORS.map((color) => (
+                  <button
+                    key={color.name}
+                    type="button"
+                    aria-label={color.name}
+                    aria-pressed={selectedColor === color.name}
+                    onClick={() => setSelectedColor(color.name)}
+                    className={color.className}>
+                    {selectedColor === color.name && (
+                      <svg
+                        aria-hidden="true"
+                        className="size-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="white"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round">
+                        <path d="m5 12 4 4L19 6" />
+                      </svg>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Card>
+
+        <Card>
+          <div className="flex items-center justify-between">
+            <span className="text-base font-semibold text-slate-900">প্রধান ওয়ালেট হিসেবে সেট করুন</span>
             <button
-              key={c}
               type="button"
-              aria-label={`রঙ ${i + 1}`}
-              onClick={() => setSelectedColor(i)}
-              className="h-11 w-11 rounded-full border-2 p-0"
-              style={{
-                background: c,
-                borderColor: i === selectedColor ? c : 'transparent',
-                boxShadow: 'inset 0 0 0 3px #fff',
-              }}
-            />
-          ))}
+              role="switch"
+              aria-label="প্রধান ওয়ালেট হিসেবে সেট করুন"
+              aria-checked={principal}
+              onClick={() => setPrincipal((value) => !value)}
+              className={toggleClasses}>
+              <span className={knobClasses} />
+            </button>
+          </div>
+        </Card>
+
+        <div className="pb-4">
+          <Button type="button" size="lg">
+            ওয়ালেট যোগ করুন
+          </Button>
         </div>
-      </div>
-
-      <div className="mx-4 mt-4 flex items-center justify-between rounded-[20px] bg-white px-4 py-3 text-[15px] font-medium shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <span>প্রধান ওয়ালেট হিসেবে সেট করুন</span>
-        <span
-          role="img"
-          aria-label={principal ? 'চালু' : 'বন্ধ'}
-          onClick={() => setPrincipal((v) => !v)}
-          className="relative inline-block h-7 w-12 cursor-pointer rounded-[14px]"
-          style={{ background: principal ? '#0b8a45' : '#d5e0d9' }}>
-          <span
-            className="absolute top-[3px] h-[22px] w-[22px] rounded-full bg-white"
-            style={{ left: principal ? '23px' : '3px' }}
-          />
-        </span>
-      </div>
-
-      <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
-        <button
-          type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
-          ওয়ালেট যোগ করুন
-        </button>
       </div>
     </>
   );

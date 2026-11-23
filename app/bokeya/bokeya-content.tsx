@@ -1,322 +1,242 @@
 'use client';
 
 import { ROUTES } from '@/lib/routes';
-import { BackLink } from '@/components/ui/BackLink';
+import { Avatar } from '@/components/ui/Avatar';
+import { Card } from '@/components/ui/Card';
+import { FixedCTA } from '@/components/ui/FixedCTA';
+import { Header } from '@/components/ui/Header';
+import { ProgressBar } from '@/components/ui/ProgressBar';
+import { Segmented } from '@/components/ui/Segmented';
+import { Tag } from '@/components/ui/Tag';
 import Link from 'next/link';
 import * as React from 'react';
 import { BellRing } from 'lucide-react';
 
 type DebtItem = {
   initial: string;
-  avatarBg: string;
-  avatarColor: string;
+  avatarTone: 'sky' | 'orange' | 'teal' | 'violet';
   name: string;
   sub: string;
-  subColor: string;
-  subWeight?: string;
+  subLate?: boolean;
   amountLabel: string;
   amount: string;
-  amountColor: string;
+  amountTone: 'emerald' | 'rose' | 'slate';
   paid: string;
   badge: string;
-  badgeBg: string;
-  badgeColor: string;
+  badgeTone: 'active' | 'partial' | 'paid';
   progress: number;
-  progressColor: string;
-  opacity?: number;
   buttons: boolean;
   buttonLabel?: string;
-  buttonColor?: string;
-  reminderColor?: string;
 };
 
 const RECEIVABLE: DebtItem[] = [
   {
     initial: 'র',
-    avatarBg: '#e2effa',
-    avatarColor: '#1a6fb5',
+    avatarTone: 'sky',
     name: 'রনি দাস',
     sub: 'মেয়াদ শেষ: ১২ অক্টোবর (৫ দিন আগে)',
-    subColor: '#b3261e',
-    subWeight: '600',
+    subLate: true,
     amountLabel: 'বাকি',
     amount: '২২,০০০ টাকা',
-    amountColor: '#0b8a45',
+    amountTone: 'emerald',
     paid: '৮,০০০ টাকা পরিশোধিত / ৩০,০০০',
     badge: 'আংশিক',
-    badgeBg: '#fdeedd',
-    badgeColor: '#a85200',
+    badgeTone: 'partial',
     progress: 26,
-    progressColor: '#0b8a45',
     buttons: true,
     buttonLabel: 'টাকা আদায়',
-    buttonColor: '#0b8a45',
-    reminderColor: '#0b8a45',
   },
   {
     initial: 'স',
-    avatarBg: '#fdeedd',
-    avatarColor: '#a85200',
+    avatarTone: 'orange',
     name: 'সুমি আক্তার',
     sub: 'মেয়াদ: ৫ নভেম্বর (২০ দিন বাকি)',
-    subColor: '#44574b',
     amountLabel: 'বাকি',
     amount: '১২,০০০ টাকা',
-    amountColor: '#0b8a45',
+    amountTone: 'emerald',
     paid: '০ টাকা পরিশোধিত / ১২,০০০',
     badge: 'চালু',
-    badgeBg: '#e2effa',
-    badgeColor: '#1a6fb5',
+    badgeTone: 'active',
     progress: 0,
-    progressColor: '#0b8a45',
     buttons: true,
     buttonLabel: 'টাকা আদায়',
-    buttonColor: '#0b8a45',
-    reminderColor: '#0b8a45',
   },
   {
     initial: 'ফ',
-    avatarBg: '#def3f3',
-    avatarColor: '#0a6e6e',
+    avatarTone: 'teal',
     name: 'ফারুক আলম',
     sub: 'পরিশোধ হয়েছে ৮ অক্টোবর',
-    subColor: '#44574b',
     amountLabel: 'মোট',
     amount: '৫,০০০ টাকা',
-    amountColor: '#44574b',
+    amountTone: 'slate',
     paid: '৫,০০০ টাকা পরিশোধিত / ৫,০০০',
     badge: 'পরিশোধিত',
-    badgeBg: '#e3f4e9',
-    badgeColor: '#0a6e38',
+    badgeTone: 'paid',
     progress: 100,
-    progressColor: '#0b8a45',
-    opacity: 0.8,
     buttons: false,
   },
 ];
 const PAYABLE: DebtItem[] = [
   {
     initial: 'ন',
-    avatarBg: '#e2effa',
-    avatarColor: '#1a6fb5',
+    avatarTone: 'sky',
     name: 'নুসরাত জাহান',
     sub: 'মেয়াদ শেষ: ১৪ অক্টোবর (৩ দিন আগে)',
-    subColor: '#b3261e',
-    subWeight: '600',
+    subLate: true,
     amountLabel: 'বাকি',
     amount: '৩,০০০ টাকা',
-    amountColor: '#c2334d',
+    amountTone: 'rose',
     paid: '১,০০০ টাকা পরিশোধিত / ৪,০০০',
     badge: 'আংশিক',
-    badgeBg: '#fdeedd',
-    badgeColor: '#a85200',
+    badgeTone: 'partial',
     progress: 25,
-    progressColor: '#c2334d',
     buttons: true,
     buttonLabel: 'টাকা পরিশোধ',
-    buttonColor: '#c2334d',
-    reminderColor: '#c2334d',
   },
   {
     initial: 'ম',
-    avatarBg: '#efe6f8',
-    avatarColor: '#7a4bb0',
+    avatarTone: 'violet',
     name: 'মিতা রহমান',
     sub: 'মেয়াদ: ২৫ অক্টোবর (৮ দিন বাকি)',
-    subColor: '#44574b',
     amountLabel: 'বাকি',
     amount: '৬,২০০ টাকা',
-    amountColor: '#c2334d',
+    amountTone: 'rose',
     paid: '৩,৮০০ টাকা পরিশোধিত / ১০,০০০',
     badge: 'আংশিক',
-    badgeBg: '#fdeedd',
-    badgeColor: '#a85200',
+    badgeTone: 'partial',
     progress: 38,
-    progressColor: '#c2334d',
     buttons: true,
     buttonLabel: 'টাকা পরিশোধ',
-    buttonColor: '#c2334d',
-    reminderColor: '#c2334d',
   },
   {
     initial: 'ত',
-    avatarBg: '#fdeedd',
-    avatarColor: '#a85200',
+    avatarTone: 'orange',
     name: 'তানভীর আহমেদ',
     sub: 'মেয়াদ: ১০ নভেম্বর (২৫ দিন বাকি)',
-    subColor: '#44574b',
     amountLabel: 'বাকি',
     amount: '৯,০০০ টাকা',
-    amountColor: '#c2334d',
+    amountTone: 'rose',
     paid: '০ টাকা পরিশোধিত / ৯,০০০',
     badge: 'চালু',
-    badgeBg: '#e2effa',
-    badgeColor: '#1a6fb5',
+    badgeTone: 'active',
     progress: 0,
-    progressColor: '#c2334d',
     buttons: true,
     buttonLabel: 'টাকা পরিশোধ',
-    buttonColor: '#c2334d',
-    reminderColor: '#c2334d',
   },
   {
     initial: 'জ',
-    avatarBg: '#def3f3',
-    avatarColor: '#0a6e6e',
+    avatarTone: 'teal',
     name: 'জাহিদ হাসান',
     sub: 'পরিশোধ হয়েছে ২ অক্টোবর',
-    subColor: '#44574b',
     amountLabel: 'মোট',
     amount: '৩,৫০০ টাকা',
-    amountColor: '#44574b',
+    amountTone: 'slate',
     paid: '৩,৫০০ টাকা পরিশোধিত / ৩,৫০০',
     badge: 'পরিশোধিত',
-    badgeBg: '#e3f4e9',
-    badgeColor: '#0a6e38',
+    badgeTone: 'paid',
     progress: 100,
-    progressColor: '#c2334d',
-    opacity: 0.8,
     buttons: false,
   },
 ];
 export function BokeyaContent() {
   const [tab, setTab] = React.useState(0);
   const isPayable = tab === 1;
-  const headerGrad = isPayable ? 'linear-gradient(160deg,#c2334d,#8f1f36)' : 'linear-gradient(160deg,#0b8a45,#0a6e38)';
-  const accent = isPayable ? '#c2334d' : '#0b8a45';
   const items = isPayable ? PAYABLE : RECEIVABLE;
 
   return (
     <>
-      <header className="rounded-b-[28px] px-5 pt-6 pb-[96px] text-white" style={{ background: headerGrad }}>
-        <div className="flex items-center gap-3">
-          <BackLink href={ROUTES.profile} />
-          <span className="flex-1 text-[20px] font-bold">বকেয়া হিসাব</span>
-        </div>
-        <div className="mt-3 text-[14px] opacity-95">কার কাছে কত পাবেন, কাকে কত দেবেন</div>
-      </header>
+      <Header title="বকেয়া হিসাব" subtitle="কার কাছে কত পাবেন, কাকে কত দেবেন" backHref={ROUTES.profile} tone={isPayable ? 'rose' : 'green'} />
 
-      <div className="mx-4 -mt-[66px] rounded-[20px] bg-white p-[16px_18px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <Card className="mx-4 -mt-10">
         <div className="flex">
           <div className="flex-1">
-            <div className="text-[13px] text-[#44574b]">মোট পাওনা</div>
-            <div className="text-[21px] font-bold text-[#0b8a45]">৪২,৫০০ টাকা</div>
+            <div className="text-sm font-normal text-slate-600">মোট পাওনা</div>
+            <div className="text-xl font-bold text-emerald-700">৪২,৫০০ টাকা</div>
           </div>
-          <div className="flex-1 border-l border-[#e8efea] pl-[18px]">
-            <div className="text-[13px] text-[#44574b]">মোট দেনা</div>
-            <div className="text-[21px] font-bold text-[#c2334d]">১৮,২০০ টাকা</div>
+          <div className="flex-1 border-l border-slate-300 pl-4">
+            <div className="text-sm font-normal text-slate-600">মোট দেনা</div>
+            <div className="text-xl font-bold text-rose-600">১৮,২০০ টাকা</div>
           </div>
         </div>
-        <div className="mt-[14px] flex h-2 overflow-hidden rounded-[5px]">
-          <div className="w-[70%] bg-[#0b8a45]" />
-          <div className="w-[30%] bg-[#c2334d]" />
+        <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-slate-200">
+          <div className="h-2 w-full rounded-full bg-emerald-700" style={{ width: '70%' }} />
+          <div className="h-2 w-full rounded-full bg-rose-600" style={{ width: '30%' }} />
         </div>
         <div className="mt-3 flex items-center justify-between">
-          <span className="text-[14px] text-[#44574b]">নিট ব্যালেন্স</span>
+          <span className="text-sm font-normal text-slate-600">নিট ব্যালেন্স</span>
           <span>
-            <b className="text-[18px] text-[#0b8a45]">+২৪,৩০০ টাকা</b>{' '}
-            <span className="rounded-[8px] bg-[#e3f4e9] px-[10px] py-[1px] text-[12px] font-semibold text-[#0a6e38]">
+            <b className="text-base font-bold text-emerald-700">+২৪,৩০০ টাকা</b>{' '}
+            <span className="rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-700">
               আপনি পাবেন
             </span>
           </span>
         </div>
-      </div>
+      </Card>
 
-      <div className="mx-4 mt-4 flex gap-1 rounded-[14px] bg-[#e3ece6] p-1">
-        <button
-          type="button"
-          onClick={() => setTab(0)}
-          className="flex min-h-[48px] flex-1 items-center justify-center rounded-[11px] text-[16px] font-bold"
-          style={{
-            background: tab === 0 ? '#0b8a45' : 'transparent',
-            color: tab === 0 ? '#fff' : '#44574b',
-            border: 0,
-            boxShadow: tab === 0 ? '0 2px 8px rgba(0,0,0,.15)' : 'none',
-          }}>
-          পাবো <span className="font-medium opacity-90">(৪)</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab(1)}
-          className="flex min-h-[48px] flex-1 items-center justify-center rounded-[11px] text-[16px] font-bold"
-          style={{
-            background: tab === 1 ? '#c2334d' : 'transparent',
-            color: tab === 1 ? '#fff' : '#44574b',
-            border: 0,
-            boxShadow: tab === 1 ? '0 2px 8px rgba(0,0,0,.15)' : 'none',
-          }}>
-          দেবো <span className="font-medium opacity-90">(৪)</span>
-        </button>
+      <div className="mx-4 mt-4">
+        <Segmented
+          options={[
+            { value: 'receivable', label: <>পাবো <span className="font-normal">(৪)</span></> },
+            { value: 'payable', label: <>দেবো <span className="font-normal">(৪)</span></> },
+          ]}
+          activeIndex={tab}
+          onChange={setTab}
+          tone={isPayable ? 'rose' : 'emerald'}
+        />
       </div>
       <div className="mx-4 mt-2">
         {items.map((it, idx) => (
-          <div
-            key={idx}
-            className="mt-3 rounded-[20px] bg-white p-[14px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]"
-            style={{ opacity: it.opacity ?? 1 }}>
+          <Card key={idx} className="mt-3">
             <div className="flex items-center gap-3">
-              <div
-                className="flex h-11 w-11 flex-none items-center justify-center rounded-full text-[18px] font-bold"
-                style={{ background: it.avatarBg, color: it.avatarColor }}>
-                {it.initial}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="text-[16px] font-semibold">{it.name}</div>
-                <div className="text-[12px]" style={{ color: it.subColor, fontWeight: it.subWeight ?? 400 }}>
+              <Avatar letter={it.initial} tone={it.avatarTone} />
+              <div className="flex-1">
+                <div className="text-base font-semibold text-slate-900">{it.name}</div>
+                <div className={it.subLate ? 'text-xs font-semibold text-red-600' : 'text-xs font-normal text-slate-600'}>
                   {it.sub}
                 </div>
               </div>
-              <div className="text-right">
-                <div className="text-[12px] text-[#44574b]">{it.amountLabel}</div>
-                <div className="text-[17px] font-bold" style={{ color: it.amountColor }}>
+              <div className="flex flex-col items-end">
+                <div className="text-xs font-normal text-slate-600">{it.amountLabel}</div>
+                <div className={it.amountTone === 'emerald' ? 'text-base font-bold text-emerald-700' : it.amountTone === 'rose' ? 'text-base font-bold text-rose-600' : 'text-base font-bold text-slate-600'}>
                   {it.amount}
                 </div>
               </div>
             </div>
             <div className="mt-3 flex items-center justify-between">
-              <span className="text-[12px] text-[#44574b]">{it.paid}</span>
-              <span
-                className="rounded-[8px] px-[10px] py-[1px] text-[12px] font-semibold"
-                style={{ background: it.badgeBg, color: it.badgeColor }}>
+              <span className="text-xs font-normal text-slate-600">{it.paid}</span>
+              <Tag tone={it.badgeTone}>
                 {it.badge}
-              </span>
+              </Tag>
             </div>
-            <div className="mt-[6px] h-2 overflow-hidden rounded-[5px] bg-[#e3ece6]">
-              <div
-                className="h-full rounded-[5px]"
-                style={{ width: `${it.progress}%`, background: it.progressColor }}
-              />
-            </div>
+            <div className="mt-2"><ProgressBar percent={it.progress} tone={isPayable ? 'rose' : 'emerald'} /></div>
             {it.buttons && (
-              <div className="mt-3 flex gap-[10px]">
+              <div className="mt-3 flex gap-2">
                 <Link
                   href={ROUTES.bokeyaPayment}
                   type="button"
-                  className="flex min-h-[44px] flex-[1.2] items-center justify-center rounded-[12px] border-0 text-[15px] font-semibold text-white"
-                  style={{ background: it.buttonColor }}>
+                  className={isPayable ? 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-rose-600 px-4 text-base font-semibold text-white' : 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-700 px-4 text-base font-semibold text-white'}>
                   {it.buttonLabel}
                 </Link>
                 <button
                   type="button"
-                  className="flex min-h-[44px] flex-1 items-center justify-center gap-[6px] rounded-[12px] border border-[#d5e0d9] bg-white text-[15px] font-semibold text-[#14291c]">
+                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-base font-semibold text-slate-900">
                   <BellRing />
                   রিমাইন্ডার
                 </button>
               </div>
             )}
-          </div>
+          </Card>
         ))}
       </div>
 
-      <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
+      <FixedCTA>
         <Link
           href={ROUTES.bokeyaCreate}
           type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 text-[18px] font-semibold text-white"
-          style={{ background: accent }}>
+          className={isPayable ? 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-base font-semibold text-white' : 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-base font-semibold text-white'}>
           + নতুন বকেয়া যোগ করুন
         </Link>
-      </div>
+      </FixedCTA>
     </>
   );
 }

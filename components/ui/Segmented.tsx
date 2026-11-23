@@ -3,7 +3,7 @@
 import * as React from 'react';
 
 type SegmentedOption = {
-  label: string;
+  label: React.ReactNode;
   value: string;
 };
 
@@ -11,10 +11,13 @@ type SegmentedProps = {
   options: SegmentedOption[];
   defaultIndex?: number;
   tone?: 'emerald' | 'rose';
+  activeIndex?: number;
+  onChange?: (index: number) => void;
 };
 
-export function Segmented({ options, defaultIndex = 0, tone = 'emerald' }: SegmentedProps) {
-  const [active, setActive] = React.useState<number>(defaultIndex);
+export function Segmented({ options, defaultIndex = 0, tone = 'emerald', activeIndex, onChange }: SegmentedProps) {
+  const [internalActive, setInternalActive] = React.useState<number>(defaultIndex);
+  const active = activeIndex ?? internalActive;
   const selectedClass = {
     emerald: 'flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-700 text-base font-semibold text-white',
     rose: 'flex h-12 flex-1 items-center justify-center rounded-xl bg-rose-600 text-base font-semibold text-white',
@@ -26,7 +29,10 @@ export function Segmented({ options, defaultIndex = 0, tone = 'emerald' }: Segme
         <button
           key={option.value}
           type="button"
-          onClick={() => setActive(index)}
+          onClick={() => {
+            setInternalActive(index);
+            onChange?.(index);
+          }}
           className={active === index ? selectedClass[tone] : 'flex h-12 flex-1 items-center justify-center rounded-xl text-base font-semibold text-slate-600'}>
           {option.label}
         </button>

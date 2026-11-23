@@ -1,6 +1,6 @@
 import { Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { Card } from '@/components/ui/Card';
 import { Field } from '@/components/ui/field';
 
 /** Change Password screen — pure presentational UI. */

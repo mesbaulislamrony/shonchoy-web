@@ -2,11 +2,12 @@
 
 import * as React from 'react';
 import { Calendar } from 'lucide-react';
+import { FixedCTA } from '@/components/ui/FixedCTA';
+import { Segmented } from '@/components/ui/Segmented';
+import { WalletPicker } from '@/components/ui/WalletPicker';
 
 export function AddBokeyaContent() {
   const [tab, setTab] = React.useState(1); // 0 = আমি টাকা দেবো, 1 = আমি টাকা পাবো
-  const [wallet, setWallet] = React.useState(0);
-
   const wallets = [
     { name: 'বিকাশ', balance: '২৮,৪০০' },
     { name: 'নগদ', balance: '১৯,২৫০' },
@@ -16,105 +17,69 @@ export function AddBokeyaContent() {
 
   return (
     <>
-      <div className="h-[200px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)]" />
-      <div className="absolute inset-0 bg-[rgba(20,41,28,0.55)]" />
-      <div className="absolute left-0 right-0 bottom-0 top-[40px] rounded-t-[24px] bg-white px-5 pt-[10px] pb-0">
-        <div className="mx-auto mb-[10px] h-[5px] w-11 rounded-[3px] bg-[#d5e0d9]" />
+      <div className="h-16 bg-emerald-700" />
+      <div className="fixed inset-0 bg-black/50" />
+      <div className="fixed inset-x-0 bottom-0 top-16 mx-auto max-w-sm overflow-y-auto rounded-t-2xl bg-white p-4 pb-24">
         <div className="flex items-center justify-between">
-          <span className="text-[20px] font-bold">নতুন বকেয়া যোগ করুন</span>
+          <span className="text-xl font-bold text-slate-900">নতুন বকেয়া যোগ করুন</span>
           <button
             type="button"
             aria-label="বন্ধ করুন"
-            className="flex h-11 w-11 items-center justify-center rounded-[12px] border-0 bg-[#f1f4f2] text-[20px] text-[#44574b]">
+            className="flex size-12 items-center justify-center rounded-xl bg-slate-200 text-xl text-slate-600">
             ✕
           </button>
         </div>
 
-        <div className="mt-2 flex gap-1 rounded-[14px] bg-[#e3ece6] p-1">
-          <button
-            type="button"
-            onClick={() => setTab(0)}
-            className="flex min-h-[48px] flex-1 items-center justify-center rounded-[11px] text-[15px] font-bold"
-            style={{
-              background: tab === 0 ? '#0b8a45' : 'transparent',
-              color: tab === 0 ? '#fff' : '#44574b',
-              border: 0,
-              boxShadow: tab === 0 ? '0 2px 8px rgba(0,0,0,.15)' : 'none',
-            }}>
-            আমি টাকা দেবো
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab(1)}
-            className="flex min-h-[48px] flex-1 items-center justify-center rounded-[11px] text-[15px] font-bold"
-            style={{
-              background: tab === 1 ? '#0b8a45' : 'transparent',
-              color: tab === 1 ? '#fff' : '#44574b',
-              border: 0,
-              boxShadow: tab === 1 ? '0 2px 8px rgba(0,0,0,.15)' : 'none',
-            }}>
-            আমি টাকা পাবো
-          </button>
+        <div className="mt-4">
+          <Segmented
+            options={[{ value: 'payable', label: 'আমি টাকা দেবো' }, { value: 'receivable', label: 'আমি টাকা পাবো' }]}
+            activeIndex={tab}
+            onChange={setTab}
+          />
         </div>
 
-        <div className="mt-4 text-[14px] text-[#44574b]">ব্যক্তির নাম</div>
-        <div className="flex min-h-[48px] items-center rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#5d6f64]">
+        <div className="mb-2 mt-4 text-sm font-normal text-slate-600">ব্যক্তির নাম</div>
+        <div className="flex h-12 items-center rounded-xl border border-slate-300 bg-white px-4 text-base font-normal text-slate-600">
           যেমন: করিম হোসেন
         </div>
 
-        <div className="mt-4 text-[14px] text-[#44574b]">ফোন নম্বর (ঐচ্ছিক)</div>
+        <div className="mb-2 mt-4 text-sm font-normal text-slate-600">ফোন নম্বর (ঐচ্ছিক)</div>
         <div className="flex gap-2">
-          <div className="flex min-h-[48px] items-center rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] font-semibold text-[#14291c]">
+          <div className="flex h-12 items-center rounded-xl border border-slate-300 bg-white px-4 text-base font-semibold text-slate-900">
             +৮৮
           </div>
-          <div className="flex min-h-[48px] flex-1 items-center rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#5d6f64]">
+          <div className="flex h-12 flex-1 items-center rounded-xl border border-slate-300 bg-white px-4 text-base font-normal text-slate-600">
             ০১XXXXXXXXX
           </div>
         </div>
 
-        <div className="mt-4 text-[14px] text-[#44574b]">টাকার পরিমাণ</div>
-        <div className="rounded-[14px] border-2 border-[#0b8a45] px-[14px] py-[10px] text-[26px] font-bold text-[#14291c]">
-          ৫,০০০ <span className="text-[17px] font-medium">টাকা</span>
+        <div className="mb-2 mt-4 text-sm font-normal text-slate-600">টাকার পরিমাণ</div>
+        <div className="flex h-14 items-center rounded-xl border border-emerald-700 bg-white px-4 text-xl font-bold text-slate-900">
+          ৫,০০০ <span className="text-base font-normal text-slate-600">টাকা</span>
         </div>
 
-        <div className="mt-4 text-[14px] text-[#44574b]">কোন ওয়ালেট থেকে টাকা দিয়েছেন</div>
-        <div className="flex gap-2">
-          {wallets.map((w, i) => (
-            <button
-              key={w.name}
-              type="button"
-              onClick={() => setWallet(i)}
-              className="flex min-h-[56px] flex-1 flex-col items-center justify-center rounded-[14px] text-[14px] font-semibold text-[#14291c]"
-              style={{
-                border: i === wallet ? '2px solid #0b8a45' : '1px solid #d5e0d9',
-                background: i === wallet ? '#e3f4e9' : '#fff',
-              }}>
-              {w.name}
-              <br />
-              <span className="text-[11px] font-normal text-[#44574b]">{w.balance}</span>
-            </button>
-          ))}
-        </div>
-        <div className="mt-2 text-[12px] font-semibold text-[#0a6e38]">বিকাশ থেকে ৫,০০০ টাকা কমবে</div>
+        <div className="mb-2 mt-4 text-sm font-normal text-slate-600">কোন ওয়ালেট থেকে টাকা দিয়েছেন</div>
+        <WalletPicker items={wallets} defaultIndex={0} />
+        <div className="mt-2 text-xs font-semibold text-emerald-700">বিকাশ থেকে ৫,০০০ টাকা কমবে</div>
 
-        <div className="mt-4 text-[14px] text-[#44574b]">ফেরত পাওয়ার মেয়াদ (ঐচ্ছিক)</div>
-        <div className="flex min-h-[48px] items-center justify-between rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
+        <div className="mb-2 mt-4 text-sm font-normal text-slate-600">ফেরত পাওয়ার মেয়াদ (ঐচ্ছিক)</div>
+        <div className="flex h-12 items-center justify-between rounded-xl border border-slate-300 bg-white px-4 text-base font-normal text-slate-900">
           <span>৩০ অক্টোবর, ২০২৬</span>
           <Calendar />
         </div>
 
-        <div className="mt-4 text-[14px] text-[#44574b]">নোট (ঐচ্ছিক)</div>
-        <div className="flex min-h-[48px] items-center rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#5d6f64]">
+        <div className="mb-2 mt-4 text-sm font-normal text-slate-600">নোট (ঐচ্ছিক)</div>
+        <div className="flex h-12 items-center rounded-xl border border-slate-300 bg-white px-4 text-base font-normal text-slate-600">
           যেমন: দোকানের মাল কেনার জন্য
         </div>
 
-        <div className="px-5 pb-5 pt-3 bg-[linear-gradient(to_top,#fff_75%,rgba(255,255,255,0))]">
+        <FixedCTA>
           <button
             type="button"
-            className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
+            className="inline-flex h-14 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-base font-semibold text-white">
             বকেয়া সংরক্ষণ করুন
           </button>
-        </div>
+        </FixedCTA>
       </div>
     </>
   );

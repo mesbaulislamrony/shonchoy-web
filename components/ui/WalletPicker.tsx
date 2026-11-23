@@ -10,10 +10,11 @@ type Wallet = {
 type WalletPickerProps = {
   items: Wallet[];
   tone?: 'green' | 'rose';
+  defaultIndex?: number | null;
 };
 
-export function WalletPicker({ items, tone = 'green' }: WalletPickerProps) {
-  const [selected, setSelected] = React.useState<number | null>(null);
+export function WalletPicker({ items, tone = 'green', defaultIndex = null }: WalletPickerProps) {
+  const [selected, setSelected] = React.useState<number | null>(defaultIndex);
   const walletClasses = {
     green: {
       selected: 'flex h-16 flex-1 flex-col items-center justify-center rounded-xl border border-emerald-700 bg-emerald-50 text-sm font-semibold text-emerald-700',
