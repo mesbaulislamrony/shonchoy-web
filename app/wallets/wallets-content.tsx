@@ -52,9 +52,9 @@ export function WalletsContent() {
       {wallets.map((w) => (
         <div
           key={w.name}
-          className="mx-4 mt-3 flex items-center gap-[14px] rounded-[20px] bg-white px-4 py-[14px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+          className="mx-4 mt-3 flex items-center gap-[14px] rounded-xl bg-white px-4 py-[14px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
           <div
-            className="flex h-12 w-12 items-center justify-center rounded-[14px] text-[20px] font-bold"
+            className="flex h-12 w-12 items-center justify-center rounded-full text-[20px] font-bold"
             style={{ background: w.boxBg, color: w.boxColor }}>
             {w.letter}
           </div>
@@ -62,7 +62,7 @@ export function WalletsContent() {
             <div className="text-[16px] font-semibold">
               {w.name}
               {w.principal && (
-                <span className="ml-2 rounded-[8px] bg-[#e3f4e9] px-2 py-[1px] text-[12px] font-semibold text-[#0a6e38]">
+                <span className="ml-2 rounded-xl bg-[#e3f4e9] px-2 py-[1px] text-[12px] font-semibold text-[#0a6e38]">
                   প্রধান
                 </span>
               )}
@@ -85,7 +85,7 @@ export function WalletsContent() {
       <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
         <Link
           href={ROUTES.walletCreate}
-          className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
+          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
           + নতুন ওয়ালেট যোগ করুন
         </Link>
       </div>

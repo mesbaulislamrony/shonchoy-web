@@ -14,7 +14,7 @@ export function MonthlyBudgetContent() {
 
   return (
     <>
-      <header className="rounded-b-2xl bg-emerald-700 px-4 pt-6 pb-6 text-white">
+      <header className="rounded-b-xl bg-emerald-700 px-4 pt-6 pb-6 text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.profile} />
           <span className="text-xl font-bold">মাসিক বাজেট</span>
@@ -22,7 +22,7 @@ export function MonthlyBudgetContent() {
         <div className="mt-4 text-sm opacity-95">প্রতি মাসে কত টাকা খরচ করবেন ঠিক করুন</div>
       </header>
 
-      <div className="mx-4 -mt-10 rounded-2xl bg-white p-4 shadow-sm">
+      <div className="mx-4 -mt-10 rounded-xl bg-white p-4 shadow-sm">
         <div className="mb-2 text-sm text-slate-600">মাসিক বাজেট</div>
         <div className="rounded-xl border-2 border-emerald-700 px-4 py-3 text-xl font-bold">
           25,000 <span className="text-base font-normal">টাকা</span>
@@ -39,20 +39,20 @@ export function MonthlyBudgetContent() {
         </div>
       </div>
 
-      <div className="mx-4 mt-4 rounded-2xl bg-white p-4 shadow-sm">
+      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-sm">
         <div className="flex items-baseline justify-between">
           <span className="text-base font-normal">এই মাসের অবস্থা</span>
           <span className="text-sm text-slate-600">১৮,৫৪০ / ২৫,০০০</span>
         </div>
-        <div className="my-3 h-3 overflow-hidden rounded-lg bg-slate-200">
-          <div className="h-full rounded-lg bg-emerald-700" style={{ width: '74%' }} />
+        <div className="my-3 h-3 overflow-hidden rounded-full bg-slate-200">
+          <div className="h-full rounded-full bg-emerald-700" style={{ width: '74%' }} />
         </div>
         <div className="flex justify-between text-sm">
           <span className="font-semibold text-emerald-700">খরচ ৭৪%</span>
           <span className="font-semibold text-emerald-700">বাকি ২৬% (৬,৪৬০ টাকা)</span>
         </div>
       </div>
-      <div className="mx-4 mt-4 rounded-2xl bg-white px-4 py-1 shadow-sm">
+      <div className="mx-4 mt-4 rounded-xl bg-white px-4 py-1 shadow-sm">
         <div className="flex items-center gap-3 pb-3">
           <div className="flex-1">
             <div className="text-base font-normal">সতর্কবার্তা পান</div>

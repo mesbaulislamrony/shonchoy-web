@@ -11,7 +11,7 @@ export function EditCategoryContent() {
 
   return (
     <>
-      <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
+      <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.categories}>
           <span className="text-[20px] font-bold">বিষয় সম্পাদনা</span>
@@ -19,15 +19,15 @@ export function EditCategoryContent() {
         <div className="mt-[14px] text-[14px] opacity-95">নাম, ধরন, রঙ আর সীমা বদলাতে পারবেন</div>
       </header>
 
-      <div className="mx-4 -mt-10 rounded-[20px] bg-white p-[2px_16px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 -mt-10 rounded-xl bg-white p-[2px_16px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">বিষয়ের ধরন</div>
-        <div className="flex gap-1 rounded-[14px] bg-[#e3ece6] p-1">
+        <div className="flex gap-1 rounded-xl bg-[#e3ece6] p-1">
           {TYPE_TABS.map((t, i) => (
             <button
               key={t}
               type="button"
               onClick={() => setSelectedType(i)}
-              className="flex min-h-[48px] flex-1 items-center justify-center rounded-[11px] text-[15px] font-bold"
+              className="flex min-h-[48px] flex-1 items-center justify-center rounded-xl text-[15px] font-bold"
               style={{
                 background: i === selectedType ? '#0b8a45' : 'transparent',
                 color: i === selectedType ? '#fff' : '#44574b',
@@ -39,10 +39,10 @@ export function EditCategoryContent() {
         </div>
 
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">বিষয়ের নাম</div>
-        <div className="rounded-[12px] border border-[#d5e0d9] px-[14px] py-3 text-[15px] text-[#14291c]">ঘর ভাড়া</div>
+        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-[15px] text-[#14291c]">ঘর ভাড়া</div>
 
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">মাসিক সীমা (ঐচ্ছিক)</div>
-        <div className="rounded-[12px] border border-[#d5e0d9] px-[14px] py-3 text-[15px] text-[#14291c]">
+        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-[15px] text-[#14291c]">
           ৮,০০০ টাকা
         </div>
 
@@ -65,9 +65,9 @@ export function EditCategoryContent() {
         </div>
       </div>
 
-      <div className="mx-4 mt-4 flex items-center gap-3 rounded-[20px] bg-white p-[14px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 flex items-center gap-3 rounded-xl bg-white p-[14px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div
-          className="flex h-10 w-10 items-center justify-center rounded-[12px] text-[16px] font-bold"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-[16px] font-bold"
           style={{
             background: '#efe6f8',
             color: COLORS[selectedColor],
@@ -83,7 +83,7 @@ export function EditCategoryContent() {
       <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
         <button
           type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
+          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
           পরিবর্তন সংরক্ষণ করুন
         </button>
       </div>

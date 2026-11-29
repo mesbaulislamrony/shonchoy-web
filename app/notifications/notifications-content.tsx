@@ -50,7 +50,7 @@ const NOTIFICATIONS: Notif[] = [
 export function NotificationsContent() {
   return (
     <>
-      <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
+      <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.home} />
           <span className="flex-1 text-[20px] font-bold">নোটিফিকেশন</span>
@@ -67,7 +67,7 @@ export function NotificationsContent() {
         {NOTIFICATIONS.map((n) => (
           <div
             key={n.title + n.time}
-            className="mt-[10px] rounded-[16px] px-4 py-[14px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]"
+            className="mt-[10px] rounded-xl px-4 py-[14px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]"
             style={{ background: n.isNew ? '#f1faf4' : '#fff' }}>
             <div className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2">

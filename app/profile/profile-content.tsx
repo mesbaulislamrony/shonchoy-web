@@ -104,7 +104,7 @@ export function ProfileContent() {
               role="img"
               aria-label={notifications ? 'চালু' : 'বন্ধ'}
               onClick={() => setNotifications((v) => !v)}
-              className="relative inline-block h-7 w-12 cursor-pointer rounded-[14px]"
+              className="relative inline-block h-7 w-12 cursor-pointer rounded-full"
               style={{ background: notifications ? '#0b8a45' : '#d5e0d9' }}>
               <span
                 className="absolute top-[3px] h-[22px] w-[22px] rounded-full bg-white"

@@ -18,7 +18,7 @@ export function WalletTransferContent() {
 
   return (
     <>
-      <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
+      <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.home} />
           <span className="flex-1 text-[20px] font-bold">ওয়ালেট ট্রান্সফার</span>
@@ -29,7 +29,7 @@ export function WalletTransferContent() {
       </header>
 
       <div className="mx-4 -mt-[52px]">
-        <div className="rounded-[20px] bg-white p-[14px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+        <div className="rounded-xl bg-white p-[14px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
           <div className="text-[13px] text-[#44574b]">কোথা থেকে পাঠাবেন</div>
           <div className="mt-[6px] flex items-center justify-between">
             <div>
@@ -52,7 +52,7 @@ export function WalletTransferContent() {
           </button>
         </div>
 
-        <div className="rounded-[20px] bg-white p-[14px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+        <div className="rounded-xl bg-white p-[14px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
           <div className="mb-2 text-[13px] text-[#44574b]">কোন ওয়ালেটে পাবে</div>
           <div className="flex gap-2">
             {TO_WALLETS.map((w, i) => (
@@ -60,7 +60,7 @@ export function WalletTransferContent() {
                 key={w.name}
                 type="button"
                 onClick={() => setSelectedTo(i)}
-                className="flex min-h-[60px] flex-1 flex-col items-center justify-center rounded-[14px] text-[14px] font-semibold"
+                className="flex min-h-[60px] flex-1 flex-col items-center justify-center rounded-xl text-[14px] font-semibold"
                 style={{
                   border: i === selectedTo ? '2px solid #0b8a45' : '1px solid #d5e0d9',
                   background: i === selectedTo ? '#eef8f1' : '#fff',
@@ -74,9 +74,9 @@ export function WalletTransferContent() {
         </div>
       </div>
 
-      <div className="mx-4 mt-4 rounded-[20px] bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-2 text-[14px] text-[#44574b]">ট্রান্সফারের পরিমাণ</div>
-        <div className="rounded-[14px] border-2 border-[#0b8a45] px-[14px] py-[10px] text-[28px] font-bold">
+        <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-[10px] text-[28px] font-bold">
           ৫,০০০ <span className="text-[18px] font-medium">টাকা</span>
         </div>
         <div className="mt-[10px] flex gap-[6px] text-[13px]">
@@ -84,7 +84,7 @@ export function WalletTransferContent() {
             <span
               key={a}
               onClick={() => setSelectedQuick(i)}
-              className="cursor-pointer rounded-[10px] px-[10px] py-[6px]"
+              className="cursor-pointer rounded-xl px-[10px] py-[6px]"
               style={{
                 background: i === selectedQuick ? '#eef8f1' : '#f1f4f2',
                 color: i === selectedQuick ? '#0a6e38' : '#14291c',
@@ -95,17 +95,17 @@ export function WalletTransferContent() {
           ))}
         </div>
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">তারিখ ও সময়</div>
-        <div className="flex min-h-[48px] items-center justify-between rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
+        <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
           <span>আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM</span>
           <Calendar />
         </div>
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">নোট (ঐচ্ছিক)</div>
-        <div className="min-h-[48px] rounded-[12px] border border-[#d5e0d9] px-[14px] py-3 text-[16px] text-[#5d6f64]">
+        <div className="min-h-[48px] rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-[16px] text-[#5d6f64]">
           যেমন: খরচের জন্য
         </div>
       </div>
 
-      <div className="mx-4 mt-4 rounded-[20px] bg-white px-4 py-[6px] text-[15px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 rounded-xl bg-white px-4 py-[6px] text-[15px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="flex justify-between py-[10px]">
           <span className="text-[#44574b]">বিকাশ-এ বাকি থাকবে</span>
           <b className="text-[#b3261e]">২৩,৪০০ টাকা</b>
@@ -119,7 +119,7 @@ export function WalletTransferContent() {
       <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
         <button
           type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
+          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
           ট্রান্সফার করুন
         </button>
       </div>

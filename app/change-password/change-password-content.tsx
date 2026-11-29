@@ -7,7 +7,7 @@ import { Field } from '@/components/ui/field';
 export function ChangePasswordContent() {
   return (
     <>
-      <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
+      <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.profile}>
           <span className="text-[20px] font-bold">পাসওয়ার্ড পরিবর্তন</span>

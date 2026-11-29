@@ -34,9 +34,9 @@ export function AddExpenseContent() {
         <p className="mt-3 text-3xl font-bold">কত টাকা, কোন বিষয়ে খরচ করলেন লিখে রাখুন</p>
       </header>
 
-      <div className="mx-4 -mt-10 rounded-[20px] bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 -mt-10 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-2 text-[14px] text-[#44574b]">খরচের পরিমাণ</div>
-        <div className="rounded-[14px] border-2 border-[#0b8a45] px-[14px] py-3 text-[30px] font-bold">
+        <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-3 text-[30px] font-bold">
           ৫০০ <span className="text-[18px] font-medium">টাকা</span>
         </div>
         <div className="mt-[10px] flex gap-[6px] text-[13px]">
@@ -44,7 +44,7 @@ export function AddExpenseContent() {
             <span
               key={a}
               onClick={() => setSelectedQuick(i)}
-              className="cursor-pointer rounded-[10px] px-3 py-[6px]"
+              className="cursor-pointer rounded-xl px-3 py-[6px]"
               style={{
                 background: i === selectedQuick ? '#eef8f1' : '#f1f4f2',
                 color: i === selectedQuick ? '#0a6e38' : '#14291c',
@@ -55,12 +55,12 @@ export function AddExpenseContent() {
           ))}
         </div>
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">ফি (ঐচ্ছিক)</div>
-        <div className="flex min-h-[48px] items-center rounded-[12px] border border-[#d5e0d9] px-[14px] text-[16px] text-[#5d6f64]">
+        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-[16px] text-[#5d6f64]">
           ০ টাকা
         </div>
         <div className="mt-[6px] text-[12px] text-[#44574b]">ফি থাকলে খরচের হিসাবে যোগ হবে</div>
       </div>
-      <div className="mx-4 mt-4 rounded-[20px] bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-[10px] text-[14px] text-[#44574b]">কোন বিষয়ে খরচ</div>
         <div className="grid grid-cols-4 gap-2">
           {CATEGORIES.map((c, i) => {
@@ -70,13 +70,13 @@ export function AddExpenseContent() {
                 key={c.name}
                 type="button"
                 onClick={() => setSelectedCategory(i)}
-                className="flex min-h-[84px] flex-col items-center justify-center gap-[6px] rounded-[14px] p-1 text-[12px] font-semibold"
+                className="flex min-h-[84px] flex-col items-center justify-center gap-[6px] rounded-xl p-1 text-[12px] font-semibold"
                 style={{
                   border: selected ? '2px solid #0b8a45' : '1px solid #d5e0d9',
                   background: selected ? '#eef8f1' : '#fff',
                 }}>
                 <span
-                  className="flex h-[38px] w-[38px] items-center justify-center rounded-[12px] text-[16px] font-bold"
+                  className="flex h-[38px] w-[38px] items-center justify-center rounded-full text-[16px] font-bold"
                   style={{ background: c.bg, color: c.color }}>
                   {c.letter}
                 </span>
@@ -87,7 +87,7 @@ export function AddExpenseContent() {
         </div>
       </div>
 
-      <div className="mx-4 mt-4 rounded-[20px] bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-2 text-[14px] text-[#44574b]">তারিখ</div>
         <div className="flex gap-2 text-[14px] font-semibold">
           {DATE_TABS.map((t, i) => (
@@ -95,7 +95,7 @@ export function AddExpenseContent() {
               key={t}
               type="button"
               onClick={() => setSelectedDate(i)}
-              className="flex min-h-[44px] items-center justify-center rounded-[12px]"
+              className="flex min-h-[44px] items-center justify-center rounded-xl"
               style={{
                 flex: i === 2 ? 1.4 : 1,
                 border: i === selectedDate ? '2px solid #0b8a45' : '1px solid #d5e0d9',
@@ -107,19 +107,19 @@ export function AddExpenseContent() {
           ))}
         </div>
         <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">নোট (ঐচ্ছিক)</div>
-        <div className="rounded-[12px] border border-[#d5e0d9] px-[14px] py-3 text-[15px] text-[#5d6f64]">
+        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-[15px] text-[#5d6f64]">
           যেমন: দুপুরের খাবার
         </div>
       </div>
 
-      <div className="mx-4 mt-4 rounded-[14px] bg-[#eef8f1] px-4 py-3 text-[14px] font-semibold text-[#0a6e38]">
+      <div className="mx-4 mt-4 rounded-xl bg-[#eef8f1] px-4 py-3 text-[14px] font-semibold text-[#0a6e38]">
         এই খরচের পর মাসের বাজেট বাকি থাকবে ৫,৯৬০ টাকা
       </div>
 
       <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
         <button
           type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-[14px] border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
+          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
           খরচ সংরক্ষণ করুন
         </button>
       </div>

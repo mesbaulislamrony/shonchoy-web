@@ -20,7 +20,7 @@ export function PaymentContent() {
     <>
       <div className="h-16 bg-rose-600" />
       <div className="fixed inset-0 bg-black/50" />
-      <div className="fixed inset-x-0 bottom-0 top-16 mx-auto max-w-sm overflow-y-auto rounded-t-2xl bg-white p-4 pb-24">
+      <div className="fixed inset-x-0 bottom-0 top-16 mx-auto max-w-sm overflow-y-auto rounded-t-xl bg-white p-4 pb-24">
         <div className="flex items-center justify-between">
           <span className="text-xl font-bold text-slate-900">টাকা পরিশোধ করুন</span>
           <button
