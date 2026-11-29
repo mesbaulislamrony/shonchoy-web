@@ -26,12 +26,12 @@ export function AddExpenseContent() {
 
   return (
     <>
-      <header className="rounded-b-[28px] bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
+      <header className="rounded-b-xl bg-emerald-700 px-4 pb-24 pt-4 text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.expense} />
-          <span className="text-[20px] font-bold">খরচ যোগ করুন</span>
+          <h1 className="flex-1 text-xl font-semibold">খরচ যোগ করুন</h1>
         </div>
-        <div className="mt-[14px] text-[14px] opacity-95">কত টাকা, কোন বিষয়ে খরচ করলেন লিখে রাখুন</div>
+        <p className="mt-3 text-3xl font-bold">কত টাকা, কোন বিষয়ে খরচ করলেন লিখে রাখুন</p>
       </header>
 
       <div className="mx-4 -mt-10 rounded-[20px] bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">

@@ -87,12 +87,12 @@ export function ExpensesContent() {
         </Card>
 
         <Card className="mt-4">
-          <div className="mt-[14px] flex gap-[6px] font-semibold">
+          <div className="flex gap-3 font-semibold">
             {TABS.map((t, i) => (
               <span
                 key={t}
                 onClick={() => setSelectedTab(i)}
-                className="cursor-pointer rounded-[10px] px-[14px] py-[6px]"
+                className="cursor-pointer"
                 style={{
                   background: i === selectedTab ? '#fff' : 'rgba(255,255,255,.18)',
                   color: i === selectedTab ? '#0a6e38' : '#887e7e',
@@ -102,78 +102,63 @@ export function ExpensesContent() {
             ))}
           </div>
           <div className="flex items-center justify-between py-3">
-            <span className="text-[18px] font-bold">বিষয় অনুযায়ী খরচ</span>
-            <span className="text-[14px] font-semibold text-[#0b8a45]">সব দেখুন</span>
+            <span className="">বিষয় অনুযায়ী খরচ</span>
+            <span className="font-semibold">সব দেখুন</span>
           </div>
           {CATEGORIES.map((c) => (
-            <div key={c.name} className="flex items-center gap-3 border-t border-[#e8efea] py-[11px]">
+            <div key={c.name} className="flex items-center gap-3 border-t border-slate-100 py-3">
               <div
-                className="flex h-10 w-10 items-center justify-center rounded-[12px] text-[16px] font-bold"
+                className="flex h-10 w-10 items-center justify-center rounded-xl"
                 style={{ background: c.bg, color: c.color }}>
                 {c.letter}
               </div>
               <div className="flex-1">
-                <div className="text-[15px] font-semibold">{c.name}</div>
-                <div className="text-sm">{c.count}</div>
-                <div className="mt-[5px] flex gap-[6px] text-sm font-semibold">
-                  <span className="rounded-[8px] px-2 py-[1px]" style={{ background: c.bg, color: c.color }}>
-                    মোট খরচের {c.totalPct}
-                  </span>
-                  <span className="rounded-[8px] bg-[#f1f4f2] px-2 py-[1px] text-[#14291c]">বাজেটের {c.budgetPct}</span>
+                <div className="font-semibold">{c.name}<span className="ml-2 rounded-xl bg-slate-100 px-2">{c.count}</span></div>
+                <div className="flex gap-3 text-xs font-semibold">
+                  <span className="rounded-xl px-2" style={{ background: c.bg, color: c.color }}>খরচের {c.totalPct}</span>
+                  <span className="rounded-xl bg-slate-100 px-2">বাজেটের {c.budgetPct}</span>
                 </div>
-                <div className="mt-[7px] h-[5px] overflow-hidden rounded-[3px] bg-[#e3ece6]">
-                  <div className="h-full rounded-[3px]" style={{ width: c.barWidth, background: c.barColor }} />
+                <div className="mt-2 h-1 overflow-hidden rounded-xl bg-slate-100">
+                  <div className="h-full rounded-xl" style={{ width: c.barWidth, background: c.barColor }} />
                 </div>
               </div>
-              <b className="text-[16px]">{c.amount}</b>
+              <b className="">{c.amount}</b>
             </div>
           ))}
         </Card>
 
         <Card className="mt-4">
-          <div className="py-3">
-            <span className="text-[18px] font-bold">সাম্প্রতিক খরচ</span>
+          <div className="flex items-center justify-between py-3">
+            <span className="">সাম্প্রতিক খরচ</span>
+            <span className="font-semibold">সব দেখুন</span>
           </div>
-          <div className="flex items-center gap-3 border-t border-[#e8efea] py-[11px]">
+          <div className="flex items-center gap-3 border-t border-slate-100 py-3">
             <div className="flex-1">
-              <div className="text-[15px] font-medium">দুপুরের খাবার</div>
-              <div className="text-sm">
-                <span className="rounded-[8px] bg-[#e3f4e9] px-2 py-[1px] font-semibold text-[#0b8a45]">খাবার</span> আজ,
-                ১৩:১০
-              </div>
+              <div className="font-semibold">দুপুরের খাবার<span className="ml-2 rounded-xl bg-slate-100 px-2">খাবার</span></div>
+              <div className="text-sm">আজ, ১৩:১০</div>
             </div>
-            <b className="text-[#b3261e]">−১৮০</b>
+            <b className="">১৮০</b>
           </div>
-          <div className="flex items-center gap-3 border-t border-[#e8efea] py-[11px]">
+          <div className="flex items-center gap-3 border-t border-slate-100 py-3">
             <div className="flex-1">
-              <div className="text-[15px] font-medium">বাস ভাড়া</div>
-              <div className="text-sm">
-                <span className="rounded-[8px] bg-[#e2effa] px-2 py-[1px] font-semibold text-[#1a6fb5]">যাতায়াত</span>{' '}
-                আজ, ০৯:২০
-              </div>
+              <div className="font-semibold">বাস ভাড়া<span className="ml-2 rounded-xl bg-slate-100 px-2">যাতায়াত</span></div>
+              <div className="text-sm">আজ, ০৯:২০</div>
             </div>
-            <b className="text-[#b3261e]">−৬০</b>
+            <b className="">১৮০</b>
           </div>
-          <div className="flex items-center gap-3 border-t border-[#e8efea] py-[11px]">
+          <div className="flex items-center gap-3 border-t border-slate-100 py-3">
             <div className="flex-1">
-              <div className="text-[15px] font-medium">মোবাইল রিচার্জ</div>
-              <div className="text-sm">
-                <span className="rounded-[8px] bg-[#fdeedd] px-2 py-[1px] font-semibold text-[#c25f00]">
-                  বিল ও রিচার্জ
-                </span>{' '}
-                গতকাল, ২০:৪৫
-              </div>
+              <div className="font-semibold">মোবাইল রিচার্জ<span className="ml-2 rounded-xl bg-slate-100 px-2">বিল ও রিচার্জ</span></div>
+              <div className="text-sm">গতকাল, ২০:৪৫</div>
             </div>
-            <b className="text-[#b3261e]">−৩৫০</b>
+            <b className="">৩৫০</b>
           </div>
         </Card>
 
-        <div className="mt-4">
-          <button
-            type="button"
-            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
-            খরচ যোগ করুন
-          </button>
+        <div className="mt-4 flex">
+            <Link href={ROUTES.expenseCreate} className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
+              খরচ যোগ করুন
+            </Link>
         </div>
       </div>
     </>
