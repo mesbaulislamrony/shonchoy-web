@@ -12,43 +12,43 @@ export function EditProfileContent() {
       <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.profile} />
-          <span className="flex-1 text-[20px] font-bold">প্রোফাইল সম্পাদনা</span>
+          <span className="flex-1 text-lg font-bold">প্রোফাইল সম্পাদনা</span>
         </div>
-        <div className="mt-[14px] text-[14px] opacity-95">নাম, ছবি আর ভাষা বদলাতে পারবেন</div>
+        <div className="mt-[14px] text-sm opacity-95">নাম, ছবি আর ভাষা বদলাতে পারবেন</div>
       </header>
 
       <div className="mx-4 -mt-10 rounded-xl bg-white px-4 pt-[18px] pb-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="flex justify-center">
-          <div className="flex h-[84px] w-[84px] items-center justify-center rounded-full bg-[#e3f4e9] text-[36px] font-bold text-[#0a6e38]">
+          <div className="flex h-[84px] w-[84px] items-center justify-center rounded-full bg-[#e3f4e9] text-lg font-bold text-[#0a6e38]">
             র
           </div>
         </div>
 
-        <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">নাম</div>
-        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
+        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">নাম</div>
+        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-[#14291c]">
           রাফি আহমেদ
         </div>
 
-        <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">ইমেইল</div>
-        <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#d5e0d9] bg-[#f1f4f2] px-[14px] text-[16px] text-[#44574b]">
+        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">ইমেইল</div>
+        <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#d5e0d9] bg-[#f1f4f2] px-[14px] text-sm text-[#44574b]">
           <span>rafi@example.com</span>
-          <span className="text-[12px]">বদলানো যায় না</span>
+          <span className="text-xs">বদলানো যায় না</span>
         </div>
 
-        <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">ছবির লিংক (ঐচ্ছিক)</div>
-        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-[16px] text-[#5d6f64]">
+        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">ছবির লিংক (ঐচ্ছিক)</div>
+        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-[#5d6f64]">
           https://example.com/photo.jpg
         </div>
-        <div className="mt-[6px] text-[12px] text-[#44574b]">http বা https দিয়ে শুরু হওয়া লিংক দিতে হবে</div>
+        <div className="mt-[6px] text-xs text-[#44574b]">http বা https দিয়ে শুরু হওয়া লিংক দিতে হবে</div>
       </div>
 
       <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <div className="mb-2 text-[14px] text-[#44574b]">ভাষা</div>
+        <div className="mb-2 text-sm text-[#44574b]">ভাষা</div>
         <div className="flex gap-1 rounded-xl bg-[#e3ece6] p-1">
           <button
             type="button"
             onClick={() => setLang(0)}
-            className="flex-1 rounded-xl text-[15px] font-bold"
+            className="flex-1 rounded-xl text-sm font-bold"
             style={{
               minHeight: 48,
               border: 0,
@@ -60,7 +60,7 @@ export function EditProfileContent() {
           <button
             type="button"
             onClick={() => setLang(1)}
-            className="flex-1 rounded-xl text-[15px] font-bold"
+            className="flex-1 rounded-xl text-sm font-bold"
             style={{
               minHeight: 48,
               border: 0,
@@ -74,8 +74,8 @@ export function EditProfileContent() {
 
       <div className="mx-4 mt-4 flex items-center gap-3 rounded-xl bg-white px-4 py-[14px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="flex-1">
-          <div className="text-[15px] font-semibold">নোটিফিকেশন</div>
-          <div className="text-[12px] text-[#44574b]">বাজেট ও লেনদেনের খবর পাবেন</div>
+          <div className="text-sm font-semibold">নোটিফিকেশন</div>
+          <div className="text-xs text-[#44574b]">বাজেট ও লেনদেনের খবর পাবেন</div>
         </div>
         <span
           role="img"
@@ -88,7 +88,7 @@ export function EditProfileContent() {
       <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
         <button
           type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
+          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-lg font-semibold text-white">
           পরিবর্তন সংরক্ষণ করুন
         </button>
       </div>

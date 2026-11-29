@@ -151,11 +151,11 @@ export function BokeyaContent() {
         <div className="flex">
           <div className="flex-1">
             <div className="text-sm font-normal text-slate-600">মোট পাওনা</div>
-            <div className="text-xl font-bold text-emerald-700">৪২,৫০০ টাকা</div>
+            <div className="text-lg font-bold text-emerald-700">৪২,৫০০ টাকা</div>
           </div>
           <div className="flex-1 border-l border-slate-300 pl-4">
             <div className="text-sm font-normal text-slate-600">মোট দেনা</div>
-            <div className="text-xl font-bold text-rose-600">১৮,২০০ টাকা</div>
+            <div className="text-lg font-bold text-rose-600">১৮,২০০ টাকা</div>
           </div>
         </div>
         <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-slate-200">
@@ -165,7 +165,7 @@ export function BokeyaContent() {
         <div className="mt-3 flex items-center justify-between">
           <span className="text-sm font-normal text-slate-600">নিট ব্যালেন্স</span>
           <span>
-            <b className="text-base font-bold text-emerald-700">+২৪,৩০০ টাকা</b>{' '}
+            <b className="text-sm font-bold text-emerald-700">+২৪,৩০০ টাকা</b>{' '}
             <span className="rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-700">
               আপনি পাবেন
             </span>
@@ -190,14 +190,14 @@ export function BokeyaContent() {
             <div className="flex items-center gap-3">
               <Avatar letter={it.initial} tone={it.avatarTone} />
               <div className="flex-1">
-                <div className="text-base font-semibold text-slate-900">{it.name}</div>
+                <div className="text-sm font-semibold text-slate-900">{it.name}</div>
                 <div className={it.subLate ? 'text-xs font-semibold text-red-600' : 'text-xs font-normal text-slate-600'}>
                   {it.sub}
                 </div>
               </div>
               <div className="flex flex-col items-end">
                 <div className="text-xs font-normal text-slate-600">{it.amountLabel}</div>
-                <div className={it.amountTone === 'emerald' ? 'text-base font-bold text-emerald-700' : it.amountTone === 'rose' ? 'text-base font-bold text-rose-600' : 'text-base font-bold text-slate-600'}>
+                <div className={it.amountTone === 'emerald' ? 'text-sm font-bold text-emerald-700' : it.amountTone === 'rose' ? 'text-sm font-bold text-rose-600' : 'text-sm font-bold text-slate-600'}>
                   {it.amount}
                 </div>
               </div>
@@ -214,12 +214,12 @@ export function BokeyaContent() {
                 <Link
                   href={ROUTES.bokeyaPayment}
                   type="button"
-                  className={isPayable ? 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-rose-600 px-4 text-base font-semibold text-white' : 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-700 px-4 text-base font-semibold text-white'}>
+                  className={isPayable ? 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-rose-600 px-4 text-sm font-semibold text-white' : 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white'}>
                   {it.buttonLabel}
                 </Link>
                 <button
                   type="button"
-                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-base font-semibold text-slate-900">
+                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900">
                   <BellRing />
                   রিমাইন্ডার
                 </button>
@@ -233,7 +233,7 @@ export function BokeyaContent() {
         <Link
           href={ROUTES.bokeyaCreate}
           type="button"
-          className={isPayable ? 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-base font-semibold text-white' : 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-base font-semibold text-white'}>
+          className={isPayable ? 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-sm font-semibold text-white' : 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white'}>
           + নতুন বকেয়া যোগ করুন
         </Link>
       </FixedCTA>

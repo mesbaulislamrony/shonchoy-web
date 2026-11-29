@@ -17,15 +17,15 @@ export function MonthlyBudgetContent() {
       <header className="rounded-b-xl bg-emerald-700 px-4 pt-6 pb-6 text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.profile} />
-          <span className="text-xl font-bold">মাসিক বাজেট</span>
+          <span className="text-lg font-bold">মাসিক বাজেট</span>
         </div>
         <div className="mt-4 text-sm opacity-95">প্রতি মাসে কত টাকা খরচ করবেন ঠিক করুন</div>
       </header>
 
       <div className="mx-4 -mt-10 rounded-xl bg-white p-4 shadow-sm">
         <div className="mb-2 text-sm text-slate-600">মাসিক বাজেট</div>
-        <div className="rounded-xl border-2 border-emerald-700 px-4 py-3 text-xl font-bold">
-          25,000 <span className="text-base font-normal">টাকা</span>
+        <div className="rounded-xl border-2 border-emerald-700 px-4 py-3 text-lg font-bold">
+          25,000 <span className="text-sm font-normal">টাকা</span>
         </div>
         <div className="mt-3 flex gap-2">
           {QUICK_AMOUNTS.map((a, i) => (
@@ -41,7 +41,7 @@ export function MonthlyBudgetContent() {
 
       <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-sm">
         <div className="flex items-baseline justify-between">
-          <span className="text-base font-normal">এই মাসের অবস্থা</span>
+          <span className="text-sm font-normal">এই মাসের অবস্থা</span>
           <span className="text-sm text-slate-600">১৮,৫৪০ / ২৫,০০০</span>
         </div>
         <div className="my-3 h-3 overflow-hidden rounded-full bg-slate-200">
@@ -55,7 +55,7 @@ export function MonthlyBudgetContent() {
       <div className="mx-4 mt-4 rounded-xl bg-white px-4 py-1 shadow-sm">
         <div className="flex items-center gap-3 pb-3">
           <div className="flex-1">
-            <div className="text-base font-normal">সতর্কবার্তা পান</div>
+            <div className="text-sm font-normal">সতর্কবার্তা পান</div>
             <div className="text-xs text-slate-600">বাজেটের কতটা খরচ হলে জানাবো</div>
           </div>
           <span
@@ -81,7 +81,7 @@ export function MonthlyBudgetContent() {
         </div>
         <div className="flex items-center gap-3 border-t border-slate-300 pb-3">
           <div className="flex-1">
-            <div className="flex-1 text-base font-normal">প্রতি মাসে একই বাজেট</div>
+            <div className="flex-1 text-sm font-normal">প্রতি মাসে একই বাজেট</div>
             <div className="text-xs text-slate-600">নতুন মাসে নিজে থেকে চালু হবে</div>
           </div>
           <span
@@ -96,7 +96,7 @@ export function MonthlyBudgetContent() {
       <div className="px-4 pb-5 pt-3">
         <button
           type="button"
-          className="flex h-14 w-full items-center justify-center rounded-xl border-0 bg-emerald-700 text-base font-semibold text-white">
+          className="flex h-14 w-full items-center justify-center rounded-xl border-0 bg-emerald-700 text-sm font-semibold text-white">
           বাজেট সংরক্ষণ করুন
         </button>
       </div>

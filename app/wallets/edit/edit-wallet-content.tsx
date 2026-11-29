@@ -13,31 +13,31 @@ export function EditWalletContent() {
       <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href="/wallets" />
-          <span className="text-[20px] font-bold">ওয়ালেট সম্পাদনা</span>
+          <span className="text-lg font-bold">ওয়ালেট সম্পাদনা</span>
         </div>
-        <div className="mt-[14px] text-[14px] opacity-95">নাম, নম্বর, রঙ আর প্রধান ওয়ালেট বদলাতে পারবেন</div>
+        <div className="mt-[14px] text-sm opacity-95">নাম, নম্বর, রঙ আর প্রধান ওয়ালেট বদলাতে পারবেন</div>
       </header>
 
       <div className="mx-4 -mt-10 rounded-xl bg-white px-4 pt-0.5 pb-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">ওয়ালেটের নাম</div>
-        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-[15px] text-[#14291c]">
+        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">ওয়ালেটের নাম</div>
+        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-[#14291c]">
           আমার বিকাশ
         </div>
 
-        <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">অ্যাকাউন্ট নম্বর</div>
-        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-[15px] text-[#14291c]">
+        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">অ্যাকাউন্ট নম্বর</div>
+        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-[#14291c]">
           ০১৭XXXXXXXX
         </div>
 
-        <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">বর্তমান ব্যালেন্স</div>
-        <div className="rounded-xl border border-[#d5e0d9] bg-[#f1f4f2] px-[14px] py-3 text-[15px] text-[#44574b]">
+        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">বর্তমান ব্যালেন্স</div>
+        <div className="rounded-xl border border-[#d5e0d9] bg-[#f1f4f2] px-[14px] py-3 text-sm text-[#44574b]">
           ২৮,৪০০ টাকা
         </div>
-        <div className="mt-[6px] text-[12px] text-[#44574b]">
+        <div className="mt-[6px] text-xs text-[#44574b]">
           ব্যালেন্স এখান থেকে বদলানো যায় না। জমা, উত্তোলন বা ট্রান্সফার করলে নিজে থেকে বদলাবে
         </div>
 
-        <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">ওয়ালেটের রঙ (তালিকায় আলাদা করে চেনার জন্য)</div>
+        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">ওয়ালেটের রঙ (তালিকায় আলাদা করে চেনার জন্য)</div>
         <div className="flex gap-[10px]">
           {COLORS.map((c, i) => (
             <button
@@ -56,7 +56,7 @@ export function EditWalletContent() {
         </div>
       </div>
 
-      <div className="mx-4 mt-4 flex items-center justify-between rounded-xl bg-white px-4 py-3 text-[15px] font-medium shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 flex items-center justify-between rounded-xl bg-white px-4 py-3 text-sm font-medium shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <span>প্রধান ওয়ালেট হিসেবে সেট করুন</span>
         <span role="img" aria-label="বন্ধ" className="relative inline-block h-7 w-12 rounded-full bg-[#d5e0d9]">
           <span className="absolute left-[3px] top-[3px] h-[22px] w-[22px] rounded-full bg-white" />
@@ -66,7 +66,7 @@ export function EditWalletContent() {
       <div className="mx-4 mt-4">
         <button
           type="button"
-          className="flex min-h-[50px] w-full items-center justify-center rounded-xl border border-[#f0c4c0] bg-white text-[16px] font-semibold text-[#b3261e]">
+          className="flex min-h-[50px] w-full items-center justify-center rounded-xl border border-[#f0c4c0] bg-white text-sm font-semibold text-[#b3261e]">
           ওয়ালেট মুছুন
         </button>
       </div>
@@ -74,7 +74,7 @@ export function EditWalletContent() {
       <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
         <button
           type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
+          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-lg font-semibold text-white">
           পরিবর্তন সংরক্ষণ করুন
         </button>
       </div>

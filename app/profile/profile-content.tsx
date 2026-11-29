@@ -17,7 +17,7 @@ export function ProfileContent() {
             র
           </div>
           <div className="flex-1">
-            <div className="text-xl font-semibold">রাফি আহমেদ</div>
+            <div className="text-lg font-semibold">রাফি আহমেদ</div>
             <div className="text-xs opacity-95">rafi@example.com</div>
           </div>
           <Link

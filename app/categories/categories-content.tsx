@@ -23,9 +23,9 @@ export function CategoriesContent() {
       <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.home}>
-          <span className="text-[20px] font-bold">খরচের বিষয়</span>
+          <span className="text-lg font-bold">খরচের বিষয়</span>
         </div>
-        <div className="mt-[14px] text-[14px] opacity-95">খরচ বা আয় যোগ করার সময় এই বিষয়গুলো বেছে নেওয়া যাবে</div>
+        <div className="mt-[14px] text-sm opacity-95">খরচ বা আয় যোগ করার সময় এই বিষয়গুলো বেছে নেওয়া যাবে</div>
       </header>
 
       <div className="mx-4 -mt-11 flex gap-1 rounded-xl bg-white/95 p-1 shadow-[0_2px_12px_rgba(10,60,30,0.10)]">
@@ -34,7 +34,7 @@ export function CategoriesContent() {
             key={t}
             type="button"
             onClick={() => setSelectedTab(i)}
-            className="flex min-h-[48px] flex-1 items-center justify-center rounded-xl text-[16px] font-bold"
+            className="flex min-h-[48px] flex-1 items-center justify-center rounded-xl text-sm font-bold"
             style={{
               background: i === selectedTab ? '#0b8a45' : 'transparent',
               color: i === selectedTab ? '#fff' : '#44574b',
@@ -47,24 +47,24 @@ export function CategoriesContent() {
 
       <div className="mx-4 mt-3 rounded-xl bg-white px-4 py-[6px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="flex items-center justify-between py-3">
-          <span className="text-[18px] font-bold">খরচের বিষয়</span>
-          <span className="text-[14px] text-[#44574b]">৮টি</span>
+          <span className="text-lg font-bold">খরচের বিষয়</span>
+          <span className="text-sm text-[#44574b]">৮টি</span>
         </div>
         {CATEGORIES.map((c) => (
           <div key={c.name} className="flex items-center gap-3 border-t border-[#e8efea] py-[10px]">
             <div
-              className="flex h-10 w-10 items-center justify-center rounded-full text-[16px] font-bold"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold"
               style={{ background: c.bg, color: c.color }}>
               {c.letter}
             </div>
             <div className="flex-1">
-              <div className="text-[15px] font-semibold">{c.name}</div>
-              <div className="text-[12px] text-[#44574b]">{c.limit}</div>
+              <div className="text-sm font-semibold">{c.name}</div>
+              <div className="text-xs text-[#44574b]">{c.limit}</div>
             </div>
             <button
               type="button"
               aria-label={`${c.name} সম্পাদনা`}
-              className="flex h-11 w-10 items-center justify-center border-0 bg-transparent text-[22px] text-[#44574b]">
+              className="flex h-11 w-10 items-center justify-center border-0 bg-transparent text-lg text-[#44574b]">
               ⋮
             </button>
           </div>
@@ -74,7 +74,7 @@ export function CategoriesContent() {
       <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
         <button
           type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
+          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-lg font-semibold text-white">
           + নতুন বিষয় যোগ করুন
         </button>
       </div>

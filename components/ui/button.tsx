@@ -24,20 +24,20 @@ export function Button({
   void fullWidth;
   const styles: Record<NonNullable<ButtonProps['variant']>, Record<NonNullable<ButtonProps['size']>, string>> = {
     primary: {
-      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-base font-semibold text-white',
-      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-base font-semibold text-white',
+      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white',
+      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white',
     },
     payable: {
-      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-base font-semibold text-white',
-      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-base font-semibold text-white',
+      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-sm font-semibold text-white',
+      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-sm font-semibold text-white',
     },
     secondary: {
-      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-base font-semibold text-slate-900',
-      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-base font-semibold text-slate-900',
+      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900',
+      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900',
     },
     danger: {
-      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-base font-semibold text-red-600',
-      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-base font-semibold text-red-600',
+      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-red-600',
+      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-red-600',
     },
   };
 

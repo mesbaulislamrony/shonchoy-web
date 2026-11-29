@@ -71,7 +71,7 @@ export function AddWalletContent() {
 
         <Card>
           <div className="flex items-center justify-between">
-            <span className="text-base font-semibold text-slate-900">প্রধান ওয়ালেট হিসেবে সেট করুন</span>
+            <span className="text-sm font-semibold text-slate-900">প্রধান ওয়ালেট হিসেবে সেট করুন</span>
             <button
               type="button"
               role="switch"

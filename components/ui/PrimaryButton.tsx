@@ -13,12 +13,12 @@ type PrimaryButtonProps = {
 export function PrimaryButton({ href, children, tone = 'green', size = 'lg' }: PrimaryButtonProps) {
   const buttonClasses = {
     green: {
-      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-base font-semibold text-white',
-      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-base font-semibold text-white',
+      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white',
+      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white',
     },
     rose: {
-      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-base font-semibold text-white',
-      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-base font-semibold text-white',
+      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-sm font-semibold text-white',
+      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-rose-600 px-4 text-sm font-semibold text-white',
     },
   };
 

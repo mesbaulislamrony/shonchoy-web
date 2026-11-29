@@ -10,9 +10,9 @@ export function ChangePasswordContent() {
       <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.profile}>
-          <span className="text-[20px] font-bold">পাসওয়ার্ড পরিবর্তন</span>
+          <span className="text-lg font-bold">পাসওয়ার্ড পরিবর্তন</span>
         </div>
-        <div className="mt-[14px] text-[14px] opacity-95">নিরাপত্তার জন্য নতুন পাসওয়ার্ড বেছে নিন</div>
+        <div className="mt-[14px] text-sm opacity-95">নিরাপত্তার জন্য নতুন পাসওয়ার্ড বেছে নিন</div>
       </header>
 
       <Card className="-mt-10 mx-4 !px-4 !pt-3 !pb-4">
@@ -25,7 +25,7 @@ export function ChangePasswordContent() {
           defaultValue="••••••••"
         />
         <div className="mt-[6px] flex justify-end">
-          <span className="py-2 text-[13px] font-semibold text-[#0b8a45]">পাসওয়ার্ড ভুলে গেছেন?</span>
+          <span className="py-2 text-xs font-semibold text-[#0b8a45]">পাসওয়ার্ড ভুলে গেছেন?</span>
         </div>
       </Card>
 
@@ -49,16 +49,16 @@ export function ChangePasswordContent() {
       </Card>
 
       <Card className="mt-4 mx-4 !px-4 !pt-3 !pb-4">
-        <div className="mb-1 text-[14px] font-semibold">পাসওয়ার্ডে যা থাকতে হবে</div>
-        <div className="flex items-center gap-[10px] py-[5px] text-[14px] text-[#14291c]">
+        <div className="mb-1 text-sm font-semibold">পাসওয়ার্ডে যা থাকতে হবে</div>
+        <div className="flex items-center gap-[10px] py-[5px] text-sm text-[#14291c]">
           <Eye />
           কমপক্ষে ৬টি অক্ষর
         </div>
-        <div className="flex items-center gap-[10px] py-[5px] text-[14px] text-[#14291c]">
+        <div className="flex items-center gap-[10px] py-[5px] text-sm text-[#14291c]">
           <Eye />
           নতুন ও আবার দেওয়া পাসওয়ার্ড মিলতে হবে
         </div>
-        <div className="flex items-center gap-[10px] py-[5px] text-[14px] text-[#14291c]">
+        <div className="flex items-center gap-[10px] py-[5px] text-sm text-[#14291c]">
           <Eye />
           বর্তমান পাসওয়ার্ড থেকে আলাদা হতে হবে
         </div>

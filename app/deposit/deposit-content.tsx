@@ -26,37 +26,37 @@ export function DepositContent() {
       <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.home} />
-          <span className="flex-1 text-[20px] font-bold">টাকা জমা দিন</span>
+          <span className="flex-1 text-lg font-bold">টাকা জমা দিন</span>
         </div>
-        <div className="mt-[14px] text-[14px] opacity-95">ওয়ালেটে টাকা যোগ করুন</div>
+        <div className="mt-[14px] text-sm opacity-95">ওয়ালেটে টাকা যোগ করুন</div>
       </header>
 
       <div className="mx-4 -mt-[40px] rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <div className="mb-2 text-[14px] text-[#44574b]">কোন ওয়ালেটে জমা হবে</div>
+        <div className="mb-2 text-sm text-[#44574b]">কোন ওয়ালেটে জমা হবে</div>
         <div className="flex gap-2">
           {WALLETS.map((w, i) => (
             <button
               key={w.name}
               type="button"
               onClick={() => setSelectedWallet(i)}
-              className="flex min-h-[60px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[14px] font-semibold text-[#14291c]"
+              className="flex min-h-[60px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-sm font-semibold text-[#14291c]"
               style={{
                 border: i === selectedWallet ? '2px solid #0b8a45' : '1px solid #d5e0d9',
                 background: i === selectedWallet ? '#eef8f1' : '#fff',
               }}>
               {w.name}
               <br />
-              <span className="text-[12px] font-normal text-[#44574b]">{w.balance}</span>
+              <span className="text-xs font-normal text-[#44574b]">{w.balance}</span>
             </button>
           ))}
         </div>
 
-        <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">জমার পরিমাণ</div>
-        <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-[10px] text-[28px] font-bold">
-          ৬,০০০ <span className="text-[18px] font-medium">টাকা</span>
+        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">জমার পরিমাণ</div>
+        <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-[10px] text-lg font-bold">
+          ৬,০০০ <span className="text-lg font-medium">টাকা</span>
         </div>
 
-        <div className="mt-[10px] flex gap-[6px] text-[13px]">
+        <div className="mt-[10px] flex gap-[6px] text-xs">
           {QUICK_AMOUNTS.map((a) => (
             <span key={a} className="rounded-xl bg-[#f1f4f2] px-[10px] py-[6px] font-normal text-[#14291c]">
               {a}
@@ -65,14 +65,14 @@ export function DepositContent() {
         </div>
       </div>
       <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <div className="mb-2 text-[14px] text-[#44574b]">আয়ের বিষয়</div>
+        <div className="mb-2 text-sm text-[#44574b]">আয়ের বিষয়</div>
         <div className="mt-2 flex flex-wrap gap-2">
           {CATEGORIES.map((c, i) => (
             <button
               key={c}
               type="button"
               onClick={() => setSelectedCategory(i)}
-              className="inline-flex min-h-[40px] items-center rounded-xl px-[14px] text-[14px]"
+              className="inline-flex min-h-[40px] items-center rounded-xl px-[14px] text-sm"
               style={{
                 background: i === selectedCategory ? '#eef8f1' : '#fff',
                 color: i === selectedCategory ? '#0a6e38' : '#44574b',
@@ -84,19 +84,19 @@ export function DepositContent() {
           ))}
         </div>
 
-        <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">তারিখ ও সময়</div>
-        <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#d5e0d9] px-[14px] text-[16px] text-[#14291c]">
+        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">তারিখ ও সময়</div>
+        <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-[#14291c]">
           <span>আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM</span>
           <Calendar />
         </div>
 
-        <div className="mb-2 mt-[14px] text-[14px] text-[#44574b]">নোট (ঐচ্ছিক)</div>
-        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-[16px] text-[#5d6f64]">
+        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">নোট (ঐচ্ছিক)</div>
+        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-[#5d6f64]">
           যেমন: অক্টোবর মাসের বেতন
         </div>
       </div>
 
-      <div className="mx-4 mt-4 rounded-xl bg-white px-4 py-[6px] text-[15px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 rounded-xl bg-white px-4 py-[6px] text-sm shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="flex justify-between py-[10px]">
           <span className="text-[#44574b]">জমার পরিমাণ</span>
           <b className="text-[#14291c]">৬,০০০ টাকা</b>
@@ -110,7 +110,7 @@ export function DepositContent() {
       <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
         <Link
           href={ROUTES.home}
-          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-[18px] font-semibold text-white">
+          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-lg font-semibold text-white">
           টাকা জমা দিন
         </Link>
       </div>

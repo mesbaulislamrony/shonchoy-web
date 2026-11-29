@@ -53,14 +53,14 @@ export function NotificationsContent() {
       <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.home} />
-          <span className="flex-1 text-[20px] font-bold">নোটিফিকেশন</span>
+          <span className="flex-1 text-lg font-bold">নোটিফিকেশন</span>
           <button
             type="button"
-            className="min-h-[44px] border-0 bg-transparent px-1 text-[14px] font-semibold text-white">
+            className="min-h-[44px] border-0 bg-transparent px-1 text-sm font-semibold text-white">
             সব পড়া হয়েছে
           </button>
         </div>
-        <div className="mt-3 text-[14px] opacity-95">২টি নতুন নোটিফিকেশন আছে</div>
+        <div className="mt-3 text-sm opacity-95">২টি নতুন নোটিফিকেশন আছে</div>
       </header>
 
       <div className="mx-4 -mt-[38px]">
@@ -71,16 +71,16 @@ export function NotificationsContent() {
             style={{ background: n.isNew ? '#f1faf4' : '#fff' }}>
             <div className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2">
-                <span className="truncate text-[15px]" style={{ fontWeight: n.isNew ? 700 : 600 }}>
+                <span className="truncate text-sm" style={{ fontWeight: n.isNew ? 700 : 600 }}>
                   {n.title}
                 </span>
                 {n.isNew && (
                   <span aria-label="নতুন" className="h-[10px] w-[10px] flex-none rounded-full bg-[#0b8a45]" />
                 )}
               </div>
-              <span className="whitespace-nowrap text-[12px] text-[#5d6f64]">{n.time}</span>
+              <span className="whitespace-nowrap text-xs text-[#5d6f64]">{n.time}</span>
             </div>
-            <div className="mt-1 text-[13px] leading-[1.45] text-[#44574b]">{n.body}</div>
+            <div className="mt-1 text-xs leading-[1.45] text-[#44574b]">{n.body}</div>
           </div>
         ))}
       </div>
