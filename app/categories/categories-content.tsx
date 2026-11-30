@@ -20,7 +20,7 @@ export function CategoriesContent() {
 
   return (
     <>
-      <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
+      <header className="rounded-b-xl px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.home}>
           <span className="text-lg font-bold">খরচের বিষয়</span>
@@ -71,10 +71,10 @@ export function CategoriesContent() {
         ))}
       </div>
 
-      <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
+      <div className="px-4 pb-5 pt-3">
         <button
           type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-lg font-semibold text-white">
+          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 text-lg font-semibold text-white">
           + নতুন বিষয় যোগ করুন
         </button>
       </div>

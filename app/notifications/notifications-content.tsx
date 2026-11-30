@@ -50,7 +50,7 @@ const NOTIFICATIONS: Notif[] = [
 export function NotificationsContent() {
   return (
     <>
-      <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
+      <header className="rounded-b-xl px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.home} />
           <span className="flex-1 text-lg font-bold">নোটিফিকেশন</span>
@@ -75,7 +75,7 @@ export function NotificationsContent() {
                   {n.title}
                 </span>
                 {n.isNew && (
-                  <span aria-label="নতুন" className="h-[10px] w-[10px] flex-none rounded-full bg-[#0b8a45]" />
+                  <span aria-label="নতুন" className="h-[10px] w-[10px] flex-none rounded-full" />
                 )}
               </div>
               <span className="whitespace-nowrap text-xs text-[#5d6f64]">{n.time}</span>

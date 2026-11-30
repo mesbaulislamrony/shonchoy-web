@@ -22,8 +22,6 @@ export const colors = {
   chipBg: "#f1f4f2",
 } as const;
 
-export const headerGradient = "linear-gradient(160deg,#0b8a45,#0a6e38)";
-export const headerGradientRose = "linear-gradient(160deg,#c2334d,#8f1f36)";
 export const cardShadow = "0 2px 12px rgba(10,60,30,.08)";
 
 // The 5 wallet colors used by the wallet color picker and letter icon boxes.

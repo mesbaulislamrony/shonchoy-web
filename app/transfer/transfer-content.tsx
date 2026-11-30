@@ -18,7 +18,7 @@ export function WalletTransferContent() {
 
   return (
     <>
-      <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
+      <header className="rounded-b-xl px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.home} />
           <span className="flex-1 text-lg font-bold">ওয়ালেট ট্রান্সফার</span>
@@ -47,7 +47,7 @@ export function WalletTransferContent() {
           <button
             type="button"
             aria-label="ওয়ালেট অদলবদল করুন"
-            className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-[#f4f8f5] bg-[#0b8a45]">
+            className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-[#f4f8f5]">
             <ArrowDownUp />
           </button>
         </div>
@@ -116,10 +116,10 @@ export function WalletTransferContent() {
         </div>
       </div>
 
-      <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
+      <div className="px-4 pb-5 pt-3">
         <button
           type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-lg font-semibold text-white">
+          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 text-lg font-semibold text-white">
           ট্রান্সফার করুন
         </button>
       </div>

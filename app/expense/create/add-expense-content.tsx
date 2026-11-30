@@ -116,10 +116,10 @@ export function AddExpenseContent() {
         এই খরচের পর মাসের বাজেট বাকি থাকবে ৫,৯৬০ টাকা
       </div>
 
-      <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
+      <div className="px-4 pb-5 pt-3">
         <button
           type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-lg font-semibold text-white">
+          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 text-lg font-semibold text-white">
           খরচ সংরক্ষণ করুন
         </button>
       </div>

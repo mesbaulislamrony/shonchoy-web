@@ -7,7 +7,7 @@ import { Field } from '@/components/ui/field';
 export function ChangePasswordContent() {
   return (
     <>
-      <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
+      <header className="rounded-b-xl px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.profile}>
           <span className="text-lg font-bold">পাসওয়ার্ড পরিবর্তন</span>
@@ -64,7 +64,7 @@ export function ChangePasswordContent() {
         </div>
       </Card>
 
-      <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
+      <div className="px-4 pb-5 pt-3">
         <Button type="button" size="lg" fullWidth>
           পাসওয়ার্ড পরিবর্তন করুন
         </Button>

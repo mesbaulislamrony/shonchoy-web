@@ -9,7 +9,7 @@ export function EditProfileContent() {
 
   return (
     <>
-      <header className="rounded-b-xl bg-[linear-gradient(160deg,#0b8a45,#0a6e38)] px-5 pt-6 pb-[70px] text-white">
+      <header className="rounded-b-xl px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.profile} />
           <span className="flex-1 text-lg font-bold">প্রোফাইল সম্পাদনা</span>
@@ -80,15 +80,15 @@ export function EditProfileContent() {
         <span
           role="img"
           aria-label="চালু"
-          className="relative inline-block h-7 w-12 flex-none rounded-full bg-[#0b8a45]">
+          className="relative inline-block h-7 w-12 flex-none rounded-full">
           <span className="absolute right-[3px] top-[3px] h-[22px] w-[22px] rounded-full bg-white" />
         </span>
       </div>
 
-      <div className="px-4 pb-5 pt-3 bg-[linear-gradient(to_top,#f4f8f5_70%,rgba(244,248,245,0))]">
+      <div className="px-4 pb-5 pt-3">
         <button
           type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 bg-[#0b8a45] text-lg font-semibold text-white">
+          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 text-lg font-semibold text-white">
           পরিবর্তন সংরক্ষণ করুন
         </button>
       </div>
