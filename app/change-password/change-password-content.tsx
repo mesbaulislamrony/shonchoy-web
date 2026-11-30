@@ -50,15 +50,15 @@ export function ChangePasswordContent() {
 
       <Card className="mt-4 mx-4 !px-4 !pt-3 !pb-4">
         <div className="mb-1 text-sm font-semibold">পাসওয়ার্ডে যা থাকতে হবে</div>
-        <div className="flex items-center gap-[10px] py-[5px] text-sm text-[#14291c]">
+        <div className="flex items-center gap-3 py-[5px] text-sm text-[#14291c]">
           <Eye />
           কমপক্ষে ৬টি অক্ষর
         </div>
-        <div className="flex items-center gap-[10px] py-[5px] text-sm text-[#14291c]">
+        <div className="flex items-center gap-3 py-[5px] text-sm text-[#14291c]">
           <Eye />
           নতুন ও আবার দেওয়া পাসওয়ার্ড মিলতে হবে
         </div>
-        <div className="flex items-center gap-[10px] py-[5px] text-sm text-[#14291c]">
+        <div className="flex items-center gap-3 py-[5px] text-sm text-[#14291c]">
           <Eye />
           বর্তমান পাসওয়ার্ড থেকে আলাদা হতে হবে
         </div>

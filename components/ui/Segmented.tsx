@@ -24,7 +24,7 @@ export function Segmented({ options, defaultIndex = 0, tone = 'emerald', activeI
   };
 
   return (
-    <div className="flex gap-1 rounded-xl bg-slate-200 p-1">
+    <div className="flex gap-3 rounded-xl bg-slate-200 p-1">
       {options.map((option, index) => (
         <button
           key={option.value}

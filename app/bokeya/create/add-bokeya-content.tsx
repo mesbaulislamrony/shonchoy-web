@@ -44,7 +44,7 @@ export function AddBokeyaContent() {
         </div>
 
         <div className="mb-2 mt-4 text-sm font-normal text-slate-600">ফোন নম্বর (ঐচ্ছিক)</div>
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           <div className="flex h-12 items-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900">
             +৮৮
           </div>

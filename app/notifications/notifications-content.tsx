@@ -69,8 +69,8 @@ export function NotificationsContent() {
             key={n.title + n.time}
             className="mt-[10px] rounded-xl px-4 py-[14px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]"
             style={{ background: n.isNew ? '#f1faf4' : '#fff' }}>
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-2">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
                 <span className="truncate text-sm" style={{ fontWeight: n.isNew ? 700 : 600 }}>
                   {n.title}
                 </span>

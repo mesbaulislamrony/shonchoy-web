@@ -44,7 +44,7 @@ export function EditProfileContent() {
 
       <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-2 text-sm text-[#44574b]">ভাষা</div>
-        <div className="flex gap-1 rounded-xl bg-[#e3ece6] p-1">
+        <div className="flex gap-3 rounded-xl bg-[#e3ece6] p-1">
           <button
             type="button"
             onClick={() => setLang(0)}

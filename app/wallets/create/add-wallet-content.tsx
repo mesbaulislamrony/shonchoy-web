@@ -28,9 +28,9 @@ export function AddWalletContent() {
     <>
       <Header title="নতুন ওয়ালেট যোগ করুন" subtitle="ওয়ালেটের নাম ও নম্বর দিয়ে যুক্ত করুন" backHref="/wallets" />
 
-      <div className="-mt-10 flex flex-col gap-4 px-4">
+      <div className="-mt-10 flex flex-col gap-3 px-4">
         <Card>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3">
             <Field label="ওয়ালেটের নাম" type="text" name="name" placeholder="যেমন: আমার বিকাশ" />
             <Field label="অ্যাকাউন্ট নম্বর" type="tel" name="accountNumber" placeholder="০১XXXXXXXXX" />
             <Field label="শুরুর ব্যালেন্স (ঐচ্ছিক)" type="text" name="balance" placeholder="০ টাকা" />
@@ -38,7 +38,7 @@ export function AddWalletContent() {
               শুধু ওয়ালেট বানানোর সময় দেওয়া যায়। পরে বদলাতে চাইলে জমা, উত্তোলন বা ট্রান্সফার করতে হবে
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
               <div className="text-sm font-normal text-slate-600">ওয়ালেটের রঙ (তালিকায় আলাদা করে চেনার জন্য)</div>
               <div className="flex gap-3">
                 {COLORS.map((color) => (

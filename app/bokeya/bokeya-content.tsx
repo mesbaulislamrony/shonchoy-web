@@ -210,7 +210,7 @@ export function BokeyaContent() {
             </div>
             <div className="mt-2"><ProgressBar percent={it.progress} tone={isPayable ? 'rose' : 'emerald'} /></div>
             {it.buttons && (
-              <div className="mt-3 flex gap-2">
+              <div className="mt-3 flex gap-3">
                 <Link
                   href={ROUTES.bokeyaPayment}
                   type="button"
@@ -219,7 +219,7 @@ export function BokeyaContent() {
                 </Link>
                 <button
                   type="button"
-                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900">
+                  className="flex h-12 flex-1 items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900">
                   <BellRing />
                   রিমাইন্ডার
                 </button>

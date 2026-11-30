@@ -33,13 +33,13 @@ export function DepositContent() {
 
       <div className="mx-4 -mt-[40px] rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-2 text-sm text-[#44574b]">কোন ওয়ালেটে জমা হবে</div>
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           {WALLETS.map((w, i) => (
             <button
               key={w.name}
               type="button"
               onClick={() => setSelectedWallet(i)}
-              className="flex min-h-[60px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-sm font-semibold text-[#14291c]"
+              className="flex min-h-[60px] flex-1 flex-col items-center justify-center gap-3 rounded-xl text-sm font-semibold text-[#14291c]"
               style={{
                 border: i === selectedWallet ? '2px solid #0b8a45' : '1px solid #d5e0d9',
                 background: i === selectedWallet ? '#eef8f1' : '#fff',
@@ -56,7 +56,7 @@ export function DepositContent() {
           ৬,০০০ <span className="text-lg font-medium">টাকা</span>
         </div>
 
-        <div className="mt-[10px] flex gap-[6px] text-xs">
+        <div className="mt-[10px] flex gap-3 text-xs">
           {QUICK_AMOUNTS.map((a) => (
             <span key={a} className="rounded-xl bg-[#f1f4f2] px-[10px] py-[6px] font-normal text-[#14291c]">
               {a}
@@ -66,7 +66,7 @@ export function DepositContent() {
       </div>
       <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-2 text-sm text-[#44574b]">আয়ের বিষয়</div>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-2 flex flex-wrap gap-3">
           {CATEGORIES.map((c, i) => (
             <button
               key={c}

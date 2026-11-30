@@ -47,7 +47,7 @@ export function Button({
       disabled={disabled || loading}
       {...props}>
       {loading ? (
-        <span className="flex items-center gap-2">
+        <span className="flex items-center gap-3">
           <LoaderCircle />
           লোড হচ্ছে...
         </span>

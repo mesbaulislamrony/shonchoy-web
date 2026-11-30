@@ -1,6 +1,8 @@
 'use client';
 
 import * as React from 'react';
+import { BackLink } from '@/components/ui/BackLink';
+import { ROUTES } from '@/lib/routes';
 
 const CATEGORIES = [
   { letter: 'খ', name: 'খাবার', limit: 'মাসিক সীমা ৮,০০০ টাকা', bg: '#e3f4e9', color: '#0b8a45' },
@@ -22,13 +24,13 @@ export function CategoriesContent() {
     <>
       <header className="rounded-b-xl px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
-          <BackLink href={ROUTES.home}>
+          <BackLink href={ROUTES.home} />
           <span className="text-lg font-bold">খরচের বিষয়</span>
         </div>
         <div className="mt-[14px] text-sm opacity-95">খরচ বা আয় যোগ করার সময় এই বিষয়গুলো বেছে নেওয়া যাবে</div>
       </header>
 
-      <div className="mx-4 -mt-11 flex gap-1 rounded-xl bg-white/95 p-1 shadow-[0_2px_12px_rgba(10,60,30,0.10)]">
+      <div className="mx-4 -mt-11 flex gap-3 rounded-xl bg-white/95 p-1 shadow-[0_2px_12px_rgba(10,60,30,0.10)]">
         {TABS.map((t, i) => (
           <button
             key={t}

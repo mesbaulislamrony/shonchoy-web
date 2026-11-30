@@ -10,7 +10,7 @@ export function DateField({ value }: DateFieldProps) {
   return (
     <div>
       <label className="mb-2 block text-sm font-normal text-slate-600">তারিখ</label>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-3">
         <input
           value={value}
           readOnly

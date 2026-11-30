@@ -1,6 +1,8 @@
 'use client';
 
 import * as React from 'react';
+import { BackLink } from '@/components/ui/BackLink';
+import { ROUTES } from '@/lib/routes';
 
 const TYPE_TABS = ['খরচ', 'আয়'];
 const COLORS = ['#d12053', '#c25f00', '#7a4bb0', '#1a6fb5', '#0b8a45'];
@@ -13,7 +15,7 @@ export function EditCategoryContent() {
     <>
       <header className="rounded-b-xl px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
-          <BackLink href={ROUTES.categories}>
+          <BackLink href={ROUTES.categories} />
           <span className="text-lg font-bold">বিষয় সম্পাদনা</span>
         </div>
         <div className="mt-[14px] text-sm opacity-95">নাম, ধরন, রঙ আর সীমা বদলাতে পারবেন</div>
@@ -21,7 +23,7 @@ export function EditCategoryContent() {
 
       <div className="mx-4 -mt-10 rounded-xl bg-white p-[2px_16px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-2 mt-[14px] text-sm text-[#44574b]">বিষয়ের ধরন</div>
-        <div className="flex gap-1 rounded-xl bg-[#e3ece6] p-1">
+        <div className="flex gap-3 rounded-xl bg-[#e3ece6] p-1">
           {TYPE_TABS.map((t, i) => (
             <button
               key={t}
@@ -47,7 +49,7 @@ export function EditCategoryContent() {
         </div>
 
         <div className="mb-2 mt-[14px] text-sm text-[#44574b]">বিষয়ের রঙ</div>
-        <div className="flex gap-[10px]">
+        <div className="flex gap-3">
           {COLORS.map((c, i) => (
             <button
               key={c}

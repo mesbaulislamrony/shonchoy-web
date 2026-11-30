@@ -29,7 +29,7 @@ export function WithdrawContent() {
 
       <div className="mx-4 -mt-10 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-2 text-sm text-[#44574b]">কোন ওয়ালেট থেকে তুলবেন</div>
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           {WALLETS.map((w, i) => (
             <button
               key={w.name}
@@ -52,7 +52,7 @@ export function WithdrawContent() {
         <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-[10px] text-lg font-bold">
           ৬,০০০ <span className="text-lg font-medium">টাকা</span>
         </div>
-        <div className="mt-[10px] flex gap-[6px] text-xs">
+        <div className="mt-[10px] flex gap-3 text-xs">
           {QUICK_AMOUNTS.map((a) => (
             <span key={a} className="rounded-xl bg-[#f1f4f2] px-[10px] py-[6px] font-normal text-[#14291c]">
               {a}

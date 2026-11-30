@@ -31,7 +31,7 @@ export function ColorPicker({
   };
 
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-3">
       {colors.map((color) => (
         <button
           key={color}

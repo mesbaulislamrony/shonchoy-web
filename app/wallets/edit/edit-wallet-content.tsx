@@ -38,7 +38,7 @@ export function EditWalletContent() {
         </div>
 
         <div className="mb-2 mt-[14px] text-sm text-[#44574b]">ওয়ালেটের রঙ (তালিকায় আলাদা করে চেনার জন্য)</div>
-        <div className="flex gap-[10px]">
+        <div className="flex gap-3">
           {COLORS.map((c, i) => (
             <button
               key={c}

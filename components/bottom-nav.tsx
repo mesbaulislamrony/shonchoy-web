@@ -21,8 +21,8 @@ function isActiveRoute(pathname: string, href: string) {
 }
 
 const ITEM_CLASSES = {
-  active: 'flex flex-1 flex-col items-center justify-center gap-1 text-sm font-bold text-emerald-700',
-  inactive: 'flex flex-1 flex-col items-center justify-center gap-1 text-sm font-normal text-slate-600',
+  active: 'flex flex-1 flex-col items-center justify-center gap-3 text-sm font-bold text-emerald-700',
+  inactive: 'flex flex-1 flex-col items-center justify-center gap-3 text-sm font-normal text-slate-600',
 };
 
 /** Bottom navigation: 72px high with icon-and-label tabs and route-aware active state. */

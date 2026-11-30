@@ -15,7 +15,7 @@ export function AddCategoryContent() {
     <>
       <header className="rounded-b-xl px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
-          <BackLink href={ROUTES.categories}>
+          <BackLink href={ROUTES.categories} />
           <span className="text-lg font-bold">নতুন বিষয় যোগ করুন</span>
         </div>
         <div className="mt-[14px] text-sm opacity-95">ধরন, নাম আর রঙ দিয়ে নতুন বিষয় বানান</div>
@@ -23,7 +23,7 @@ export function AddCategoryContent() {
 
       <div className="mx-4 -mt-10 rounded-xl bg-white p-[2px_16px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-2 mt-[14px] text-sm text-[#44574b]">বিষয়ের ধরন</div>
-        <div className="flex gap-1 rounded-xl bg-[#e3ece6] p-1">
+        <div className="flex gap-3 rounded-xl bg-[#e3ece6] p-1">
           {TYPE_TABS.map((t, i) => (
             <button
               key={t}
@@ -49,7 +49,7 @@ export function AddCategoryContent() {
         <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-[#5d6f64]">০ টাকা</div>
 
         <div className="mb-2 mt-[14px] text-sm text-[#44574b]">বিষয়ের রঙ</div>
-        <div className="flex gap-[10px]">
+        <div className="flex gap-3">
           {COLORS.map((c, i) => (
             <button
               key={c}

@@ -39,7 +39,7 @@ export function AddExpenseContent() {
         <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-3 text-lg font-bold">
           ৫০০ <span className="text-lg font-medium">টাকা</span>
         </div>
-        <div className="mt-[10px] flex gap-[6px] text-xs">
+        <div className="mt-[10px] flex gap-3 text-xs">
           {QUICK_AMOUNTS.map((a, i) => (
             <span
               key={a}
@@ -62,7 +62,7 @@ export function AddExpenseContent() {
       </div>
       <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-[10px] text-sm text-[#44574b]">কোন বিষয়ে খরচ</div>
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-4 gap-3">
           {CATEGORIES.map((c, i) => {
             const selected = i === selectedCategory;
             return (
@@ -70,7 +70,7 @@ export function AddExpenseContent() {
                 key={c.name}
                 type="button"
                 onClick={() => setSelectedCategory(i)}
-                className="flex min-h-[84px] flex-col items-center justify-center gap-[6px] rounded-xl p-1 text-xs font-semibold"
+                className="flex min-h-[84px] flex-col items-center justify-center gap-3 rounded-xl p-1 text-xs font-semibold"
                 style={{
                   border: selected ? '2px solid #0b8a45' : '1px solid #d5e0d9',
                   background: selected ? '#eef8f1' : '#fff',
@@ -89,7 +89,7 @@ export function AddExpenseContent() {
 
       <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="mb-2 text-sm text-[#44574b]">তারিখ</div>
-        <div className="flex gap-2 text-sm font-semibold">
+        <div className="flex gap-3 text-sm font-semibold">
           {DATE_TABS.map((t, i) => (
             <button
               key={t}

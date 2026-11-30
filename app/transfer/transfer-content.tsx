@@ -54,7 +54,7 @@ export function WalletTransferContent() {
 
         <div className="rounded-xl bg-white p-[14px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
           <div className="mb-2 text-xs text-[#44574b]">কোন ওয়ালেটে পাবে</div>
-          <div className="flex gap-2">
+          <div className="flex gap-3">
             {TO_WALLETS.map((w, i) => (
               <button
                 key={w.name}
@@ -79,7 +79,7 @@ export function WalletTransferContent() {
         <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-[10px] text-lg font-bold">
           ৫,০০০ <span className="text-lg font-medium">টাকা</span>
         </div>
-        <div className="mt-[10px] flex gap-[6px] text-xs">
+        <div className="mt-[10px] flex gap-3 text-xs">
           {QUICK_AMOUNTS.map((a, i) => (
             <span
               key={a}

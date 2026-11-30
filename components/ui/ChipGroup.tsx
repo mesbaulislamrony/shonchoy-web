@@ -17,7 +17,7 @@ export function ChipGroup({ items, defaultIndex = 0 }: ChipGroupProps) {
   };
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-3">
       {items.map((item, index) => (
         <button
           key={index}

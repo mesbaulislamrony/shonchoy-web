@@ -45,17 +45,17 @@ export function HomeContent() {
         <div className="mt-4 flex gap-3">
           <Link
             href={ROUTES.deposit}
-            className="flex h-16 flex-1 flex-col items-center justify-center gap-2 rounded-xl bg-white shadow-sm">
+            className="flex h-16 flex-1 flex-col items-center justify-center gap-3 rounded-xl bg-white shadow-sm">
             <ArrowUpToLine /> টাকা জমা
           </Link>
           <Link
             href={ROUTES.deposit}
-            className="flex h-16 flex-1 flex-col items-center justify-center gap-2 rounded-xl bg-white shadow-sm">
+            className="flex h-16 flex-1 flex-col items-center justify-center gap-3 rounded-xl bg-white shadow-sm">
             <ArrowUpToLine /> টাকা তুলুন
           </Link>
           <Link
             href={ROUTES.transfer}
-            className="flex h-16 flex-1 flex-col items-center justify-center gap-2 rounded-xl bg-white shadow-sm">
+            className="flex h-16 flex-1 flex-col items-center justify-center gap-3 rounded-xl bg-white shadow-sm">
             <ArrowRightLeft /> ট্রান্সফার
           </Link>
         </div>
@@ -85,7 +85,7 @@ export function HomeContent() {
             </div>
             <Link
               href={ROUTES.expense}
-              className="mt-4 flex h-12 items-center justify-center gap-2 font-semibold text-emerald-700">
+              className="mt-4 flex h-12 items-center justify-center gap-3 font-semibold text-emerald-700">
               সব বিষয় দেখুন <ChevronRight />
             </Link>
           </Card>

@@ -23,8 +23,8 @@ export function AmountField({ value, tone = 'emerald', chips, selected }: Amount
   };
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-2">
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-3">
         <input
           value={curValue}
           onChange={(e) => setCurValue(e.target.value)}
@@ -33,7 +33,7 @@ export function AmountField({ value, tone = 'emerald', chips, selected }: Amount
         <span className="text-sm font-normal text-slate-600">টাকা</span>
       </div>
       {chips && chips.length > 0 && (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-3">
           {chips.map((chip) => (
             <button
               key={chip}

@@ -52,7 +52,7 @@ export function WalletsContent() {
       {wallets.map((w) => (
         <div
           key={w.name}
-          className="mx-4 mt-3 flex items-center gap-[14px] rounded-xl bg-white px-4 py-[14px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+          className="mx-4 mt-3 flex items-center gap-3 rounded-xl bg-white px-4 py-[14px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
           <div
             className="flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold"
             style={{ background: w.boxBg, color: w.boxColor }}>

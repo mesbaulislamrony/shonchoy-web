@@ -51,7 +51,7 @@ export function PaymentContent() {
         <div className="flex h-14 items-center rounded-xl border border-rose-600 bg-white px-4 text-lg font-bold text-slate-900">
           ২,০০০ <span className="text-sm font-normal text-slate-600">টাকা</span>
         </div>
-        <div className="mt-2 flex gap-2">
+        <div className="mt-2 flex gap-3">
           <span className="inline-flex h-12 items-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-normal text-slate-600">
             ১,০০০
           </span>

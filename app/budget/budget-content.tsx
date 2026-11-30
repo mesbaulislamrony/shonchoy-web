@@ -27,7 +27,7 @@ export function MonthlyBudgetContent() {
         <div className="rounded-xl border-2 border-emerald-700 px-4 py-3 text-lg font-bold">
           25,000 <span className="text-sm font-normal">টাকা</span>
         </div>
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 flex gap-3">
           {QUICK_AMOUNTS.map((a, i) => (
             <span key={a} onClick={() => setSelectedQuick(i)} className="cursor-pointer rounded-xl px-3 py-2 text-sm">
               {a}
@@ -65,7 +65,7 @@ export function MonthlyBudgetContent() {
             <span className="absolute right-[3px] top-[3px] h-[22px] w-[22px] rounded-full bg-white" />
           </span>
         </div>
-        <div className="flex gap-2 pb-3">
+        <div className="flex gap-3 pb-3">
           {THRESHOLDS.map((t, i) => (
             <span
               key={t}
