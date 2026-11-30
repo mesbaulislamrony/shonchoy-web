@@ -22,8 +22,8 @@ export function AddCategoryContent() {
       </header>
 
       <div className="mx-4 -mt-10 rounded-xl bg-white p-[2px_16px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">বিষয়ের ধরন</div>
-        <div className="flex gap-3 rounded-xl bg-[#e3ece6] p-1">
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">বিষয়ের ধরন</div>
+        <div className="flex gap-3 rounded-xl bg-slate-100 p-1">
           {TYPE_TABS.map((t, i) => (
             <button
               key={t}
@@ -40,15 +40,15 @@ export function AddCategoryContent() {
           ))}
         </div>
 
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">বিষয়ের নাম</div>
-        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-[#5d6f64]">
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">বিষয়ের নাম</div>
+        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-slate-600">
           যেমন: ঘর ভাড়া
         </div>
 
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">মাসিক সীমা (ঐচ্ছিক)</div>
-        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-[#5d6f64]">০ টাকা</div>
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">মাসিক সীমা (ঐচ্ছিক)</div>
+        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-slate-600">০ টাকা</div>
 
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">বিষয়ের রঙ</div>
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">বিষয়ের রঙ</div>
         <div className="flex gap-3">
           {COLORS.map((c, i) => (
             <button
@@ -77,7 +77,7 @@ export function AddCategoryContent() {
           ঘ
         </div>
         <div className="flex-1">
-          <div className="text-xs text-[#44574b]">তালিকায় এভাবে দেখাবে</div>
+          <div className="text-xs text-slate-600">তালিকায় এভাবে দেখাবে</div>
           <div className="text-sm font-semibold">ঘর ভাড়া</div>
         </div>
       </div>

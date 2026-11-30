@@ -7,10 +7,10 @@ import { Field } from '@/components/ui/field';
 import { Header } from '@/components/ui/Header';
 
 const COLORS = [
-  { name: 'pink', className: 'flex size-12 items-center justify-center rounded-full bg-pink-600' },
-  { name: 'orange', className: 'flex size-12 items-center justify-center rounded-full bg-orange-600' },
-  { name: 'violet', className: 'flex size-12 items-center justify-center rounded-full bg-violet-600' },
-  { name: 'sky', className: 'flex size-12 items-center justify-center rounded-full bg-sky-600' },
+  { name: 'pink', className: 'flex size-12 items-center justify-center rounded-full bg-red-600' },
+  { name: 'orange', className: 'flex size-12 items-center justify-center rounded-full bg-red-600' },
+  { name: 'violet', className: 'flex size-12 items-center justify-center rounded-full bg-slate-600' },
+  { name: 'sky', className: 'flex size-12 items-center justify-center rounded-full bg-emerald-600' },
   { name: 'emerald', className: 'flex size-12 items-center justify-center rounded-full bg-emerald-700' },
 ];
 
@@ -71,7 +71,7 @@ export function AddWalletContent() {
 
         <Card>
           <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-slate-900">প্রধান ওয়ালেট হিসেবে সেট করুন</span>
+            <span className="text-sm font-semibold text-slate-700">প্রধান ওয়ালেট হিসেবে সেট করুন</span>
             <button
               type="button"
               role="switch"

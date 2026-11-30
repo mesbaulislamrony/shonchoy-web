@@ -14,7 +14,7 @@ export function DateField({ value }: DateFieldProps) {
         <input
           value={value}
           readOnly
-          className="h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-lg font-normal text-slate-900"
+          className="h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-lg font-normal text-slate-700"
         />
         <Calendar aria-hidden="true" />
       </div>

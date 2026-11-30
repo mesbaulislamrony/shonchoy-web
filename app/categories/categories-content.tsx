@@ -50,7 +50,7 @@ export function CategoriesContent() {
       <div className="mx-4 mt-3 rounded-xl bg-white px-4 py-[6px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="flex items-center justify-between py-3">
           <span className="text-lg font-bold">খরচের বিষয়</span>
-          <span className="text-sm text-[#44574b]">৮টি</span>
+          <span className="text-sm text-slate-600">৮টি</span>
         </div>
         {CATEGORIES.map((c) => (
           <div key={c.name} className="flex items-center gap-3 border-t border-[#e8efea] py-[10px]">
@@ -61,12 +61,12 @@ export function CategoriesContent() {
             </div>
             <div className="flex-1">
               <div className="text-sm font-semibold">{c.name}</div>
-              <div className="text-xs text-[#44574b]">{c.limit}</div>
+              <div className="text-xs text-slate-600">{c.limit}</div>
             </div>
             <button
               type="button"
               aria-label={`${c.name} সম্পাদনা`}
-              className="flex h-11 w-10 items-center justify-center border-0 bg-transparent text-lg text-[#44574b]">
+              className="flex h-11 w-10 items-center justify-center border-0 bg-transparent text-lg text-slate-600">
               ⋮
             </button>
           </div>

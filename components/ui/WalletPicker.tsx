@@ -17,12 +17,12 @@ export function WalletPicker({ items, tone = 'green', defaultIndex = null }: Wal
   const [selected, setSelected] = React.useState<number | null>(defaultIndex);
   const walletClasses = {
     green: {
-      selected: 'flex h-16 flex-1 flex-col items-center justify-center rounded-xl border border-emerald-700 bg-emerald-50 text-sm font-semibold text-emerald-700',
-      idle: 'flex h-16 flex-1 flex-col items-center justify-center rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900',
+      selected: 'flex h-16 flex-1 flex-col items-center justify-center rounded-xl border border-emerald-700 bg-emerald-100 text-sm font-semibold text-emerald-700',
+      idle: 'flex h-16 flex-1 flex-col items-center justify-center rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700',
     },
     rose: {
-      selected: 'flex h-16 flex-1 flex-col items-center justify-center rounded-xl border border-rose-600 bg-rose-100 text-sm font-semibold text-rose-700',
-      idle: 'flex h-16 flex-1 flex-col items-center justify-center rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900',
+      selected: 'flex h-16 flex-1 flex-col items-center justify-center rounded-xl border border-red-600 bg-red-100 text-sm font-semibold text-red-700',
+      idle: 'flex h-16 flex-1 flex-col items-center justify-center rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700',
     },
   };
 

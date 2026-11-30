@@ -46,48 +46,47 @@ export function WalletsContent() {
   return (
     <>
       <Header title="আমার ওয়ালেট" subtitle="৬৩,৪৫০ টাকা" />
-
-      <div className="h-0 -mt-[52px]" />
-
-      {wallets.map((w) => (
-        <div
-          key={w.name}
-          className="mx-4 mt-3 flex items-center gap-3 rounded-xl bg-white px-4 py-[14px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="-mt-12 mx-5">
+        {wallets.map((w) => (
           <div
-            className="flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold"
-            style={{ background: w.boxBg, color: w.boxColor }}>
-            {w.letter}
-          </div>
-          <div className="flex-1">
-            <div className="text-sm font-semibold">
-              {w.name}
-              {w.principal && (
-                <span className="ml-2 rounded-xl bg-[#e3f4e9] px-2 py-[1px] text-xs font-semibold text-[#0a6e38]">
-                  প্রধান
-                </span>
-              )}
+            key={w.name}
+            className="mt-3 flex items-center gap-3 rounded-xl bg-white px-4 py-[14px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+            <div
+              className="flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold"
+              style={{ background: w.boxBg, color: w.boxColor }}>
+              {w.letter}
             </div>
-            <div className="text-xs text-[#44574b]">•••• {w.last4}</div>
+            <div className="flex-1">
+              <div className="text-sm font-semibold">
+                {w.name}
+                {w.principal && (
+                  <span className="ml-2 rounded-xl bg-emerald-100 px-2 py-[1px] text-xs font-semibold text-emerald-700">
+                    প্রধান
+                  </span>
+                )}
+              </div>
+              <div className="text-xs text-slate-600">•••• {w.last4}</div>
+            </div>
+            <div className="text-right">
+              <div className="text-xs text-slate-600">ব্যালেন্স</div>
+              <b className="text-lg">{w.balance}</b>
+            </div>
+            <Link
+              href={ROUTES.walletEdit}
+              aria-label="আরও অপশন"
+              className="flex h-11 w-9 items-center justify-center border-0 bg-transparent text-lg text-slate-600">
+              ⋮
+            </Link>
           </div>
-          <div className="text-right">
-            <div className="text-xs text-[#44574b]">ব্যালেন্স</div>
-            <b className="text-lg">{w.balance}</b>
-          </div>
+        ))}
+
+        <div className="mt-4 flex">
           <Link
-            href={ROUTES.walletEdit}
-            aria-label="আরও অপশন"
-            className="flex h-11 w-9 items-center justify-center border-0 bg-transparent text-lg text-[#44574b]">
-            ⋮
+            href={ROUTES.walletCreate}
+            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
+            + নতুন ওয়ালেট যোগ করুন
           </Link>
         </div>
-      ))}
-
-      <div className="px-4 pb-5 pt-3">
-        <Link
-          href={ROUTES.walletCreate}
-          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 text-lg font-semibold text-white">
-          + নতুন ওয়ালেট যোগ করুন
-        </Link>
       </div>
     </>
   );

@@ -25,7 +25,7 @@ export function ChangePasswordContent() {
           defaultValue="••••••••"
         />
         <div className="mt-[6px] flex justify-end">
-          <span className="py-2 text-xs font-semibold text-[#0b8a45]">পাসওয়ার্ড ভুলে গেছেন?</span>
+          <span className="py-2 text-xs font-semibold text-emerald-700">পাসওয়ার্ড ভুলে গেছেন?</span>
         </div>
       </Card>
 
@@ -50,15 +50,15 @@ export function ChangePasswordContent() {
 
       <Card className="mt-4 mx-4 !px-4 !pt-3 !pb-4">
         <div className="mb-1 text-sm font-semibold">পাসওয়ার্ডে যা থাকতে হবে</div>
-        <div className="flex items-center gap-3 py-[5px] text-sm text-[#14291c]">
+        <div className="flex items-center gap-3 py-[5px] text-sm text-slate-700">
           <Eye />
           কমপক্ষে ৬টি অক্ষর
         </div>
-        <div className="flex items-center gap-3 py-[5px] text-sm text-[#14291c]">
+        <div className="flex items-center gap-3 py-[5px] text-sm text-slate-700">
           <Eye />
           নতুন ও আবার দেওয়া পাসওয়ার্ড মিলতে হবে
         </div>
-        <div className="flex items-center gap-3 py-[5px] text-sm text-[#14291c]">
+        <div className="flex items-center gap-3 py-[5px] text-sm text-slate-700">
           <Eye />
           বর্তমান পাসওয়ার্ড থেকে আলাদা হতে হবে
         </div>

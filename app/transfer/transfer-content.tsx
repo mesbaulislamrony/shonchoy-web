@@ -30,15 +30,15 @@ export function WalletTransferContent() {
 
       <div className="mx-4 -mt-[52px]">
         <div className="rounded-xl bg-white p-[14px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-          <div className="text-xs text-[#44574b]">কোথা থেকে পাঠাবেন</div>
+          <div className="text-xs text-slate-600">কোথা থেকে পাঠাবেন</div>
           <div className="mt-[6px] flex items-center justify-between">
             <div>
               <div className="text-lg font-bold">বিকাশ</div>
-              <div className="text-xs text-[#44574b]">•••• ০১৩৪</div>
+              <div className="text-xs text-slate-600">•••• ০১৩৪</div>
             </div>
             <div className="text-right">
-              <div className="text-xs text-[#44574b]">ব্যালেন্স</div>
-              <div className="text-lg font-bold text-[#0a6e38]">২৮,৪০০ টাকা</div>
+              <div className="text-xs text-slate-600">ব্যালেন্স</div>
+              <div className="text-lg font-bold text-emerald-700">২৮,৪০০ টাকা</div>
             </div>
           </div>
         </div>
@@ -53,7 +53,7 @@ export function WalletTransferContent() {
         </div>
 
         <div className="rounded-xl bg-white p-[14px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-          <div className="mb-2 text-xs text-[#44574b]">কোন ওয়ালেটে পাবে</div>
+          <div className="mb-2 text-xs text-slate-600">কোন ওয়ালেটে পাবে</div>
           <div className="flex gap-3">
             {TO_WALLETS.map((w, i) => (
               <button
@@ -67,7 +67,7 @@ export function WalletTransferContent() {
                 }}>
                 {w.name}
                 <br />
-                <span className="text-xs font-normal text-[#44574b]">{w.balance}</span>
+                <span className="text-xs font-normal text-slate-600">{w.balance}</span>
               </button>
             ))}
           </div>
@@ -75,7 +75,7 @@ export function WalletTransferContent() {
       </div>
 
       <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <div className="mb-2 text-sm text-[#44574b]">ট্রান্সফারের পরিমাণ</div>
+        <div className="mb-2 text-sm text-slate-600">ট্রান্সফারের পরিমাণ</div>
         <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-[10px] text-lg font-bold">
           ৫,০০০ <span className="text-lg font-medium">টাকা</span>
         </div>
@@ -94,25 +94,25 @@ export function WalletTransferContent() {
             </span>
           ))}
         </div>
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">তারিখ ও সময়</div>
-        <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-[#14291c]">
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">তারিখ ও সময়</div>
+        <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-slate-700">
           <span>আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM</span>
           <Calendar />
         </div>
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">নোট (ঐচ্ছিক)</div>
-        <div className="min-h-[48px] rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-[#5d6f64]">
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">নোট (ঐচ্ছিক)</div>
+        <div className="min-h-[48px] rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-slate-600">
           যেমন: খরচের জন্য
         </div>
       </div>
 
       <div className="mx-4 mt-4 rounded-xl bg-white px-4 py-[6px] text-sm shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="flex justify-between py-[10px]">
-          <span className="text-[#44574b]">বিকাশ-এ বাকি থাকবে</span>
-          <b className="text-[#b3261e]">২৩,৪০০ টাকা</b>
+          <span className="text-slate-600">বিকাশ-এ বাকি থাকবে</span>
+          <b className="text-red-700">২৩,৪০০ টাকা</b>
         </div>
         <div className="flex justify-between border-t border-[#e8efea] py-[10px]">
-          <span className="text-[#44574b]">নগদ-এ হবে</span>
-          <b className="text-[#0a6e38]">২৪,২৫০ টাকা</b>
+          <span className="text-slate-600">নগদ-এ হবে</span>
+          <b className="text-emerald-700">২৪,২৫০ টাকা</b>
         </div>
       </div>
 

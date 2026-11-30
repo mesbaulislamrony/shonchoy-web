@@ -19,32 +19,32 @@ export function EditProfileContent() {
 
       <div className="mx-4 -mt-10 rounded-xl bg-white px-4 pt-[18px] pb-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="flex justify-center">
-          <div className="flex h-[84px] w-[84px] items-center justify-center rounded-full bg-[#e3f4e9] text-lg font-bold text-[#0a6e38]">
+          <div className="flex h-[84px] w-[84px] items-center justify-center rounded-full bg-emerald-100 text-lg font-bold text-emerald-700">
             র
           </div>
         </div>
 
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">নাম</div>
-        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-[#14291c]">
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">নাম</div>
+        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-slate-700">
           রাফি আহমেদ
         </div>
 
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">ইমেইল</div>
-        <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#d5e0d9] bg-[#f1f4f2] px-[14px] text-sm text-[#44574b]">
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">ইমেইল</div>
+        <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#d5e0d9] bg-slate-100 px-[14px] text-sm text-slate-600">
           <span>rafi@example.com</span>
           <span className="text-xs">বদলানো যায় না</span>
         </div>
 
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">ছবির লিংক (ঐচ্ছিক)</div>
-        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-[#5d6f64]">
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">ছবির লিংক (ঐচ্ছিক)</div>
+        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-slate-600">
           https://example.com/photo.jpg
         </div>
-        <div className="mt-[6px] text-xs text-[#44574b]">http বা https দিয়ে শুরু হওয়া লিংক দিতে হবে</div>
+        <div className="mt-[6px] text-xs text-slate-600">http বা https দিয়ে শুরু হওয়া লিংক দিতে হবে</div>
       </div>
 
       <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <div className="mb-2 text-sm text-[#44574b]">ভাষা</div>
-        <div className="flex gap-3 rounded-xl bg-[#e3ece6] p-1">
+        <div className="mb-2 text-sm text-slate-600">ভাষা</div>
+        <div className="flex gap-3 rounded-xl bg-slate-100 p-1">
           <button
             type="button"
             onClick={() => setLang(0)}
@@ -75,7 +75,7 @@ export function EditProfileContent() {
       <div className="mx-4 mt-4 flex items-center gap-3 rounded-xl bg-white px-4 py-[14px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <div className="flex-1">
           <div className="text-sm font-semibold">নোটিফিকেশন</div>
-          <div className="text-xs text-[#44574b]">বাজেট ও লেনদেনের খবর পাবেন</div>
+          <div className="text-xs text-slate-600">বাজেট ও লেনদেনের খবর পাবেন</div>
         </div>
         <span
           role="img"

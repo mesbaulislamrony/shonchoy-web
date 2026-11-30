@@ -78,9 +78,9 @@ export function NotificationsContent() {
                   <span aria-label="নতুন" className="h-[10px] w-[10px] flex-none rounded-full" />
                 )}
               </div>
-              <span className="whitespace-nowrap text-xs text-[#5d6f64]">{n.time}</span>
+              <span className="whitespace-nowrap text-xs text-slate-600">{n.time}</span>
             </div>
-            <div className="mt-1 text-xs leading-[1.45] text-[#44574b]">{n.body}</div>
+            <div className="mt-1 text-xs leading-[1.45] text-slate-600">{n.body}</div>
           </div>
         ))}
       </div>

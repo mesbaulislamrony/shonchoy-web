@@ -20,7 +20,7 @@ export function Segmented({ options, defaultIndex = 0, tone = 'emerald', activeI
   const active = activeIndex ?? internalActive;
   const selectedClass = {
     emerald: 'flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-700 text-sm font-semibold text-white',
-    rose: 'flex h-12 flex-1 items-center justify-center rounded-xl bg-rose-600 text-sm font-semibold text-white',
+    rose: 'flex h-12 flex-1 items-center justify-center rounded-xl bg-red-600 text-sm font-semibold text-white',
   };
 
   return (

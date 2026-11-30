@@ -7,7 +7,7 @@ export function ProgressBar({ percent, tone = 'emerald' }: ProgressBarProps) {
   const clamped = Math.max(0, Math.min(100, percent));
   const fillClass = {
     emerald: 'h-2 rounded-full bg-emerald-700',
-    rose: 'h-2 rounded-full bg-rose-600',
+    rose: 'h-2 rounded-full bg-red-600',
   };
 
   return (

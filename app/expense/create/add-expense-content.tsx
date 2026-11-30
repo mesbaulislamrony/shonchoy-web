@@ -35,7 +35,7 @@ export function AddExpenseContent() {
       </header>
 
       <div className="mx-4 -mt-10 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <div className="mb-2 text-sm text-[#44574b]">খরচের পরিমাণ</div>
+        <div className="mb-2 text-sm text-slate-600">খরচের পরিমাণ</div>
         <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-3 text-lg font-bold">
           ৫০০ <span className="text-lg font-medium">টাকা</span>
         </div>
@@ -54,14 +54,14 @@ export function AddExpenseContent() {
             </span>
           ))}
         </div>
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">ফি (ঐচ্ছিক)</div>
-        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-[#5d6f64]">
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">ফি (ঐচ্ছিক)</div>
+        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-slate-600">
           ০ টাকা
         </div>
-        <div className="mt-[6px] text-xs text-[#44574b]">ফি থাকলে খরচের হিসাবে যোগ হবে</div>
+        <div className="mt-[6px] text-xs text-slate-600">ফি থাকলে খরচের হিসাবে যোগ হবে</div>
       </div>
       <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <div className="mb-[10px] text-sm text-[#44574b]">কোন বিষয়ে খরচ</div>
+        <div className="mb-[10px] text-sm text-slate-600">কোন বিষয়ে খরচ</div>
         <div className="grid grid-cols-4 gap-3">
           {CATEGORIES.map((c, i) => {
             const selected = i === selectedCategory;
@@ -88,7 +88,7 @@ export function AddExpenseContent() {
       </div>
 
       <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <div className="mb-2 text-sm text-[#44574b]">তারিখ</div>
+        <div className="mb-2 text-sm text-slate-600">তারিখ</div>
         <div className="flex gap-3 text-sm font-semibold">
           {DATE_TABS.map((t, i) => (
             <button
@@ -106,13 +106,13 @@ export function AddExpenseContent() {
             </button>
           ))}
         </div>
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">নোট (ঐচ্ছিক)</div>
-        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-[#5d6f64]">
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">নোট (ঐচ্ছিক)</div>
+        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-slate-600">
           যেমন: দুপুরের খাবার
         </div>
       </div>
 
-      <div className="mx-4 mt-4 rounded-xl bg-[#eef8f1] px-4 py-3 text-sm font-semibold text-[#0a6e38]">
+      <div className="mx-4 mt-4 rounded-xl bg-emerald-100 px-4 py-3 text-sm font-semibold text-emerald-700">
         এই খরচের পর মাসের বাজেট বাকি থাকবে ৫,৯৬০ টাকা
       </div>
 

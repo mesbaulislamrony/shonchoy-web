@@ -34,7 +34,7 @@ export function MonthlyBudgetContent() {
             </span>
           ))}
         </div>
-        <div className="mt-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700 font-semibold">
+        <div className="mt-4 rounded-xl bg-emerald-100 px-4 py-3 text-sm text-emerald-700 font-semibold">
           দিনে গড়ে ৮৩৩ টাকা খরচ করতে পারবেন
         </div>
       </div>
@@ -72,7 +72,7 @@ export function MonthlyBudgetContent() {
               onClick={() => setSelectedThreshold(i)}
               className={
                 i === selectedThreshold
-                  ? 'cursor-pointer rounded-xl px-3 py-2 text-sm bg-emerald-50 text-emerald-700'
+                  ? 'cursor-pointer rounded-xl px-3 py-2 text-sm bg-emerald-100 text-emerald-700'
                   : 'cursor-pointer rounded-xl px-3 py-2 text-sm bg-slate-200 text-slate-600'
               }>
               {t}

@@ -19,25 +19,25 @@ export function EditWalletContent() {
       </header>
 
       <div className="mx-4 -mt-10 rounded-xl bg-white px-4 pt-0.5 pb-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">ওয়ালেটের নাম</div>
-        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-[#14291c]">
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">ওয়ালেটের নাম</div>
+        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-slate-700">
           আমার বিকাশ
         </div>
 
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">অ্যাকাউন্ট নম্বর</div>
-        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-[#14291c]">
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">অ্যাকাউন্ট নম্বর</div>
+        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-slate-700">
           ০১৭XXXXXXXX
         </div>
 
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">বর্তমান ব্যালেন্স</div>
-        <div className="rounded-xl border border-[#d5e0d9] bg-[#f1f4f2] px-[14px] py-3 text-sm text-[#44574b]">
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">বর্তমান ব্যালেন্স</div>
+        <div className="rounded-xl border border-[#d5e0d9] bg-slate-100 px-[14px] py-3 text-sm text-slate-600">
           ২৮,৪০০ টাকা
         </div>
-        <div className="mt-[6px] text-xs text-[#44574b]">
+        <div className="mt-[6px] text-xs text-slate-600">
           ব্যালেন্স এখান থেকে বদলানো যায় না। জমা, উত্তোলন বা ট্রান্সফার করলে নিজে থেকে বদলাবে
         </div>
 
-        <div className="mb-2 mt-[14px] text-sm text-[#44574b]">ওয়ালেটের রঙ (তালিকায় আলাদা করে চেনার জন্য)</div>
+        <div className="mb-2 mt-[14px] text-sm text-slate-600">ওয়ালেটের রঙ (তালিকায় আলাদা করে চেনার জন্য)</div>
         <div className="flex gap-3">
           {COLORS.map((c, i) => (
             <button
@@ -58,7 +58,7 @@ export function EditWalletContent() {
 
       <div className="mx-4 mt-4 flex items-center justify-between rounded-xl bg-white px-4 py-3 text-sm font-medium shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
         <span>প্রধান ওয়ালেট হিসেবে সেট করুন</span>
-        <span role="img" aria-label="বন্ধ" className="relative inline-block h-7 w-12 rounded-full bg-[#d5e0d9]">
+        <span role="img" aria-label="বন্ধ" className="relative inline-block h-7 w-12 rounded-full bg-slate-300">
           <span className="absolute left-[3px] top-[3px] h-[22px] w-[22px] rounded-full bg-white" />
         </span>
       </div>
@@ -66,7 +66,7 @@ export function EditWalletContent() {
       <div className="mx-4 mt-4">
         <button
           type="button"
-          className="flex min-h-[50px] w-full items-center justify-center rounded-xl border border-[#f0c4c0] bg-white text-sm font-semibold text-[#b3261e]">
+          className="flex min-h-[50px] w-full items-center justify-center rounded-xl border border-[#f0c4c0] bg-white text-sm font-semibold text-red-700">
           ওয়ালেট মুছুন
         </button>
       </div>

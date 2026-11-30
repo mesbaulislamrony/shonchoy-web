@@ -12,7 +12,7 @@ type ChipGroupProps = {
 export function ChipGroup({ items, defaultIndex = 0 }: ChipGroupProps) {
   const [selected, setSelected] = React.useState<number>(defaultIndex);
   const chipClasses = {
-    selected: 'inline-flex h-12 items-center rounded-xl border border-emerald-700 bg-emerald-50 px-4 text-sm font-normal text-emerald-700',
+    selected: 'inline-flex h-12 items-center rounded-xl border border-emerald-700 bg-emerald-100 px-4 text-sm font-normal text-emerald-700',
     idle: 'inline-flex h-12 items-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-normal text-slate-600',
   };
 

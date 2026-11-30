@@ -5,10 +5,10 @@ import * as React from 'react';
 type Color = 'pink' | 'orange' | 'violet' | 'sky' | 'emerald';
 
 const COLOR_CLASSES: Record<Color, { selected: string; unselected: string }> = {
-  pink: { selected: 'size-12 rounded-full border border-emerald-700 bg-pink-100', unselected: 'size-12 rounded-full border border-slate-300 bg-pink-100' },
-  orange: { selected: 'size-12 rounded-full border border-emerald-700 bg-orange-100', unselected: 'size-12 rounded-full border border-slate-300 bg-orange-100' },
-  violet: { selected: 'size-12 rounded-full border border-emerald-700 bg-violet-100', unselected: 'size-12 rounded-full border border-slate-300 bg-violet-100' },
-  sky: { selected: 'size-12 rounded-full border border-emerald-700 bg-sky-100', unselected: 'size-12 rounded-full border border-slate-300 bg-sky-100' },
+  pink: { selected: 'size-12 rounded-full border border-emerald-700 bg-red-100', unselected: 'size-12 rounded-full border border-slate-300 bg-red-100' },
+  orange: { selected: 'size-12 rounded-full border border-emerald-700 bg-red-100', unselected: 'size-12 rounded-full border border-slate-300 bg-red-100' },
+  violet: { selected: 'size-12 rounded-full border border-emerald-700 bg-slate-100', unselected: 'size-12 rounded-full border border-slate-300 bg-slate-100' },
+  sky: { selected: 'size-12 rounded-full border border-emerald-700 bg-emerald-100', unselected: 'size-12 rounded-full border border-slate-300 bg-emerald-100' },
   emerald: { selected: 'size-12 rounded-full border border-emerald-700 bg-emerald-100', unselected: 'size-12 rounded-full border border-slate-300 bg-emerald-100' },
 };
 

@@ -29,8 +29,8 @@ export function Field({
 }: FieldProps) {
   const inputClasses = {
     open: children
-      ? 'h-12 w-full rounded-xl border border-slate-300 bg-white px-4 pr-12 text-lg font-normal text-slate-900 placeholder:text-slate-600'
-      : 'h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-lg font-normal text-slate-900 placeholder:text-slate-600',
+      ? 'h-12 w-full rounded-xl border border-slate-300 bg-white px-4 pr-12 text-lg font-normal text-slate-700 placeholder:text-slate-600'
+      : 'h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-lg font-normal text-slate-700 placeholder:text-slate-600',
     locked: children
       ? 'h-12 w-full rounded-xl border border-slate-300 bg-slate-200 px-4 pr-12 text-lg font-normal text-slate-600 placeholder:text-slate-600'
       : 'h-12 w-full rounded-xl border border-slate-300 bg-slate-200 px-4 text-lg font-normal text-slate-600 placeholder:text-slate-600',

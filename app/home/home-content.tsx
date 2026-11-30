@@ -64,7 +64,7 @@ export function HomeContent() {
           <Card>
             <div className="flex items-center justify-between">
               <h2 className="font-semibold">এই মাসের খরচ</h2>
-              <span className="rounded-xl bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-700">
+              <span className="rounded-xl bg-red-100 px-2 py-1 text-xs font-semibold text-red-700">
                 বাজেটের ৭৪%
               </span>
             </div>
