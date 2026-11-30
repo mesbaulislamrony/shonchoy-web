@@ -22,7 +22,7 @@ export function MonthlyBudgetContent() {
         <div className="mt-4 text-sm opacity-95">প্রতি মাসে কত টাকা খরচ করবেন ঠিক করুন</div>
       </header>
 
-      <div className="mx-4 -mt-10 rounded-xl bg-white p-4 shadow-sm">
+      <div className="mx-4 -mt-10 rounded-xl bg-white p-4 shadow-md">
         <div className="mb-2 text-sm text-slate-600">মাসিক বাজেট</div>
         <div className="rounded-xl border-2 border-emerald-700 px-4 py-3 text-lg font-bold">
           25,000 <span className="text-sm font-normal">টাকা</span>
@@ -39,7 +39,7 @@ export function MonthlyBudgetContent() {
         </div>
       </div>
 
-      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-sm">
+      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-md">
         <div className="flex items-baseline justify-between">
           <span className="text-sm font-normal">এই মাসের অবস্থা</span>
           <span className="text-sm text-slate-600">১৮,৫৪০ / ২৫,০০০</span>
@@ -52,7 +52,7 @@ export function MonthlyBudgetContent() {
           <span className="font-semibold text-emerald-700">বাকি ২৬% (৬,৪৬০ টাকা)</span>
         </div>
       </div>
-      <div className="mx-4 mt-4 rounded-xl bg-white px-4 py-1 shadow-sm">
+      <div className="mx-4 mt-4 rounded-xl bg-white px-4 py-1 shadow-md">
         <div className="flex items-center gap-3 pb-3">
           <div className="flex-1">
             <div className="text-sm font-normal">সতর্কবার্তা পান</div>

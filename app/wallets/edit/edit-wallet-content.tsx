@@ -18,7 +18,7 @@ export function EditWalletContent() {
         <div className="mt-[14px] text-sm opacity-95">নাম, নম্বর, রঙ আর প্রধান ওয়ালেট বদলাতে পারবেন</div>
       </header>
 
-      <div className="mx-4 -mt-10 rounded-xl bg-white px-4 pt-0.5 pb-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 -mt-10 rounded-xl bg-white px-4 pt-0.5 pb-4 shadow-md">
         <div className="mb-2 mt-[14px] text-sm text-slate-600">ওয়ালেটের নাম</div>
         <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-slate-700">
           আমার বিকাশ
@@ -56,7 +56,7 @@ export function EditWalletContent() {
         </div>
       </div>
 
-      <div className="mx-4 mt-4 flex items-center justify-between rounded-xl bg-white px-4 py-3 text-sm font-medium shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 flex items-center justify-between rounded-xl bg-white px-4 py-3 text-sm font-medium shadow-md">
         <span>প্রধান ওয়ালেট হিসেবে সেট করুন</span>
         <span role="img" aria-label="বন্ধ" className="relative inline-block h-7 w-12 rounded-full bg-slate-300">
           <span className="absolute left-[3px] top-[3px] h-[22px] w-[22px] rounded-full bg-white" />

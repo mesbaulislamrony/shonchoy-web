@@ -31,7 +31,7 @@ export function DepositContent() {
         <div className="mt-[14px] text-sm opacity-95">ওয়ালেটে টাকা যোগ করুন</div>
       </header>
 
-      <div className="mx-4 -mt-[40px] rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 -mt-[40px] rounded-xl bg-white p-4 shadow-md">
         <div className="mb-2 text-sm text-slate-600">কোন ওয়ালেটে জমা হবে</div>
         <div className="flex gap-3">
           {WALLETS.map((w, i) => (
@@ -64,7 +64,7 @@ export function DepositContent() {
           ))}
         </div>
       </div>
-      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-md">
         <div className="mb-2 text-sm text-slate-600">আয়ের বিষয়</div>
         <div className="mt-2 flex flex-wrap gap-3">
           {CATEGORIES.map((c, i) => (
@@ -96,7 +96,7 @@ export function DepositContent() {
         </div>
       </div>
 
-      <div className="mx-4 mt-4 rounded-xl bg-white px-4 py-[6px] text-sm shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 rounded-xl bg-white px-4 py-[6px] text-sm shadow-md">
         <div className="flex justify-between py-[10px]">
           <span className="text-slate-600">জমার পরিমাণ</span>
           <b className="text-slate-700">৬,০০০ টাকা</b>

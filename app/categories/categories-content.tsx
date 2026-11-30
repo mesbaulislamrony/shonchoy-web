@@ -30,7 +30,7 @@ export function CategoriesContent() {
         <div className="mt-[14px] text-sm opacity-95">খরচ বা আয় যোগ করার সময় এই বিষয়গুলো বেছে নেওয়া যাবে</div>
       </header>
 
-      <div className="mx-4 -mt-11 flex gap-3 rounded-xl bg-white/95 p-1 shadow-[0_2px_12px_rgba(10,60,30,0.10)]">
+      <div className="mx-4 -mt-11 flex gap-3 rounded-xl bg-white/95 p-1 shadow-md">
         {TABS.map((t, i) => (
           <button
             key={t}
@@ -47,7 +47,7 @@ export function CategoriesContent() {
         ))}
       </div>
 
-      <div className="mx-4 mt-3 rounded-xl bg-white px-4 py-[6px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-3 rounded-xl bg-white px-4 py-[6px] shadow-md">
         <div className="flex items-center justify-between py-3">
           <span className="text-lg font-bold">খরচের বিষয়</span>
           <span className="text-sm text-slate-600">৮টি</span>

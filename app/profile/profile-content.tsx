@@ -63,7 +63,7 @@ export function ProfileContent() {
               খ
             </div>
             <div className="flex-1">
-              <Link href={ROUTES.expense} className="hover:underline">
+              <Link href={ROUTES.categories} className="hover:underline">
                 খরচের বিষয়
               </Link>
             </div>

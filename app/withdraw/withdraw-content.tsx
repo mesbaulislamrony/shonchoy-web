@@ -27,7 +27,7 @@ export function WithdrawContent() {
         <div className="mt-[14px] text-sm opacity-95">ওয়ালেট থেকে টাকা উত্তোলন করুন</div>
       </header>
 
-      <div className="mx-4 -mt-10 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 -mt-10 rounded-xl bg-white p-4 shadow-md">
         <div className="mb-2 text-sm text-slate-600">কোন ওয়ালেট থেকে তুলবেন</div>
         <div className="flex gap-3">
           {WALLETS.map((w, i) => (
@@ -62,7 +62,7 @@ export function WithdrawContent() {
         <div className="mt-2 text-xs text-slate-600">বিকাশে এখন আছে ২৮,৪০০ টাকা। ব্যালেন্সের বেশি তোলা যাবে না</div>
       </div>
 
-      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-md">
         <div className="mb-2 text-sm text-slate-600">তারিখ ও সময়</div>
         <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-slate-700">
           <span>আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM</span>
@@ -74,7 +74,7 @@ export function WithdrawContent() {
         </div>
       </div>
 
-      <div className="mx-4 mt-4 rounded-xl bg-white px-4 py-1.5 text-sm shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 rounded-xl bg-white px-4 py-1.5 text-sm shadow-md">
         <div className="flex justify-between py-[10px]">
           <span className="text-slate-600">উত্তোলনের পরিমাণ</span>
           <b className="text-slate-700">৬,০০০ টাকা</b>

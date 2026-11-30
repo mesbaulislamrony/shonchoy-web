@@ -45,17 +45,17 @@ export function HomeContent() {
         <div className="mt-4 flex gap-3">
           <Link
             href={ROUTES.deposit}
-            className="flex h-16 flex-1 flex-col items-center justify-center gap-3 rounded-xl bg-white shadow-sm">
+            className="flex h-16 flex-1 flex-col items-center justify-center gap-3 rounded-xl bg-white shadow-md">
             <ArrowUpToLine /> টাকা জমা
           </Link>
           <Link
             href={ROUTES.deposit}
-            className="flex h-16 flex-1 flex-col items-center justify-center gap-3 rounded-xl bg-white shadow-sm">
+            className="flex h-16 flex-1 flex-col items-center justify-center gap-3 rounded-xl bg-white shadow-md">
             <ArrowUpToLine /> টাকা তুলুন
           </Link>
           <Link
             href={ROUTES.transfer}
-            className="flex h-16 flex-1 flex-col items-center justify-center gap-3 rounded-xl bg-white shadow-sm">
+            className="flex h-16 flex-1 flex-col items-center justify-center gap-3 rounded-xl bg-white shadow-md">
             <ArrowRightLeft /> ট্রান্সফার
           </Link>
         </div>
@@ -100,7 +100,7 @@ export function HomeContent() {
           </div>
           <div className="flex flex-col gap-3">
             {transactions.map((transaction) => (
-              <article key={transaction.title} className="rounded-xl bg-white p-4 shadow-sm">
+              <article key={transaction.title} className="rounded-xl bg-white p-4 shadow-md">
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-semibold">{transaction.title}</span>
                   <strong

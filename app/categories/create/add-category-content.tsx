@@ -21,7 +21,7 @@ export function AddCategoryContent() {
         <div className="mt-[14px] text-sm opacity-95">ধরন, নাম আর রঙ দিয়ে নতুন বিষয় বানান</div>
       </header>
 
-      <div className="mx-4 -mt-10 rounded-xl bg-white p-[2px_16px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 -mt-10 rounded-xl bg-white p-[2px_16px_16px] shadow-md">
         <div className="mb-2 mt-[14px] text-sm text-slate-600">বিষয়ের ধরন</div>
         <div className="flex gap-3 rounded-xl bg-slate-100 p-1">
           {TYPE_TABS.map((t, i) => (
@@ -67,7 +67,7 @@ export function AddCategoryContent() {
         </div>
       </div>
 
-      <div className="mx-4 mt-4 flex items-center gap-3 rounded-xl bg-white p-[14px_16px] shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 flex items-center gap-3 rounded-xl bg-white p-[14px_16px] shadow-md">
         <div
           className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold"
           style={{

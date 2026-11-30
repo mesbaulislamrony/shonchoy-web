@@ -34,7 +34,7 @@ export function AddExpenseContent() {
         <p className="mt-3 text-3xl font-bold">কত টাকা, কোন বিষয়ে খরচ করলেন লিখে রাখুন</p>
       </header>
 
-      <div className="mx-4 -mt-10 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 -mt-10 rounded-xl bg-white p-4 shadow-md">
         <div className="mb-2 text-sm text-slate-600">খরচের পরিমাণ</div>
         <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-3 text-lg font-bold">
           ৫০০ <span className="text-lg font-medium">টাকা</span>
@@ -60,7 +60,7 @@ export function AddExpenseContent() {
         </div>
         <div className="mt-[6px] text-xs text-slate-600">ফি থাকলে খরচের হিসাবে যোগ হবে</div>
       </div>
-      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-md">
         <div className="mb-[10px] text-sm text-slate-600">কোন বিষয়ে খরচ</div>
         <div className="grid grid-cols-4 gap-3">
           {CATEGORIES.map((c, i) => {
@@ -87,7 +87,7 @@ export function AddExpenseContent() {
         </div>
       </div>
 
-      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(10,60,30,0.08)]">
+      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-md">
         <div className="mb-2 text-sm text-slate-600">তারিখ</div>
         <div className="flex gap-3 text-sm font-semibold">
           {DATE_TABS.map((t, i) => (
