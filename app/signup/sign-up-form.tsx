@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ROUTES } from '@/lib/routes';
 import { AuthHeader } from '@/components/ui/AuthHeader';
 import { Card } from '@/components/ui/Card';
-import { Field } from '@/components/ui/field';
+import { Field } from '@/components/ui/Field';
 import { PasswordField } from '@/components/ui/PasswordField';
 
 /** Sign Up screen — pure presentational UI (no API / auth logic). */

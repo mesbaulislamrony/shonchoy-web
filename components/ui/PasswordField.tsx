@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Field } from './field';
+import { Field } from './Field';
 import { Eye } from 'lucide-react';
 
 type PasswordFieldProps = {
