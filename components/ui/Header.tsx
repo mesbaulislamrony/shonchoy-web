@@ -17,10 +17,10 @@ export function Header({ title, subtitle, backHref, right, tone = 'green' }: Hea
     <header className="rounded-b-xl bg-emerald-700 px-4 pb-24 pt-4 text-white">
       <div className="flex items-center gap-3">
         {backHref && <BackLinkComponent href={backHref} />}
-        <h1 className="flex-1 text-lg font-semibold">{title}</h1>
+        <h1 className="flex-1 text-3xl font-bold">{title}</h1>
         {right}
       </div>
-      {subtitle && <p className="mt-3 text-3xl font-bold">{subtitle}</p>}
+      {subtitle && <p className="mt-3 text-lg font-semibold">{subtitle}</p>}
     </header>
   );
 }

@@ -45,17 +45,17 @@ export function HomeContent() {
         <div className="mt-4 flex gap-3">
           <Link
             href={ROUTES.deposit}
-            className="flex h-16 flex-1 flex-col items-center justify-center gap-3 rounded-xl bg-white shadow-md">
+            className="flex py-4 flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md">
             <ArrowUpToLine /> টাকা জমা
           </Link>
           <Link
-            href={ROUTES.deposit}
-            className="flex h-16 flex-1 flex-col items-center justify-center gap-3 rounded-xl bg-white shadow-md">
+            href={ROUTES.withdraw}
+            className="flex py-4 flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md">
             <ArrowUpToLine /> টাকা তুলুন
           </Link>
           <Link
             href={ROUTES.transfer}
-            className="flex h-16 flex-1 flex-col items-center justify-center gap-3 rounded-xl bg-white shadow-md">
+            className="flex py-4 flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md">
             <ArrowRightLeft /> ট্রান্সফার
           </Link>
         </div>

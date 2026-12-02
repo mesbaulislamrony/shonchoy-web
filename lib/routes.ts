@@ -11,6 +11,7 @@ export const ROUTES = {
   expenseCreate: "/expense/create",
   categories: "/categories",
   categoryCreate: "/categories/create",
+  categoryEdit: "/categories/edit",
   budget: "/budget",
   wallets: "/wallets",
   walletCreate: "/wallets/create",

@@ -28,7 +28,7 @@ export function AddWalletContent() {
     <>
       <Header title="নতুন ওয়ালেট যোগ করুন" subtitle="ওয়ালেটের নাম ও নম্বর দিয়ে যুক্ত করুন" backHref="/wallets" />
 
-      <div className="-mt-10 flex flex-col gap-3 px-4">
+      <div className="-mt-12 mx-5">
         <Card>
           <div className="flex flex-col gap-3">
             <Field label="ওয়ালেটের নাম" type="text" name="name" placeholder="যেমন: আমার বিকাশ" />
@@ -69,7 +69,7 @@ export function AddWalletContent() {
           </div>
         </Card>
 
-        <Card>
+        <Card className="mt-4">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-slate-700">প্রধান ওয়ালেট হিসেবে সেট করুন</span>
             <button
@@ -84,7 +84,7 @@ export function AddWalletContent() {
           </div>
         </Card>
 
-        <div className="pb-4">
+        <div className="mt-4">
           <Button type="button" size="lg">
             ওয়ালেট যোগ করুন
           </Button>

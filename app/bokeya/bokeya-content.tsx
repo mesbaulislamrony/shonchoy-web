@@ -3,7 +3,6 @@
 import { ROUTES } from '@/lib/routes';
 import { Avatar } from '@/components/ui/Avatar';
 import { Card } from '@/components/ui/Card';
-import { FixedCTA } from '@/components/ui/FixedCTA';
 import { Header } from '@/components/ui/Header';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Segmented } from '@/components/ui/Segmented';
@@ -145,98 +144,127 @@ export function BokeyaContent() {
 
   return (
     <>
-      <Header title="বকেয়া হিসাব" subtitle="কার কাছে কত পাবেন, কাকে কত দেবেন" backHref={ROUTES.profile} tone={isPayable ? 'rose' : 'green'} />
+      <Header title="বকেয়া হিসাব" subtitle="কার কাছে কত পাবেন, কাকে কত দেবেন" backHref="/profile" />
 
-      <Card className="mx-4 -mt-10">
-        <div className="flex">
-          <div className="flex-1">
-            <div className="text-sm font-normal text-slate-600">মোট পাওনা</div>
-            <div className="text-lg font-bold text-emerald-700">৪২,৫০০ টাকা</div>
+      <div className="-mt-12 mx-5">
+        <Card className="">
+          <div className="flex">
+            <div className="flex-1">
+              <div className="text-sm font-normal text-slate-600">মোট পাওনা</div>
+              <div className="text-lg font-bold text-emerald-700">৪২,৫০০ টাকা</div>
+            </div>
+            <div className="flex-1 border-l border-slate-300 pl-4">
+              <div className="text-sm font-normal text-slate-600">মোট দেনা</div>
+              <div className="text-lg font-bold text-red-600">১৮,২০০ টাকা</div>
+            </div>
           </div>
-          <div className="flex-1 border-l border-slate-300 pl-4">
-            <div className="text-sm font-normal text-slate-600">মোট দেনা</div>
-            <div className="text-lg font-bold text-red-600">১৮,২০০ টাকা</div>
+          <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-slate-200">
+            <div className="h-2 w-full rounded-full bg-emerald-700" style={{ width: '70%' }} />
+            <div className="h-2 w-full rounded-full bg-red-600" style={{ width: '30%' }} />
           </div>
-        </div>
-        <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-slate-200">
-          <div className="h-2 w-full rounded-full bg-emerald-700" style={{ width: '70%' }} />
-          <div className="h-2 w-full rounded-full bg-red-600" style={{ width: '30%' }} />
-        </div>
-        <div className="mt-3 flex items-center justify-between">
-          <span className="text-sm font-normal text-slate-600">নিট ব্যালেন্স</span>
-          <span>
-            <b className="text-sm font-bold text-emerald-700">+২৪,৩০০ টাকা</b>{' '}
-            <span className="rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-700">
-              আপনি পাবেন
+          <div className="mt-3 flex items-center justify-between">
+            <span className="text-sm font-normal text-slate-600">নিট ব্যালেন্স</span>
+            <span>
+              <b className="text-sm font-bold text-emerald-700">+২৪,৩০০ টাকা</b>{' '}
+              <span className="rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-700">
+                আপনি পাবেন
+              </span>
             </span>
-          </span>
+          </div>
+        </Card>
+
+        <div className="mt-4">
+          <Segmented
+            options={[
+              {
+                value: 'receivable',
+                label: (
+                  <>
+                    পাবো <span className="font-normal">(৪)</span>
+                  </>
+                ),
+              },
+              {
+                value: 'payable',
+                label: (
+                  <>
+                    দেবো <span className="font-normal">(৪)</span>
+                  </>
+                ),
+              },
+            ]}
+            activeIndex={tab}
+            onChange={setTab}
+            tone={isPayable ? 'rose' : 'emerald'}
+          />
         </div>
-      </Card>
-
-      <div className="mx-4 mt-4">
-        <Segmented
-          options={[
-            { value: 'receivable', label: <>পাবো <span className="font-normal">(৪)</span></> },
-            { value: 'payable', label: <>দেবো <span className="font-normal">(৪)</span></> },
-          ]}
-          activeIndex={tab}
-          onChange={setTab}
-          tone={isPayable ? 'rose' : 'emerald'}
-        />
-      </div>
-      <div className="mx-4 mt-2">
-        {items.map((it, idx) => (
-          <Card key={idx} className="mt-3">
-            <div className="flex items-center gap-3">
-              <Avatar letter={it.initial} tone={it.avatarTone} />
-              <div className="flex-1">
-                <div className="text-sm font-semibold text-slate-700">{it.name}</div>
-                <div className={it.subLate ? 'text-xs font-semibold text-red-600' : 'text-xs font-normal text-slate-600'}>
-                  {it.sub}
+        <div className="mt-4">
+          {items.map((it, idx) => (
+            <Card key={idx} className="mt-4">
+              <div className="flex items-center gap-3">
+                <Avatar letter={it.initial} tone={it.avatarTone} />
+                <div className="flex-1">
+                  <div className="text-sm font-semibold text-slate-700">{it.name}</div>
+                  <div
+                    className={
+                      it.subLate ? 'text-xs font-semibold text-red-600' : 'text-xs font-normal text-slate-600'
+                    }>
+                    {it.sub}
+                  </div>
+                </div>
+                <div className="flex flex-col items-end">
+                  <div className="text-xs font-normal text-slate-600">{it.amountLabel}</div>
+                  <div
+                    className={
+                      it.amountTone === 'emerald'
+                        ? 'text-sm font-bold text-emerald-700'
+                        : it.amountTone === 'rose'
+                          ? 'text-sm font-bold text-red-600'
+                          : 'text-sm font-bold text-slate-600'
+                    }>
+                    {it.amount}
+                  </div>
                 </div>
               </div>
-              <div className="flex flex-col items-end">
-                <div className="text-xs font-normal text-slate-600">{it.amountLabel}</div>
-                <div className={it.amountTone === 'emerald' ? 'text-sm font-bold text-emerald-700' : it.amountTone === 'rose' ? 'text-sm font-bold text-red-600' : 'text-sm font-bold text-slate-600'}>
-                  {it.amount}
+              <div className="mt-3 flex items-center justify-between">
+                <span className="text-xs font-normal text-slate-600">{it.paid}</span>
+                <Tag tone={it.badgeTone}>{it.badge}</Tag>
+              </div>
+              <div className="mt-2">
+                <ProgressBar percent={it.progress} tone={isPayable ? 'rose' : 'emerald'} />
+              </div>
+              {it.buttons && (
+                <div className="mt-3 flex gap-3">
+                  <Link
+                    href={ROUTES.bokeyaPayment}
+                    type="button"
+                    className={
+                      isPayable
+                        ? 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-red-600 px-4 text-sm font-semibold text-white'
+                        : 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white'
+                    }>
+                    {it.buttonLabel}
+                  </Link>
+                  <button
+                    type="button"
+                    className="flex h-12 flex-1 items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700">
+                    <BellRing />
+                    রিমাইন্ডার
+                  </button>
                 </div>
-              </div>
-            </div>
-            <div className="mt-3 flex items-center justify-between">
-              <span className="text-xs font-normal text-slate-600">{it.paid}</span>
-              <Tag tone={it.badgeTone}>
-                {it.badge}
-              </Tag>
-            </div>
-            <div className="mt-2"><ProgressBar percent={it.progress} tone={isPayable ? 'rose' : 'emerald'} /></div>
-            {it.buttons && (
-              <div className="mt-3 flex gap-3">
-                <Link
-                  href={ROUTES.bokeyaPayment}
-                  type="button"
-                  className={isPayable ? 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-red-600 px-4 text-sm font-semibold text-white' : 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white'}>
-                  {it.buttonLabel}
-                </Link>
-                <button
-                  type="button"
-                  className="flex h-12 flex-1 items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700">
-                  <BellRing />
-                  রিমাইন্ডার
-                </button>
-              </div>
-            )}
-          </Card>
-        ))}
-      </div>
+              )}
+            </Card>
+          ))}
+        </div>
 
-      <FixedCTA>
-        <Link
-          href={ROUTES.bokeyaCreate}
-          type="button"
-          className={isPayable ? 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-red-600 px-4 text-sm font-semibold text-white' : 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white'}>
-          + নতুন বকেয়া যোগ করুন
-        </Link>
-      </FixedCTA>
+        <div className="mt-4 flex">
+          <Link
+            href={ROUTES.bokeyaCreate}
+            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
+            নতুন বকেয়া যোগ করুন
+          </Link>
+        </div>
+      </div>
     </>
   );
 }

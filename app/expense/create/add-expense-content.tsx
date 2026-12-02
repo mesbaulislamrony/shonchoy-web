@@ -1,8 +1,9 @@
 'use client';
 
-import { BackLink } from '@/components/ui/BackLink';
+import { Header } from '@/components/ui/Header';
 import { ROUTES } from '@/lib/routes';
 import * as React from 'react';
+import { Card } from '@/components/ui/Card';
 
 const QUICK_AMOUNTS = ['৫০', '১০০', '২০০', '৫০০', '১,০০০'];
 
@@ -26,102 +27,95 @@ export function AddExpenseContent() {
 
   return (
     <>
-      <header className="rounded-b-xl bg-emerald-700 px-4 pb-24 pt-4 text-white">
-        <div className="flex items-center gap-3">
-          <BackLink href={ROUTES.expense} />
-          <h1 className="flex-1 text-lg font-semibold">খরচ যোগ করুন</h1>
-        </div>
-        <p className="mt-3 text-3xl font-bold">কত টাকা, কোন বিষয়ে খরচ করলেন লিখে রাখুন</p>
-      </header>
-
-      <div className="mx-4 -mt-10 rounded-xl bg-white p-4 shadow-md">
-        <div className="mb-2 text-sm text-slate-600">খরচের পরিমাণ</div>
-        <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-3 text-lg font-bold">
-          ৫০০ <span className="text-lg font-medium">টাকা</span>
-        </div>
-        <div className="mt-[10px] flex gap-3 text-xs">
-          {QUICK_AMOUNTS.map((a, i) => (
-            <span
-              key={a}
-              onClick={() => setSelectedQuick(i)}
-              className="cursor-pointer rounded-xl px-3 py-[6px]"
-              style={{
-                background: i === selectedQuick ? '#eef8f1' : '#f1f4f2',
-                color: i === selectedQuick ? '#0a6e38' : '#14291c',
-                fontWeight: i === selectedQuick ? 600 : 400,
-              }}>
-              {a}
-            </span>
-          ))}
-        </div>
-        <div className="mb-2 mt-[14px] text-sm text-slate-600">ফি (ঐচ্ছিক)</div>
-        <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-slate-600">
-          ০ টাকা
-        </div>
-        <div className="mt-[6px] text-xs text-slate-600">ফি থাকলে খরচের হিসাবে যোগ হবে</div>
-      </div>
-      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-md">
-        <div className="mb-[10px] text-sm text-slate-600">কোন বিষয়ে খরচ</div>
-        <div className="grid grid-cols-4 gap-3">
-          {CATEGORIES.map((c, i) => {
-            const selected = i === selectedCategory;
-            return (
-              <button
-                key={c.name}
-                type="button"
-                onClick={() => setSelectedCategory(i)}
-                className="flex min-h-[84px] flex-col items-center justify-center gap-3 rounded-xl p-1 text-xs font-semibold"
+      <Header title="খরচ যোগ করুন" subtitle="কত টাকা, কোন বিষয়ে খরচ করলেন লিখে রাখুন" backHref={ROUTES.expense} />
+      <div className="-mt-12 mx-5">
+        <Card>
+          <div className="mb-2 text-sm text-slate-600">খরচের পরিমাণ</div>
+          <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-3 text-lg font-bold">
+            ৫০০ <span className="text-lg font-medium">টাকা</span>
+          </div>
+          <div className="mt-[10px] flex gap-3 text-xs">
+            {QUICK_AMOUNTS.map((a, i) => (
+              <span
+                key={a}
+                onClick={() => setSelectedQuick(i)}
+                className="cursor-pointer rounded-xl px-3 py-[6px]"
                 style={{
-                  border: selected ? '2px solid #0b8a45' : '1px solid #d5e0d9',
-                  background: selected ? '#eef8f1' : '#fff',
+                  background: i === selectedQuick ? '#eef8f1' : '#f1f4f2',
+                  color: i === selectedQuick ? '#0a6e38' : '#14291c',
+                  fontWeight: i === selectedQuick ? 600 : 400,
                 }}>
-                <span
-                  className="flex h-[38px] w-[38px] items-center justify-center rounded-full text-sm font-bold"
-                  style={{ background: c.bg, color: c.color }}>
-                  {c.letter}
-                </span>
-                {c.name}
+                {a}
+              </span>
+            ))}
+          </div>
+          <div className="mb-2 mt-[14px] text-sm text-slate-600">ফি (ঐচ্ছিক)</div>
+          <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-slate-600">
+            ০ টাকা
+          </div>
+          <div className="mt-[6px] text-xs text-slate-600">ফি থাকলে খরচের হিসাবে যোগ হবে</div>
+        </Card>
+        <Card className="mt-4">
+          <div className="mb-[10px] text-sm text-slate-600">কোন বিষয়ে খরচ</div>
+          <div className="grid grid-cols-4 gap-3">
+            {CATEGORIES.map((c, i) => {
+              const selected = i === selectedCategory;
+              return (
+                <button
+                  key={c.name}
+                  type="button"
+                  onClick={() => setSelectedCategory(i)}
+                  className="flex min-h-[84px] flex-col items-center justify-center gap-3 rounded-xl p-1 text-xs font-semibold"
+                  style={{
+                    border: selected ? '2px solid #0b8a45' : '1px solid #d5e0d9',
+                    background: selected ? '#eef8f1' : '#fff',
+                  }}>
+                  <span
+                    className="flex h-[38px] w-[38px] items-center justify-center rounded-full text-sm font-bold"
+                    style={{ background: c.bg, color: c.color }}>
+                    {c.letter}
+                  </span>
+                  {c.name}
+                </button>
+              );
+            })}
+          </div>
+        </Card>
+
+        <Card className="mt-4">
+          <div className="mb-2 text-sm text-slate-600">তারিখ</div>
+          <div className="flex gap-3 text-sm font-semibold">
+            {DATE_TABS.map((t, i) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setSelectedDate(i)}
+                className="flex min-h-[44px] items-center justify-center rounded-xl"
+                style={{
+                  flex: i === 2 ? 1.4 : 1,
+                  border: i === selectedDate ? '2px solid #0b8a45' : '1px solid #d5e0d9',
+                  background: i === selectedDate ? '#eef8f1' : '#fff',
+                  color: '#14291c',
+                }}>
+                {t}
               </button>
-            );
-          })}
+            ))}
+          </div>
+          <div className="mb-2 mt-[14px] text-sm text-slate-600">নোট (ঐচ্ছিক)</div>
+          <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-slate-600">
+            যেমন: দুপুরের খাবার
+          </div>
+          <div className="mt-4 rounded-xl bg-emerald-100 px-4 py-3 text-sm font-semibold text-emerald-700">
+            এই খরচের পর মাসের বাজেট বাকি থাকবে ৫,৯৬০ টাকা
+          </div>
+        </Card>
+        <div className="mt-4">
+          <button
+            type="button"
+            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
+            খরচ সংরক্ষণ করুন
+          </button>
         </div>
-      </div>
-
-      <div className="mx-4 mt-4 rounded-xl bg-white p-4 shadow-md">
-        <div className="mb-2 text-sm text-slate-600">তারিখ</div>
-        <div className="flex gap-3 text-sm font-semibold">
-          {DATE_TABS.map((t, i) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setSelectedDate(i)}
-              className="flex min-h-[44px] items-center justify-center rounded-xl"
-              style={{
-                flex: i === 2 ? 1.4 : 1,
-                border: i === selectedDate ? '2px solid #0b8a45' : '1px solid #d5e0d9',
-                background: i === selectedDate ? '#eef8f1' : '#fff',
-                color: '#14291c',
-              }}>
-              {t}
-            </button>
-          ))}
-        </div>
-        <div className="mb-2 mt-[14px] text-sm text-slate-600">নোট (ঐচ্ছিক)</div>
-        <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-slate-600">
-          যেমন: দুপুরের খাবার
-        </div>
-      </div>
-
-      <div className="mx-4 mt-4 rounded-xl bg-emerald-100 px-4 py-3 text-sm font-semibold text-emerald-700">
-        এই খরচের পর মাসের বাজেট বাকি থাকবে ৫,৯৬০ টাকা
-      </div>
-
-      <div className="px-4 pb-5 pt-3">
-        <button
-          type="button"
-          className="flex min-h-[54px] w-full items-center justify-center rounded-xl border-0 text-lg font-semibold text-white">
-          খরচ সংরক্ষণ করুন
-        </button>
       </div>
     </>
   );

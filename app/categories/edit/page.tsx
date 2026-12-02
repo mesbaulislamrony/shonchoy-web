@@ -1,6 +1,6 @@
 import AppLayout from '../../app-layout';
 import type { Metadata } from 'next';
-import { EditCategoryContent } from './edit-category-content';
+import { EditCategoryContent } from '@/app/categories/edit/edit-category-content';
 
 export const metadata: Metadata = {
   title: 'বিষয় সম্পাদনা — সঞ্চয়',
