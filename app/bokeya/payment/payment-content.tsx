@@ -5,7 +5,6 @@ import { Calendar } from 'lucide-react';
 import { Avatar } from '@/components/ui/Avatar';
 import { Card } from '@/components/ui/Card';
 import { Header } from '@/components/ui/Header';
-import { FixedCTA } from '@/components/ui/FixedCTA';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { WalletPicker } from '@/components/ui/WalletPicker';
 
