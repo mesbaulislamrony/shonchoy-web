@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ROUTES } from '@/lib/routes';
-import { AuthHeader } from '@/components/ui/AuthHeader';
+import { Wallet } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Field } from '@/components/ui/Field';
 import { PasswordField } from '@/components/ui/PasswordField';
@@ -9,7 +9,13 @@ import { PasswordField } from '@/components/ui/PasswordField';
 export function SignUpForm() {
   return (
     <>
-      <AuthHeader title="অ্যাকাউন্ট খুলুন" subtitle="নাম, ইমেইল আর পাসওয়ার্ড দিন" />
+      <header className="rounded-b-xl bg-emerald-700 px-4 pb-24 pt-4 text-white">
+        <div className="flex items-center gap-3">
+          <Wallet aria-hidden="true" />
+          <h1 className="flex-1 text-lg font-bold">অ্যাকাউন্ট খুলুন</h1>
+        </div>
+        <p className="mt-3 font-normal">নাম, ইমেইল আর পাসওয়ার্ড দিন</p>
+      </header>
 
       <Card className="-mt-12 mx-5">
         <form noValidate>

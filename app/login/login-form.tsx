@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ROUTES } from '@/lib/routes';
-import { AuthHeader } from '@/components/ui/AuthHeader';
+import { Wallet } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Field } from '@/components/ui/Field';
 
@@ -8,7 +8,13 @@ import { Field } from '@/components/ui/Field';
 export function LoginForm() {
   return (
     <>
-      <AuthHeader title="স্বাগতম" subtitle="সঞ্চয়-এ আপনার অ্যাকাউন্টে লগইন করুন" />
+      <header className="rounded-b-xl bg-emerald-700 px-4 pb-24 pt-4 text-white">
+        <div className="flex items-center gap-3">
+          <Wallet aria-hidden="true" />
+          <h1 className="flex-1 text-lg font-bold">স্বাগতম</h1>
+        </div>
+        <p className="mt-3 font-normal">সঞ্চয়-এ আপনার অ্যাকাউন্টে লগইন করুন</p>
+      </header>
 
       <Card className="-mt-12 mx-5">
         <form noValidate>
