@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
 import { ROUTES } from '@/lib/routes';
 import { ChevronRight, Pencil } from 'lucide-react';
 
@@ -47,9 +48,7 @@ export function ProfileContent() {
         <Card className="mt-4">
           <div className="pb-3 text-emerald-700 font-semibold">ম্যানেজ করুন</div>
           <div className="flex items-center gap-3 border-t border-slate-200 py-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">
-              ও
-            </div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">ও</div>
             <div className="flex-1">
               <Link href={ROUTES.wallets} className="hover:underline">
                 আমার ওয়ালেট
@@ -59,9 +58,7 @@ export function ProfileContent() {
             <ChevronRight />
           </div>
           <div className="flex items-center gap-3 border-t border-slate-200 py-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">
-              খ
-            </div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">খ</div>
             <div className="flex-1">
               <Link href={ROUTES.categories} className="hover:underline">
                 খরচের বিষয়
@@ -71,9 +68,7 @@ export function ProfileContent() {
             <ChevronRight />
           </div>
           <div className="flex items-center gap-3 border-t border-slate-200 py-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">
-              ব
-            </div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">ব</div>
             <div className="flex-1">
               <Link href={ROUTES.budget} className="hover:underline">
                 মাসিক বাজেট
@@ -83,9 +78,7 @@ export function ProfileContent() {
             <ChevronRight />
           </div>
           <div className="flex items-center gap-3 border-t border-slate-200 py-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">
-              ব
-            </div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">ব</div>
             <div className="flex-1">
               <Link href={ROUTES.bokeya} className="hover:underline">
                 বকেয়া হিসাব
@@ -133,13 +126,9 @@ export function ProfileContent() {
           </div>
         </Card>
 
-        <div className="mt-4">
-          <button
-            type="button"
-            className="w-full rounded-xl bg-red-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-red-600">
-            লগআউট
-          </button>
-        </div>
+        <Button variant="danger" type="button">
+          লগআউট
+        </Button>
       </div>
     </>
   );

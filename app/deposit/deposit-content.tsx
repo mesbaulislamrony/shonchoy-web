@@ -3,25 +3,20 @@
 import * as React from 'react';
 import { Header } from '@/components/ui/Header';
 import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
 import { InputField } from '@/components/ui/InputField';
 import { CategoryPicker } from '@/components/ui/CategoryPicker';
-import { QuickAmounts } from '@/components/ui/QuickAmounts';
-import { WalletPicker } from '@/components/ui/WalletPicker';
-
-const WALLETS = [
-  { name: 'বিকাশ', balance: '২৮,৪০০' },
-  { name: 'নগদ', balance: '১৯,২৫০' },
-  { name: 'রকেট', balance: '৯,৩০০' },
-  { name: 'ব্যাংক', balance: '৬,৫০০' },
-];
+import { QuickAmounts, QUICK_AMOUNTS } from '@/components/ui/QuickAmounts';
+import { WalletPicker, WALLETS } from '@/components/ui/WalletPicker';
 
 const CATEGORIES = ['বেতন', 'ব্যবসা', 'উপহার', 'অন্যান্য'];
 
-const QUICK_AMOUNTS = ['২০০', '১,০০০', '২,৫০০', '৫,০০০', '১০,০০০'];
 
 export function DepositContent() {
   const [selectedWallet, setSelectedWallet] = React.useState(0);
   const [selectedCategory, setSelectedCategory] = React.useState(0);
+  const [amount, setAmount] = React.useState('');
+  const [selectedQuick, setSelectedQuick] = React.useState<number | undefined>(undefined);
 
   return (
     <>
@@ -30,18 +25,22 @@ export function DepositContent() {
         <Card>
           <div className="mb-2 text-sm text-slate-600">কোন ওয়ালেটে জমা হবে</div>
           <WalletPicker items={WALLETS} defaultIndex={selectedWallet} />
-
-          <InputField label="জমার পরিমাণ" placeholder="৬,০০০" />
-
-          <QuickAmounts amounts={QUICK_AMOUNTS} />
+          <InputField
+            className="mt-4"
+            label="জমার পরিমাণ"
+            placeholder="৬,০০০"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
+          <QuickAmounts
+            selected={selectedQuick}
+            onSelect={(i, a) => { setSelectedQuick(i); setAmount(a); }} />
         </Card>
         <Card className="mt-4">
           <div className="mb-2 text-sm text-slate-600">আয়ের বিষয়</div>
           <CategoryPicker categories={CATEGORIES} selected={selectedCategory} onSelect={setSelectedCategory} />
-
-          <InputField label="তারিখ ও সময়" placeholder="আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM" />
-
-          <InputField label="নোট (ঐচ্ছিক)" placeholder="যেমন: অক্টোবর মাসের বেতন" />
+          <InputField className="mt-4" label="তারিখ ও সময়" placeholder="আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM" />
+          <InputField className="mt-4" label="নোট (ঐচ্ছিক)" placeholder="যেমন: অক্টোবর মাসের বেতন" />
         </Card>
         <Card className="mt-4">
           <div className="flex justify-between py-[10px]">
@@ -54,13 +53,7 @@ export function DepositContent() {
           </div>
         </Card>
 
-        <div className="mt-4">
-          <button
-            type="button"
-            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
-            টাকা জমা দিন
-          </button>
-        </div>
+        <Button type="submit">টাকা জমা দিন</Button>
       </div>
     </>
   );

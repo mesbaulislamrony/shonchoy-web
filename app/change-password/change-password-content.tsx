@@ -64,11 +64,7 @@ export function ChangePasswordContent() {
           </div>
         </Card>
 
-        <div className="mt-4">
-          <Button type="button">
-            পাসওয়ার্ড পরিবর্তন করুন
-          </Button>
-        </div>
+        <Button type="button">পাসওয়ার্ড পরিবর্তন করুন</Button>
       </div>
     </>
   );

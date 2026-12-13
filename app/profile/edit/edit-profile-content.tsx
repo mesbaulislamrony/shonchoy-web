@@ -3,6 +3,7 @@
 import { Header } from '@/components/ui/Header';
 import { ROUTES } from '@/lib/routes';
 import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
 import * as React from 'react';
 
 export function EditProfileContent() {
@@ -37,13 +38,7 @@ export function EditProfileContent() {
           <div className="mt-[6px] text-xs text-slate-600">http বা https দিয়ে শুরু হওয়া লিংক দিতে হবে</div>
         </Card>
 
-        <div className="mt-4">
-          <button
-            type="button"
-            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
-            পরিবর্তন সংরক্ষণ করুন
-          </button>
-        </div>
+        <Button type="submit">পরিবর্তন সংরক্ষণ করুন</Button>
       </div>
     </>
   );

@@ -48,11 +48,7 @@ export function AddWalletContent() {
           </div>
         </Card>
 
-        <div className="mt-4">
-          <Button type="button">
-            ওয়ালেট যোগ করুন
-          </Button>
-        </div>
+        <Button type="button">ওয়ালেট যোগ করুন</Button>
       </div>
     </>
   );

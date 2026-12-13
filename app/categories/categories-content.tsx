@@ -74,11 +74,7 @@ export function CategoriesContent() {
           ))}
         </Card>
 
-        <div className="mt-4 flex">
-          <LinkButton href={ROUTES.categoryCreate}>
-            নতুন বিষয় যোগ করুন
-          </LinkButton>
-        </div>
+        <LinkButton href={ROUTES.categoryCreate}>নতুন বিষয় যোগ করুন</LinkButton>
       </div>
     </>
   );

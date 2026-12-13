@@ -42,9 +42,7 @@ export function LoginForm() {
           </div>
         </form>
         <div className="mt-4 flex flex-col items-center justify-center gap-3 pb-4">
-          <LinkButton href={ROUTES.home}>
-            লগইন করুন
-          </LinkButton>
+          <LinkButton href={ROUTES.home}>লগইন করুন</LinkButton>
           <p className="px-4 text-center text-emerald-700">
             অ্যাকাউন্ট নেই?{' '}
             <Link href={ROUTES.signup} className="font-semibold">

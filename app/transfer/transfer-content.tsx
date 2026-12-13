@@ -3,21 +3,16 @@
 import * as React from 'react';
 import { Header } from '@/components/ui/Header';
 import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
 import { InputField } from '@/components/ui/InputField';
 import { QuickAmounts } from '@/components/ui/QuickAmounts';
-import { WalletPicker } from '@/components/ui/WalletPicker';
+import { WalletPicker, WALLETS } from '@/components/ui/WalletPicker';
 import { ArrowDownUp } from 'lucide-react';
-
-const QUICK_AMOUNTS = ['১,০০০', '২,৫০০', '৫,০০০', 'সব টাকা'];
-const TO_WALLETS = [
-  { name: 'নগদ', balance: '১৯,২৫০' },
-  { name: 'রকেট', balance: '৯,৩০০' },
-  { name: 'ব্যাংক', balance: '৬,৫০০' },
-];
 
 export function WalletTransferContent() {
   const [selectedTo, setSelectedTo] = React.useState(0);
   const [selectedQuick, setSelectedQuick] = React.useState(2);
+  const [amount, setAmount] = React.useState('');
 
   return (
     <>
@@ -49,15 +44,26 @@ export function WalletTransferContent() {
 
           <div className="">
             <div className="mb-2 text-xs text-slate-600">কোন ওয়ালেটে পাবে</div>
-            <WalletPicker items={TO_WALLETS} defaultIndex={selectedTo} />
+            <WalletPicker items={WALLETS} defaultIndex={selectedTo} />
           </div>
         </Card>
 
         <Card className="mt-4">
-          <InputField label="ট্রান্সফারের পরিমাণ" placeholder="৫,০০০" />
-          <QuickAmounts amounts={QUICK_AMOUNTS} selected={selectedQuick} onSelect={setSelectedQuick} />
-          <InputField label="তারিখ ও সময়" placeholder="আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM" />
-          <InputField label="নোট (ঐচ্ছিক)" placeholder="যেমন: খরচের জন্য" />
+          <InputField
+            label="ট্রান্সফারের পরিমাণ"
+            placeholder="৫,০০০"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
+          <QuickAmounts
+            selected={selectedQuick}
+            onSelect={(i, a) => {
+              setSelectedQuick(i);
+              setAmount(a);
+            }}
+          />
+          <InputField className="mt-4" label="তারিখ ও সময়" placeholder="আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM" />
+          <InputField className="mt-4" label="নোট (ঐচ্ছিক)" placeholder="যেমন: খরচের জন্য" />
         </Card>
 
         <Card className="mt-4">
@@ -71,13 +77,7 @@ export function WalletTransferContent() {
           </div>
         </Card>
 
-        <div className="mt-4">
-          <button
-            type="button"
-            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
-            ট্রান্সফার করুন
-          </button>
-        </div>
+        <Button type="submit">ট্রান্সফার করুন</Button>
       </div>
     </>
   );

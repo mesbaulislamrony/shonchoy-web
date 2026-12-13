@@ -4,11 +4,11 @@ import { Header } from '@/components/ui/Header';
 import { ROUTES } from '@/lib/routes';
 import * as React from 'react';
 import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
 import { InputField } from '@/components/ui/InputField';
 import { CategoryPicker } from '@/components/ui/CategoryPicker';
 import { QuickAmounts } from '@/components/ui/QuickAmounts';
 
-const QUICK_AMOUNTS = ['৫০', '১০০', '২০০', '৫০০', '১,০০০'];
 
 const CATEGORIES = [
   { letter: 'খ', name: 'খাবার', bg: '#e3f4e9', color: '#0b8a45' },
@@ -27,14 +27,15 @@ export function AddExpenseContent() {
   const [selectedCategory, setSelectedCategory] = React.useState(0);
   const [selectedDate, setSelectedDate] = React.useState(0);
   const [selectedQuick, setSelectedQuick] = React.useState(3);
+  const [amount, setAmount] = React.useState('');
 
   return (
     <>
       <Header title="খরচ যোগ করুন" subtitle="কত টাকা, কোন বিষয়ে খরচ করলেন লিখে রাখুন" backHref={ROUTES.expense} />
       <div className="-mt-12 mx-5">
         <Card>
-          <InputField label="খরচের পরিমাণ" placeholder="৫০০" />
-          <QuickAmounts amounts={QUICK_AMOUNTS} selected={selectedQuick} onSelect={setSelectedQuick} />
+          <InputField label="খরচের পরিমাণ" placeholder="৫০০" value={amount} onChange={(e) => setAmount(e.target.value)} />
+          <QuickAmounts selected={selectedQuick} onSelect={(i,a) => { setSelectedQuick(i); setAmount(a); }} />
           <InputField className="mt-4" label="ফি (ঐচ্ছিক)" placeholder="০ টাকা" />
           <div className="mt-2 text-xs text-slate-600">ফি থাকলে খরচের হিসাবে যোগ হবে</div>
         </Card>
@@ -45,18 +46,12 @@ export function AddExpenseContent() {
 
         <Card className="mt-4">
           <InputField label="তারিখ" placeholder="আজ" />
-          <InputField label="নোট (ঐচ্ছিক)" placeholder="যেমন: দুপুরের খাবার" />
+          <InputField className="mt-4" label="নোট (ঐচ্ছিক)" placeholder="যেমন: দুপুরের খাবার" />
           <div className="mt-4 rounded-xl bg-emerald-100 px-4 py-3 text-sm font-semibold text-emerald-700">
             এই খরচের পর মাসের বাজেট বাকি থাকবে ৫,৯৬০ টাকা
           </div>
         </Card>
-        <div className="mt-4">
-          <button
-            type="button"
-            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
-            খরচ সংরক্ষণ করুন
-          </button>
-        </div>
+        <Button type="submit">খরচ সংরক্ষণ করুন</Button>
       </div>
     </>
   );

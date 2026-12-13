@@ -7,8 +7,15 @@ type Wallet = {
   balance: string;
 };
 
+export const WALLETS = [
+  { name: 'বিকাশ', balance: '২৮,৪০০' },
+  { name: 'নগদ', balance: '১৯,২৫০' },
+  { name: 'রকেট', balance: '৯,৩০০' },
+  { name: 'ব্যাংক', balance: '৬,৫০০' },
+];
+
 type WalletPickerProps = {
-  items: Wallet[];
+  items?: Wallet[];
   tone?: 'green' | 'rose';
   defaultIndex?: number | null;
 };
@@ -26,7 +33,7 @@ const TONE_CLASSES: Record<NonNullable<WalletPickerProps['tone']>, { selected: s
   },
 };
 
-export function WalletPicker({ items, tone = 'green', defaultIndex = null }: WalletPickerProps) {
+export function WalletPicker({ items = WALLETS, tone = 'green', defaultIndex = null }: WalletPickerProps) {
   const [selected, setSelected] = React.useState<number | null>(defaultIndex);
   const toneClasses = TONE_CLASSES[tone];
 

@@ -11,6 +11,7 @@ type FieldProps = {
   name?: string;
   autoComplete?: string;
   inputMode?: 'text' | 'email' | 'tel' | 'search' | 'url';
+  onChange?: React.ChangeEventHandler<HTMLInputElement>;
 };
 
 export function InputField({
@@ -24,6 +25,7 @@ export function InputField({
   name,
   autoComplete,
   inputMode,
+  onChange,
 }: FieldProps) {
   const inputClass = locked ? 'bg-slate-200  text-slate-600' : 'bg-white text-slate-700';
   return (
@@ -38,7 +40,8 @@ export function InputField({
         type={type}
         placeholder={placeholder}
         disabled={locked}
-        className={`h-12 w-full rounded-xl border border-slate-300 px-4 text-lg font-normal placeholder:text-slate-600 ${inputClass}`}
+        onChange={onChange}
+        className={`h-12 w-full rounded-xl border border-slate-300 px-4 font-normal placeholder:text-slate-600 ${inputClass}`}
       />
     </div>
   );

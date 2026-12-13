@@ -3,6 +3,7 @@
 import { ROUTES } from '@/lib/routes';
 import * as React from 'react';
 import Link from 'next/link';
+import { Button } from '@/components/ui/Button';
 import { ChevronRight } from 'lucide-react';
 import { Header } from '@/components/ui/Header';
 import { Card } from '@/components/ui/Card';
@@ -10,11 +11,11 @@ import { SwitchField } from '@/components/ui/SwitchField';
 import { InputField } from '@/components/ui/InputField';
 import { QuickAmounts } from '@/components/ui/QuickAmounts';
 
-const QUICK_AMOUNTS = ['১০,০০০', '১৫,০০০', '২০,০০০', '২৫,০০০', '৩০,০০০', '২০,০০০', '২৫,০০০'];
 const THRESHOLDS = ['৫০%', '৭০%', '৮০%', '৯০%'];
 
 export function MonthlyBudgetContent() {
   const [selectedQuick, setSelectedQuick] = React.useState(3);
+  const [amount, setAmount] = React.useState('');
   const [selectedThreshold, setSelectedThreshold] = React.useState(2);
 
   return (
@@ -23,8 +24,8 @@ export function MonthlyBudgetContent() {
 
       <div className="-mt-12 mx-5">
         <Card className="">
-          <InputField label="মাসিক বাজেট" placeholder="25,000" />
-          <QuickAmounts amounts={QUICK_AMOUNTS} selected={selectedQuick} onSelect={setSelectedQuick} />
+          <InputField label="মাসিক বাজেট" placeholder="25,000" value={amount} onChange={(e) => setAmount(e.target.value)} />
+          <QuickAmounts selected={selectedQuick} onSelect={(i,a) => { setSelectedQuick(i); setAmount(a); }} />
           <div className="mt-4 rounded-xl bg-emerald-100 px-4 py-3 text-sm text-emerald-700 font-semibold">
             দিনে গড়ে ৮৩৩ টাকা খরচ করতে পারবেন
           </div>
@@ -75,13 +76,7 @@ export function MonthlyBudgetContent() {
           </div>
         </Card>
 
-        <div className="mt-4">
-          <button
-            type="button"
-            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
-            বাজেট সংরক্ষণ করুন
-          </button>
-        </div>
+        <Button type="submit">সংরক্ষণ করুন</Button>
       </div>
     </>
   );

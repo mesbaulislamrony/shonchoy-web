@@ -257,12 +257,7 @@ export function BokeyaContent() {
             </Card>
           ))}
         </div>
-
-        <div className="mt-4 flex">
-          <LinkButton href={ROUTES.bokeyaCreate}>
-            নতুন বকেয়া যোগ করুন
-          </LinkButton>
-        </div>
+        <LinkButton href={ROUTES.bokeyaCreate}>নতুন বকেয়া যোগ করুন</LinkButton>
       </div>
     </>
   );

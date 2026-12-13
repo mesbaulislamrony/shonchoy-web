@@ -4,6 +4,7 @@ import { ROUTES } from '@/lib/routes';
 import * as React from 'react';
 import { Header } from '@/components/ui/Header';
 import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
 import { InputField } from '@/components/ui/InputField';
 import { ColorPicker } from '@/components/ui/ColorPicker';
 
@@ -16,11 +17,7 @@ export function EditCategoryContent() {
 
   return (
     <>
-      <Header
-        title="বিষয় সম্পাদনা"
-        subtitle="ধরন, নাম আর রঙ দিয়ে বিষয় সম্পাদনা"
-        backHref={ROUTES.categories}
-      />
+      <Header title="বিষয় সম্পাদনা" subtitle="ধরন, নাম আর রঙ দিয়ে বিষয় সম্পাদনা" backHref={ROUTES.categories} />
       <div className="-mt-12 mx-5">
         <Card>
           <div className="mb-2 mt-[14px] text-sm text-slate-600">বিষয়ের ধরন</div>
@@ -47,13 +44,7 @@ export function EditCategoryContent() {
           <ColorPicker colors={COLORS} defaultIndex={selectedColor} />
         </Card>
 
-        <div className="mt-4">
-          <button
-            type="button"
-            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
-            বিষয় যোগ করুন
-          </button>
-        </div>
+        <Button type="submit">বিষয় যোগ করুন</Button>
       </div>
     </>
   );

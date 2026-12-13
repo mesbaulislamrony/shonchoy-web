@@ -4,6 +4,7 @@ import { ROUTES } from '@/lib/routes';
 import * as React from 'react';
 import { Header } from '@/components/ui/Header';
 import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
 import { InputField } from '@/components/ui/InputField';
 import { ColorPicker } from '@/components/ui/ColorPicker';
 
@@ -47,13 +48,7 @@ export function AddCategoryContent() {
           <ColorPicker colors={COLORS} defaultIndex={selectedColor} />
         </Card>
 
-        <div className="mt-4">
-          <button
-            type="button"
-            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
-            বিষয় যোগ করুন
-          </button>
-        </div>
+        <Button type="submit">বিষয় যোগ করুন</Button>
       </div>
     </>
   );

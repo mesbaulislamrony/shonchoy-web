@@ -114,9 +114,14 @@ export function ExpensesContent() {
                 {c.letter}
               </div>
               <div className="flex-1">
-                <div className="font-semibold">{c.name}<span className="ml-2 rounded-xl bg-slate-100 px-2">{c.count}</span></div>
+                <div className="font-semibold">
+                  {c.name}
+                  <span className="ml-2 rounded-xl bg-slate-100 px-2">{c.count}</span>
+                </div>
                 <div className="flex gap-3 text-xs font-semibold">
-                  <span className="rounded-xl px-2" style={{ background: c.bg, color: c.color }}>খরচের {c.totalPct}</span>
+                  <span className="rounded-xl px-2" style={{ background: c.bg, color: c.color }}>
+                    খরচের {c.totalPct}
+                  </span>
                   <span className="rounded-xl bg-slate-100 px-2">বাজেটের {c.budgetPct}</span>
                 </div>
                 <div className="mt-2 h-1 overflow-hidden rounded-xl bg-slate-100">
@@ -135,32 +140,34 @@ export function ExpensesContent() {
           </div>
           <div className="flex items-center gap-3 border-t border-slate-100 py-3">
             <div className="flex-1">
-              <div className="font-semibold">দুপুরের খাবার<span className="ml-2 rounded-xl bg-slate-100 px-2">খাবার</span></div>
+              <div className="font-semibold">
+                দুপুরের খাবার<span className="ml-2 rounded-xl bg-slate-100 px-2">খাবার</span>
+              </div>
               <div className="text-sm">আজ, ১৩:১০</div>
             </div>
             <b className="">১৮০</b>
           </div>
           <div className="flex items-center gap-3 border-t border-slate-100 py-3">
             <div className="flex-1">
-              <div className="font-semibold">বাস ভাড়া<span className="ml-2 rounded-xl bg-slate-100 px-2">যাতায়াত</span></div>
+              <div className="font-semibold">
+                বাস ভাড়া<span className="ml-2 rounded-xl bg-slate-100 px-2">যাতায়াত</span>
+              </div>
               <div className="text-sm">আজ, ০৯:২০</div>
             </div>
             <b className="">১৮০</b>
           </div>
           <div className="flex items-center gap-3 border-t border-slate-100 py-3">
             <div className="flex-1">
-              <div className="font-semibold">মোবাইল রিচার্জ<span className="ml-2 rounded-xl bg-slate-100 px-2">বিল ও রিচার্জ</span></div>
+              <div className="font-semibold">
+                মোবাইল রিচার্জ<span className="ml-2 rounded-xl bg-slate-100 px-2">বিল ও রিচার্জ</span>
+              </div>
               <div className="text-sm">গতকাল, ২০:৪৫</div>
             </div>
             <b className="">৩৫০</b>
           </div>
         </Card>
 
-        <div className="mt-4 flex">
-            <LinkButton href={ROUTES.expenseCreate}>
-            খরচ যোগ করুন
-          </LinkButton>
-        </div>
+        <LinkButton href={ROUTES.expenseCreate}>খরচ যোগ করুন</LinkButton>
       </div>
     </>
   );

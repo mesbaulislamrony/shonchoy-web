@@ -49,9 +49,7 @@ export function WalletsContent() {
       <Header title="আমার ওয়ালেট" subtitle="৬৩,৪৫০ টাকা" />
       <div className="-mt-12 mx-5">
         {wallets.map((w) => (
-          <div
-            key={w.name}
-            className="mt-3 flex items-center gap-3 rounded-xl bg-white px-4 py-[14px] shadow-md">
+          <div key={w.name} className="mt-3 flex items-center gap-3 rounded-xl bg-white px-4 py-[14px] shadow-md">
             <div
               className="flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold"
               style={{ background: w.boxBg, color: w.boxColor }}>
@@ -81,11 +79,7 @@ export function WalletsContent() {
           </div>
         ))}
 
-        <div className="mt-4 flex">
-          <LinkButton href={ROUTES.walletCreate}>
-            + নতুন ওয়ালেট যোগ করুন
-          </LinkButton>
-        </div>
+        <LinkButton href={ROUTES.walletCreate}>+ নতুন ওয়ালেট যোগ করুন</LinkButton>
       </div>
     </>
   );

@@ -10,16 +10,15 @@ import { Header } from '@/components/ui/Header';
 
 const COLORS = ['#ef4444', '#f97316', '#6b7280', '#0ea5e9', '#059669'];
 
-
 export function EditWalletContent() {
   const [selectedColor, setSelectedColor] = React.useState(0);
-    const [principal, setPrincipal] = React.useState(false);
-    const toggleClasses = principal
-      ? 'relative h-7 w-12 rounded-full bg-emerald-700'
-      : 'relative h-7 w-12 rounded-full bg-slate-300';
-    const knobClasses = principal
-      ? 'absolute left-1 top-1 size-5 translate-x-5 rounded-full bg-white'
-      : 'absolute left-1 top-1 size-5 rounded-full bg-white';
+  const [principal, setPrincipal] = React.useState(false);
+  const toggleClasses = principal
+    ? 'relative h-7 w-12 rounded-full bg-emerald-700'
+    : 'relative h-7 w-12 rounded-full bg-slate-300';
+  const knobClasses = principal
+    ? 'absolute left-1 top-1 size-5 translate-x-5 rounded-full bg-white'
+    : 'absolute left-1 top-1 size-5 rounded-full bg-white';
 
   return (
     <>
@@ -48,21 +47,12 @@ export function EditWalletContent() {
             <SwitchField checked={principal} onChange={setPrincipal} label="প্রধান ওয়ালেট হিসেবে সেট করুন" />
           </div>
         </Card>
-        
-        <div className="mt-4">
-          <Button type="button">
-            পরিবর্তন সংরক্ষণ করুন
-          </Button>
-        </div>
 
-        <div className="mt-4">
-          <button
-            type="button"
-            className="w-full rounded-xl bg-red-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-red-600">
-            ওয়ালেট মুছুন
-          </button>
-        </div>
+        <Button type="button">পরিবর্তন সংরক্ষণ করুন</Button>
 
+        <Button variant="danger" type="button">
+          ওয়ালেট মুছুন
+        </Button>
       </div>
     </>
   );

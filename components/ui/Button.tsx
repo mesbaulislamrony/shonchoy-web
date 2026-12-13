@@ -24,7 +24,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`inline-flex h-12 w-full items-center justify-center rounded-xl px-4 text-sm font-semibold ${VARIANT_CLASSES[variant]}`}
+      className={`mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl px-4 text-sm font-semibold ${VARIANT_CLASSES[variant]}`}
       disabled={disabled || loading}
       {...props}>
       {loading ? (
