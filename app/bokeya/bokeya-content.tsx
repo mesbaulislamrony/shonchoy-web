@@ -8,6 +8,7 @@ import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Segmented } from '@/components/ui/Segmented';
 import { Tag } from '@/components/ui/Tag';
 import Link from 'next/link';
+import { LinkButton } from '@/components/ui/LinkButton';
 import * as React from 'react';
 import { BellRing } from 'lucide-react';
 
@@ -22,7 +23,7 @@ type DebtItem = {
   amountTone: 'emerald' | 'rose' | 'slate';
   paid: string;
   badge: string;
-  badgeTone: 'active' | 'partial' | 'paid';
+  badgeTone: 'current' | 'partial' | 'paid';
   progress: number;
   buttons: boolean;
   buttonLabel?: string;
@@ -55,7 +56,7 @@ const RECEIVABLE: DebtItem[] = [
     amountTone: 'emerald',
     paid: '০ টাকা পরিশোধিত / ১২,০০০',
     badge: 'চালু',
-    badgeTone: 'active',
+    badgeTone: 'current',
     progress: 0,
     buttons: true,
     buttonLabel: 'টাকা আদায়',
@@ -117,7 +118,7 @@ const PAYABLE: DebtItem[] = [
     amountTone: 'rose',
     paid: '০ টাকা পরিশোধিত / ৯,০০০',
     badge: 'চালু',
-    badgeTone: 'active',
+    badgeTone: 'current',
     progress: 0,
     buttons: true,
     buttonLabel: 'টাকা পরিশোধ',
@@ -258,11 +259,9 @@ export function BokeyaContent() {
         </div>
 
         <div className="mt-4 flex">
-          <Link
-            href={ROUTES.bokeyaCreate}
-            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
+          <LinkButton href={ROUTES.bokeyaCreate}>
             নতুন বকেয়া যোগ করুন
-          </Link>
+          </LinkButton>
         </div>
       </div>
     </>

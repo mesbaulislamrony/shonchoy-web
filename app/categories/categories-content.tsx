@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
+import { LinkButton } from '@/components/ui/LinkButton';
 import { ROUTES } from '@/lib/routes';
 import { Header } from '@/components/ui/Header';
 import { Card } from '@/components/ui/Card';
@@ -74,11 +75,9 @@ export function CategoriesContent() {
         </Card>
 
         <div className="mt-4 flex">
-          <Link
-            href={ROUTES.categoryCreate}
-            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
+          <LinkButton href={ROUTES.categoryCreate}>
             নতুন বিষয় যোগ করুন
-          </Link>
+          </LinkButton>
         </div>
       </div>
     </>

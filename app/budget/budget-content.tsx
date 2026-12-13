@@ -6,8 +6,11 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { Header } from '@/components/ui/Header';
 import { Card } from '@/components/ui/Card';
+import { SwitchField } from '@/components/ui/SwitchField';
+import { InputField } from '@/components/ui/InputField';
+import { QuickAmounts } from '@/components/ui/QuickAmounts';
 
-const QUICK_AMOUNTS = ['১০,০০০', '১৫,০০০', '২০,০০০', '২৫,০০০', '৩০,০০০'];
+const QUICK_AMOUNTS = ['১০,০০০', '১৫,০০০', '২০,০০০', '২৫,০০০', '৩০,০০০', '২০,০০০', '২৫,০০০'];
 const THRESHOLDS = ['৫০%', '৭০%', '৮০%', '৯০%'];
 
 export function MonthlyBudgetContent() {
@@ -20,17 +23,8 @@ export function MonthlyBudgetContent() {
 
       <div className="-mt-12 mx-5">
         <Card className="">
-          <div className="mb-2 text-sm text-slate-600">মাসিক বাজেট</div>
-          <div className="rounded-xl border-2 border-emerald-700 px-4 py-3 text-lg font-bold">
-            25,000 <span className="text-sm font-normal">টাকা</span>
-          </div>
-          <div className="mt-[10px] flex gap-3 text-xs">
-            {QUICK_AMOUNTS.map((a, i) => (
-              <span key={a} onClick={() => setSelectedQuick(i)} className="cursor-pointer rounded-xl bg-slate-100 px-[10px] py-[6px] font-normal text-slate-700">
-                {a}
-              </span>
-            ))}
-          </div>
+          <InputField label="মাসিক বাজেট" placeholder="25,000" />
+          <QuickAmounts amounts={QUICK_AMOUNTS} selected={selectedQuick} onSelect={setSelectedQuick} />
           <div className="mt-4 rounded-xl bg-emerald-100 px-4 py-3 text-sm text-emerald-700 font-semibold">
             দিনে গড়ে ৮৩৩ টাকা খরচ করতে পারবেন
           </div>
@@ -56,12 +50,7 @@ export function MonthlyBudgetContent() {
               <div className="text-sm font-normal">সতর্কবার্তা পান</div>
               <div className="text-xs text-slate-600">বাজেটের কতটা খরচ হলে জানাবো</div>
             </div>
-            <span
-              role="img"
-              aria-label="চালু"
-              className="relative inline-block h-7 w-12 flex-none rounded-full bg-emerald-700">
-              <span className="absolute right-[3px] top-[3px] h-[22px] w-[22px] rounded-full bg-white" />
-            </span>
+            <SwitchField checked={true} onChange={() => {}} label="চালু" />
           </div>
           <div className="flex gap-3 pb-3">
             {THRESHOLDS.map((t, i) => (
@@ -77,17 +66,12 @@ export function MonthlyBudgetContent() {
               </span>
             ))}
           </div>
-          <div className="flex items-center gap-3 border-t border-slate-300 pb-3">
+          <div className="flex items-center gap-3">
             <div className="flex-1">
               <div className="flex-1 text-sm font-normal">প্রতি মাসে একই বাজেট</div>
               <div className="text-xs text-slate-600">নতুন মাসে নিজে থেকে চালু হবে</div>
             </div>
-            <span
-              role="img"
-              aria-label="চালু"
-              className="relative inline-block h-7 w-12 flex-none rounded-full bg-emerald-700">
-              <span className="absolute right-[3px] top-[3px] h-[22px] w-[22px] rounded-full bg-white" />
-            </span>
+            <SwitchField checked={true} onChange={() => {}} label="চালু" />
           </div>
         </Card>
 

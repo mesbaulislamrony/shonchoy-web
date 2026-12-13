@@ -3,7 +3,10 @@
 import * as React from 'react';
 import { Header } from '@/components/ui/Header';
 import { Card } from '@/components/ui/Card';
-import { ArrowDownUp, Calendar } from 'lucide-react';
+import { InputField } from '@/components/ui/InputField';
+import { QuickAmounts } from '@/components/ui/QuickAmounts';
+import { WalletPicker } from '@/components/ui/WalletPicker';
+import { ArrowDownUp } from 'lucide-react';
 
 const QUICK_AMOUNTS = ['১,০০০', '২,৫০০', '৫,০০০', 'সব টাকা'];
 const TO_WALLETS = [
@@ -46,55 +49,15 @@ export function WalletTransferContent() {
 
           <div className="">
             <div className="mb-2 text-xs text-slate-600">কোন ওয়ালেটে পাবে</div>
-            <div className="flex gap-3">
-              {TO_WALLETS.map((w, i) => (
-                <button
-                  key={w.name}
-                  type="button"
-                  onClick={() => setSelectedTo(i)}
-                  className="flex min-h-[60px] flex-1 flex-col items-center justify-center rounded-xl text-sm font-semibold"
-                  style={{
-                    border: i === selectedTo ? '2px solid #0b8a45' : '1px solid #d5e0d9',
-                    background: i === selectedTo ? '#eef8f1' : '#fff',
-                  }}>
-                  {w.name}
-                  <br />
-                  <span className="text-xs font-normal text-slate-600">{w.balance}</span>
-                </button>
-              ))}
-            </div>
+            <WalletPicker items={TO_WALLETS} defaultIndex={selectedTo} />
           </div>
         </Card>
 
         <Card className="mt-4">
-          <div className="mb-2 text-sm text-slate-600">ট্রান্সফারের পরিমাণ</div>
-          <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-[10px] text-lg font-bold">
-            ৫,০০০ <span className="text-lg font-medium">টাকা</span>
-          </div>
-          <div className="mt-[10px] flex gap-3 text-xs">
-            {QUICK_AMOUNTS.map((a, i) => (
-              <span
-                key={a}
-                onClick={() => setSelectedQuick(i)}
-                className="cursor-pointer rounded-xl px-[10px] py-[6px]"
-                style={{
-                  background: i === selectedQuick ? '#eef8f1' : '#f1f4f2',
-                  color: i === selectedQuick ? '#0a6e38' : '#14291c',
-                  fontWeight: i === selectedQuick ? 600 : 400,
-                }}>
-                {a}
-              </span>
-            ))}
-          </div>
-          <div className="mb-2 mt-[14px] text-sm text-slate-600">তারিখ ও সময়</div>
-          <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-slate-700">
-            <span>আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM</span>
-            <Calendar />
-          </div>
-          <div className="mb-2 mt-[14px] text-sm text-slate-600">নোট (ঐচ্ছিক)</div>
-          <div className="min-h-[48px] rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-slate-600">
-            যেমন: খরচের জন্য
-          </div>
+          <InputField label="ট্রান্সফারের পরিমাণ" placeholder="৫,০০০" />
+          <QuickAmounts amounts={QUICK_AMOUNTS} selected={selectedQuick} onSelect={setSelectedQuick} />
+          <InputField label="তারিখ ও সময়" placeholder="আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM" />
+          <InputField label="নোট (ঐচ্ছিক)" placeholder="যেমন: খরচের জন্য" />
         </Card>
 
         <Card className="mt-4">

@@ -3,19 +3,15 @@
 import * as React from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Field } from '@/components/ui/Field';
+import { ColorPicker } from '@/components/ui/ColorPicker';
+import { InputField } from '@/components/ui/InputField';
+import { SwitchField } from '@/components/ui/SwitchField';
 import { Header } from '@/components/ui/Header';
 
-const COLORS = [
-  { name: 'pink', className: 'flex size-12 items-center justify-center rounded-full bg-red-600' },
-  { name: 'orange', className: 'flex size-12 items-center justify-center rounded-full bg-red-600' },
-  { name: 'violet', className: 'flex size-12 items-center justify-center rounded-full bg-slate-600' },
-  { name: 'sky', className: 'flex size-12 items-center justify-center rounded-full bg-emerald-600' },
-  { name: 'emerald', className: 'flex size-12 items-center justify-center rounded-full bg-emerald-700' },
-];
+const COLORS = ['#ef4444', '#f97316', '#6b7280', '#0ea5e9', '#059669'];
 
 export function AddWalletContent() {
-  const [selectedColor, setSelectedColor] = React.useState(COLORS[0].name);
+  const [selectedColor, setSelectedColor] = React.useState(0);
   const [principal, setPrincipal] = React.useState(false);
   const toggleClasses = principal
     ? 'relative h-7 w-12 rounded-full bg-emerald-700'
@@ -31,40 +27,16 @@ export function AddWalletContent() {
       <div className="-mt-12 mx-5">
         <Card>
           <div className="flex flex-col gap-3">
-            <Field label="ওয়ালেটের নাম" type="text" name="name" placeholder="যেমন: আমার বিকাশ" />
-            <Field label="অ্যাকাউন্ট নম্বর" type="tel" name="accountNumber" placeholder="০১XXXXXXXXX" />
-            <Field label="শুরুর ব্যালেন্স (ঐচ্ছিক)" type="text" name="balance" placeholder="০ টাকা" />
+            <InputField label="ওয়ালেটের নাম" type="text" name="name" placeholder="যেমন: আমার বিকাশ" />
+            <InputField label="অ্যাকাউন্ট নম্বর" type="tel" name="accountNumber" placeholder="০১XXXXXXXXX" />
+            <InputField label="শুরুর ব্যালেন্স (ঐচ্ছিক)" type="text" name="balance" placeholder="০ টাকা" />
             <div className="text-xs font-normal text-slate-600">
               শুধু ওয়ালেট বানানোর সময় দেওয়া যায়। পরে বদলাতে চাইলে জমা, উত্তোলন বা ট্রান্সফার করতে হবে
             </div>
 
             <div className="flex flex-col gap-3">
               <div className="text-sm font-normal text-slate-600">ওয়ালেটের রঙ (তালিকায় আলাদা করে চেনার জন্য)</div>
-              <div className="flex gap-3">
-                {COLORS.map((color) => (
-                  <button
-                    key={color.name}
-                    type="button"
-                    aria-label={color.name}
-                    aria-pressed={selectedColor === color.name}
-                    onClick={() => setSelectedColor(color.name)}
-                    className={color.className}>
-                    {selectedColor === color.name && (
-                      <svg
-                        aria-hidden="true"
-                        className="size-5"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="white"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round">
-                        <path d="m5 12 4 4L19 6" />
-                      </svg>
-                    )}
-                  </button>
-                ))}
-              </div>
+              <ColorPicker colors={COLORS} defaultIndex={selectedColor} />
             </div>
           </div>
         </Card>
@@ -72,20 +44,12 @@ export function AddWalletContent() {
         <Card className="mt-4">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-slate-700">প্রধান ওয়ালেট হিসেবে সেট করুন</span>
-            <button
-              type="button"
-              role="switch"
-              aria-label="প্রধান ওয়ালেট হিসেবে সেট করুন"
-              aria-checked={principal}
-              onClick={() => setPrincipal((value) => !value)}
-              className={toggleClasses}>
-              <span className={knobClasses} />
-            </button>
+            <SwitchField checked={principal} onChange={setPrincipal} label="প্রধান ওয়ালেট হিসেবে সেট করুন" />
           </div>
         </Card>
 
         <div className="mt-4">
-          <Button type="button" size="lg">
+          <Button type="button">
             ওয়ালেট যোগ করুন
           </Button>
         </div>

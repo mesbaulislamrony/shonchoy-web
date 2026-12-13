@@ -1,9 +1,11 @@
 'use client';
 
 import * as React from 'react';
-import { Calendar } from 'lucide-react';
 import { Header } from '@/components/ui/Header';
 import { Card } from '@/components/ui/Card';
+import { WalletPicker } from '@/components/ui/WalletPicker';
+import { InputField } from '@/components/ui/InputField';
+import { QuickAmounts } from '@/components/ui/QuickAmounts';
 
 const WALLETS = [
   { name: 'বিকাশ', balance: '২৮,৪০০' },
@@ -23,49 +25,16 @@ export function WithdrawContent() {
       <div className="-mt-12 mx-5">
         <Card>
           <div className="mb-2 text-sm text-slate-600">কোন ওয়ালেট থেকে তুলবেন</div>
-          <div className="flex gap-3">
-            {WALLETS.map((w, i) => (
-              <button
-                key={w.name}
-                type="button"
-                onClick={() => setSelectedWallet(i)}
-                className="flex-1 rounded-xl text-sm font-semibold text-slate-700"
-                style={{
-                  minHeight: 60,
-                  border: i === selectedWallet ? '2px solid #0b8a45' : '1px solid #d5e0d9',
-                  background: i === selectedWallet ? '#eef8f1' : '#fff',
-                }}>
-                {w.name}
-                <br />
-                <span className="text-xs font-normal text-slate-600">{w.balance}</span>
-              </button>
-            ))}
-          </div>
+          <WalletPicker items={WALLETS} defaultIndex={selectedWallet} />
 
-          <div className="mb-2 mt-[14px] text-sm text-slate-600">উত্তোলনের পরিমাণ</div>
-          <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-[10px] text-lg font-bold">
-            ৬,০০০ <span className="text-lg font-medium">টাকা</span>
-          </div>
-          <div className="mt-[10px] flex gap-3 text-xs">
-            {QUICK_AMOUNTS.map((a) => (
-              <span key={a} className="rounded-xl bg-slate-100 px-[10px] py-[6px] font-normal text-slate-700">
-                {a}
-              </span>
-            ))}
-          </div>
+          <InputField label="উত্তোলনের পরিমাণ" placeholder="৬,০০০" />
+          <QuickAmounts amounts={QUICK_AMOUNTS} />
           <div className="mt-2 text-xs text-slate-600">বিকাশে এখন আছে ২৮,৪০০ টাকা। ব্যালেন্সের বেশি তোলা যাবে না</div>
         </Card>
 
         <Card className="mt-4">
-          <div className="mb-2 text-sm text-slate-600">তারিখ ও সময়</div>
-          <div className="flex min-h-[48px] items-center justify-between rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-slate-700">
-            <span>আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM</span>
-            <Calendar />
-          </div>
-          <div className="mb-2 mt-[14px] text-sm text-slate-600">নোট (ঐচ্ছিক)</div>
-          <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-slate-600">
-            যেমন: দোকানের খরচের জন্য
-          </div>
+          <InputField label="তারিখ ও সময়" placeholder="আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM" />
+          <InputField label="নোট (ঐচ্ছিক)" placeholder="যেমন: দোকানের খরচের জন্য" />
         </Card>
 
         <Card className="mt-4">

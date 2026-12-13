@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
+import { LinkButton } from '@/components/ui/LinkButton';
 import { ROUTES } from '@/lib/routes';
 import { Card } from '@/components/ui/Card';
 import { Header } from '@/components/ui/Header';
@@ -156,9 +157,9 @@ export function ExpensesContent() {
         </Card>
 
         <div className="mt-4 flex">
-            <Link href={ROUTES.expenseCreate} className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
-              খরচ যোগ করুন
-            </Link>
+            <LinkButton href={ROUTES.expenseCreate}>
+            খরচ যোগ করুন
+          </LinkButton>
         </div>
       </div>
     </>

@@ -1,7 +1,7 @@
 import { Eye } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Field } from '@/components/ui/Field';
+import { InputField } from '@/components/ui/InputField';
 import { ROUTES } from '@/lib/routes';
 import { Header } from '@/components/ui/Header';
 
@@ -16,7 +16,7 @@ export function ChangePasswordContent() {
       />
       <div className="-mt-12 mx-5">
         <Card className="">
-          <Field
+          <InputField
             className="mt-[6px]"
             label="বর্তমান পাসওয়ার্ড"
             type="password"
@@ -30,7 +30,7 @@ export function ChangePasswordContent() {
         </Card>
 
         <Card className="mt-4">
-          <Field
+          <InputField
             className="mt-[14px]"
             label="নতুন পাসওয়ার্ড"
             type="password"
@@ -38,7 +38,7 @@ export function ChangePasswordContent() {
             autoComplete="new-password"
             defaultValue="••••••••••"
           />
-          <Field
+          <InputField
             className="mt-[14px]"
             label="নতুন পাসওয়ার্ড আবার দিন"
             type="password"
@@ -65,7 +65,7 @@ export function ChangePasswordContent() {
         </Card>
 
         <div className="mt-4">
-          <Button type="button" size="lg" fullWidth>
+          <Button type="button">
             পাসওয়ার্ড পরিবর্তন করুন
           </Button>
         </div>

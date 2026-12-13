@@ -13,21 +13,25 @@ type WalletPickerProps = {
   defaultIndex?: number | null;
 };
 
+const COMMON = 'flex h-16 flex-col items-center justify-center rounded-xl border text-sm font-semibold';
+
+const TONE_CLASSES: Record<NonNullable<WalletPickerProps['tone']>, { selected: string; idle: string }> = {
+  green: {
+    selected: 'border-emerald-700 bg-emerald-100 text-emerald-700',
+    idle: 'border-slate-300 bg-white text-slate-700',
+  },
+  rose: {
+    selected: 'border-red-600 bg-red-100 text-red-700',
+    idle: 'border-slate-300 bg-white text-slate-700',
+  },
+};
+
 export function WalletPicker({ items, tone = 'green', defaultIndex = null }: WalletPickerProps) {
   const [selected, setSelected] = React.useState<number | null>(defaultIndex);
-  const walletClasses = {
-    green: {
-      selected: 'flex h-16 flex-1 flex-col items-center justify-center rounded-xl border border-emerald-700 bg-emerald-100 text-sm font-semibold text-emerald-700',
-      idle: 'flex h-16 flex-1 flex-col items-center justify-center rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700',
-    },
-    rose: {
-      selected: 'flex h-16 flex-1 flex-col items-center justify-center rounded-xl border border-red-600 bg-red-100 text-sm font-semibold text-red-700',
-      idle: 'flex h-16 flex-1 flex-col items-center justify-center rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700',
-    },
-  };
+  const toneClasses = TONE_CLASSES[tone];
 
   return (
-    <div className="flex gap-3">
+    <div className="grid grid-cols-4 gap-3">
       {items.map((wallet, index) => {
         const isSelected = selected === index;
         return (
@@ -36,7 +40,7 @@ export function WalletPicker({ items, tone = 'green', defaultIndex = null }: Wal
             type="button"
             onClick={() => setSelected(index)}
             aria-pressed={isSelected}
-            className={isSelected ? walletClasses[tone].selected : walletClasses[tone].idle}>
+            className={`${COMMON} ${isSelected ? toneClasses.selected : toneClasses.idle}`}>
             <span>{wallet.name}</span>
             <span className="text-xs font-normal text-slate-600">{wallet.balance}</span>
           </button>

@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Field } from './Field';
+import { InputField } from './InputField';
 import { Eye } from 'lucide-react';
 
 type PasswordFieldProps = {
@@ -14,15 +14,12 @@ type PasswordFieldProps = {
   autoComplete?: string;
 };
 
-export function PasswordField({ label, placeholder, value, locked = false }: PasswordFieldProps) {
+export function PasswordField({ label, placeholder, value, locked = false, className, name, autoComplete }: PasswordFieldProps) {
   return (
-    <Field label={label} placeholder={placeholder} value={value} type="password" locked={locked}>
-      <button
-        type="button"
-        aria-label="পাসওয়ার্ড দেখুন"
-        className="absolute right-0 top-0 flex size-12 items-center justify-center text-slate-600">
-        <Eye />
-      </button>
-    </Field>
+    <div className={className}>
+      <div className="relative">
+        <InputField label={label} placeholder={placeholder} value={value} type="password" locked={locked} name={name} autoComplete={autoComplete} />
+      </div>
+    </div>
   );
 }

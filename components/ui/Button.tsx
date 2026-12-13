@@ -4,46 +4,27 @@ import * as React from 'react';
 import { LoaderCircle } from 'lucide-react';
 
 type ButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'className'> & {
-  variant?: 'primary' | 'payable' | 'secondary' | 'danger';
-  size?: 'md' | 'lg';
-  fullWidth?: boolean;
+  variant?: 'primary' | 'danger';
   loading?: boolean;
   disabled?: boolean;
   children: React.ReactNode;
 };
 
+const VARIANT_CLASSES: Record<NonNullable<ButtonProps['variant']>, string> = {
+  primary: 'bg-emerald-700 text-white',
+  danger: 'bg-red-600 text-white',
+};
+
 export function Button({
   variant = 'primary',
-  size = 'md',
-  fullWidth = false,
   loading = false,
   disabled = false,
   children,
   ...props
 }: ButtonProps) {
-  void fullWidth;
-  const styles: Record<NonNullable<ButtonProps['variant']>, Record<NonNullable<ButtonProps['size']>, string>> = {
-    primary: {
-      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white',
-      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white',
-    },
-    payable: {
-      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl bg-red-600 px-4 text-sm font-semibold text-white',
-      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl bg-red-600 px-4 text-sm font-semibold text-white',
-    },
-    secondary: {
-      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700',
-      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700',
-    },
-    danger: {
-      md: 'inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-red-600',
-      lg: 'inline-flex h-14 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-red-600',
-    },
-  };
-
   return (
     <button
-      className={styles[variant][size]}
+      className={`inline-flex h-12 w-full items-center justify-center rounded-xl px-4 text-sm font-semibold ${VARIANT_CLASSES[variant]}`}
       disabled={disabled || loading}
       {...props}>
       {loading ? (

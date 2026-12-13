@@ -4,6 +4,9 @@ import { Header } from '@/components/ui/Header';
 import { ROUTES } from '@/lib/routes';
 import * as React from 'react';
 import { Card } from '@/components/ui/Card';
+import { InputField } from '@/components/ui/InputField';
+import { CategoryPicker } from '@/components/ui/CategoryPicker';
+import { QuickAmounts } from '@/components/ui/QuickAmounts';
 
 const QUICK_AMOUNTS = ['৫০', '১০০', '২০০', '৫০০', '১,০০০'];
 
@@ -30,81 +33,19 @@ export function AddExpenseContent() {
       <Header title="খরচ যোগ করুন" subtitle="কত টাকা, কোন বিষয়ে খরচ করলেন লিখে রাখুন" backHref={ROUTES.expense} />
       <div className="-mt-12 mx-5">
         <Card>
-          <div className="mb-2 text-sm text-slate-600">খরচের পরিমাণ</div>
-          <div className="rounded-xl border-2 border-[#0b8a45] px-[14px] py-3 text-lg font-bold">
-            ৫০০ <span className="text-lg font-medium">টাকা</span>
-          </div>
-          <div className="mt-[10px] flex gap-3 text-xs">
-            {QUICK_AMOUNTS.map((a, i) => (
-              <span
-                key={a}
-                onClick={() => setSelectedQuick(i)}
-                className="cursor-pointer rounded-xl px-3 py-[6px]"
-                style={{
-                  background: i === selectedQuick ? '#eef8f1' : '#f1f4f2',
-                  color: i === selectedQuick ? '#0a6e38' : '#14291c',
-                  fontWeight: i === selectedQuick ? 600 : 400,
-                }}>
-                {a}
-              </span>
-            ))}
-          </div>
-          <div className="mb-2 mt-[14px] text-sm text-slate-600">ফি (ঐচ্ছিক)</div>
-          <div className="flex min-h-[48px] items-center rounded-xl border border-[#d5e0d9] px-[14px] text-sm text-slate-600">
-            ০ টাকা
-          </div>
-          <div className="mt-[6px] text-xs text-slate-600">ফি থাকলে খরচের হিসাবে যোগ হবে</div>
+          <InputField label="খরচের পরিমাণ" placeholder="৫০০" />
+          <QuickAmounts amounts={QUICK_AMOUNTS} selected={selectedQuick} onSelect={setSelectedQuick} />
+          <InputField className="mt-4" label="ফি (ঐচ্ছিক)" placeholder="০ টাকা" />
+          <div className="mt-2 text-xs text-slate-600">ফি থাকলে খরচের হিসাবে যোগ হবে</div>
         </Card>
         <Card className="mt-4">
-          <div className="mb-[10px] text-sm text-slate-600">কোন বিষয়ে খরচ</div>
-          <div className="grid grid-cols-4 gap-3">
-            {CATEGORIES.map((c, i) => {
-              const selected = i === selectedCategory;
-              return (
-                <button
-                  key={c.name}
-                  type="button"
-                  onClick={() => setSelectedCategory(i)}
-                  className="flex min-h-[84px] flex-col items-center justify-center gap-3 rounded-xl p-1 text-xs font-semibold"
-                  style={{
-                    border: selected ? '2px solid #0b8a45' : '1px solid #d5e0d9',
-                    background: selected ? '#eef8f1' : '#fff',
-                  }}>
-                  <span
-                    className="flex h-[38px] w-[38px] items-center justify-center rounded-full text-sm font-bold"
-                    style={{ background: c.bg, color: c.color }}>
-                    {c.letter}
-                  </span>
-                  {c.name}
-                </button>
-              );
-            })}
-          </div>
+          <div className="mb-2 text-sm text-slate-600">কোন বিষয়ে খরচ</div>
+          <CategoryPicker categories={CATEGORIES} selected={selectedCategory} onSelect={setSelectedCategory} />
         </Card>
 
         <Card className="mt-4">
-          <div className="mb-2 text-sm text-slate-600">তারিখ</div>
-          <div className="flex gap-3 text-sm font-semibold">
-            {DATE_TABS.map((t, i) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setSelectedDate(i)}
-                className="flex min-h-[44px] items-center justify-center rounded-xl"
-                style={{
-                  flex: i === 2 ? 1.4 : 1,
-                  border: i === selectedDate ? '2px solid #0b8a45' : '1px solid #d5e0d9',
-                  background: i === selectedDate ? '#eef8f1' : '#fff',
-                  color: '#14291c',
-                }}>
-                {t}
-              </button>
-            ))}
-          </div>
-          <div className="mb-2 mt-[14px] text-sm text-slate-600">নোট (ঐচ্ছিক)</div>
-          <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-slate-600">
-            যেমন: দুপুরের খাবার
-          </div>
+          <InputField label="তারিখ" placeholder="আজ" />
+          <InputField label="নোট (ঐচ্ছিক)" placeholder="যেমন: দুপুরের খাবার" />
           <div className="mt-4 rounded-xl bg-emerald-100 px-4 py-3 text-sm font-semibold text-emerald-700">
             এই খরচের পর মাসের বাজেট বাকি থাকবে ৫,৯৬০ টাকা
           </div>

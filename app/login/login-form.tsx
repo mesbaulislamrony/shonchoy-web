@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import { LinkButton } from '@/components/ui/LinkButton';
 import { ROUTES } from '@/lib/routes';
 import { Wallet } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
-import { Field } from '@/components/ui/Field';
+import { InputField } from '@/components/ui/InputField';
 
 /** Login screen — pure presentational UI (no API / auth logic). */
 export function LoginForm() {
@@ -18,7 +19,7 @@ export function LoginForm() {
 
       <Card className="-mt-12 mx-5">
         <form noValidate>
-          <Field
+          <InputField
             className=""
             label="ইমেইল"
             type="email"
@@ -27,7 +28,7 @@ export function LoginForm() {
             inputMode="email"
             placeholder="name@example.com"
           />
-          <Field
+          <InputField
             className="mt-4"
             label="পাসওয়ার্ড"
             type="password"
@@ -41,11 +42,9 @@ export function LoginForm() {
           </div>
         </form>
         <div className="mt-4 flex flex-col items-center justify-center gap-3 pb-4">
-          <Link
-            href={ROUTES.home}
-            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
+          <LinkButton href={ROUTES.home}>
             লগইন করুন
-          </Link>
+          </LinkButton>
           <p className="px-4 text-center text-emerald-700">
             অ্যাকাউন্ট নেই?{' '}
             <Link href={ROUTES.signup} className="font-semibold">

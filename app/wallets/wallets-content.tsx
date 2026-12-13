@@ -1,5 +1,6 @@
 import { ROUTES } from '@/lib/routes';
 import Link from 'next/link';
+import { LinkButton } from '@/components/ui/LinkButton';
 import { Header } from '@/components/ui/Header';
 
 /** Wallets screen — pure presentational UI (no API / data logic). */
@@ -81,11 +82,9 @@ export function WalletsContent() {
         ))}
 
         <div className="mt-4 flex">
-          <Link
-            href={ROUTES.walletCreate}
-            className="w-full rounded-xl bg-emerald-700 px-4 py-3 text-center text-white font-semibold transition-colors hover:bg-emerald-600">
+          <LinkButton href={ROUTES.walletCreate}>
             + নতুন ওয়ালেট যোগ করুন
-          </Link>
+          </LinkButton>
         </div>
       </div>
     </>

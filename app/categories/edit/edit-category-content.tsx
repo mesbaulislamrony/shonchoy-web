@@ -4,6 +4,8 @@ import { ROUTES } from '@/lib/routes';
 import * as React from 'react';
 import { Header } from '@/components/ui/Header';
 import { Card } from '@/components/ui/Card';
+import { InputField } from '@/components/ui/InputField';
+import { ColorPicker } from '@/components/ui/ColorPicker';
 
 const TYPE_TABS = ['খরচ', 'আয়'];
 const COLORS = ['#d12053', '#c25f00', '#7a4bb0', '#1a6fb5', '#0b8a45'];
@@ -39,29 +41,10 @@ export function EditCategoryContent() {
             ))}
           </div>
 
-          <div className="mb-2 mt-[14px] text-sm text-slate-600">বিষয়ের নাম</div>
-          <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-slate-600">যেমন: ঘর ভাড়া</div>
-
-          <div className="mb-2 mt-[14px] text-sm text-slate-600">মাসিক সীমা (ঐচ্ছিক)</div>
-          <div className="rounded-xl border border-[#d5e0d9] px-[14px] py-3 text-sm text-slate-600">০ টাকা</div>
-
-          <div className="mb-2 mt-[14px] text-sm text-slate-600">বিষয়ের রঙ</div>
-          <div className="flex gap-3">
-            {COLORS.map((c, i) => (
-              <button
-                key={c}
-                type="button"
-                aria-label={`রঙ ${i + 1}`}
-                onClick={() => setSelectedColor(i)}
-                className="h-11 w-11 rounded-full p-0"
-                style={{
-                  background: c,
-                  border: i === selectedColor ? `2px solid ${c}` : '2px solid transparent',
-                  boxShadow: 'inset 0 0 0 3px #fff',
-                }}
-              />
-            ))}
-          </div>
+          <InputField label="বিষয়ের নাম" placeholder="যেমন: ঘর ভাড়া" />
+          <InputField label="মাসিক সীমা (ঐচ্ছিক)" placeholder="০ টাকা" />
+          <div className="mb-2 mt-4 text-sm text-slate-600">বিষয়ের রঙ</div>
+          <ColorPicker colors={COLORS} defaultIndex={selectedColor} />
         </Card>
 
         <div className="mt-4">
