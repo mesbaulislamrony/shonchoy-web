@@ -19,12 +19,12 @@ export function Segmented({ options, defaultIndex = 0, tone = 'emerald', activeI
   const [internalActive, setInternalActive] = React.useState<number>(defaultIndex);
   const active = activeIndex ?? internalActive;
   const selectedClass = {
-    emerald: 'flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-700 text-sm font-semibold text-white',
-    rose: 'flex h-12 flex-1 items-center justify-center rounded-xl bg-red-600 text-sm font-semibold text-white',
+    emerald: 'flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-700 font-semibold text-white',
+    rose: 'flex h-12 flex-1 items-center justify-center rounded-xl bg-red-600 font-semibold text-white',
   };
 
   return (
-    <div className="flex gap-3 rounded-xl bg-slate-200 p-1">
+    <div className="flex gap-3 rounded-xl bg-slate-100 p-1">
       {options.map((option, index) => (
         <button
           key={option.value}
@@ -33,7 +33,7 @@ export function Segmented({ options, defaultIndex = 0, tone = 'emerald', activeI
             setInternalActive(index);
             onChange?.(index);
           }}
-          className={active === index ? selectedClass[tone] : 'flex h-12 flex-1 items-center justify-center rounded-xl text-sm font-semibold text-slate-600'}>
+          className={active === index ? selectedClass[tone] : 'flex h-12 flex-1 items-center justify-center rounded-xl font-semibold'}>
           {option.label}
         </button>
       ))}

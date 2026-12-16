@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import Link from 'next/link';
 import { LinkButton } from '@/components/ui/LinkButton';
 import { ROUTES } from '@/lib/routes';
 import { Card } from '@/components/ui/Card';
@@ -18,9 +17,8 @@ const CATEGORIES = [
     budgetPct: '২৭%',
     amount: '৬,৮০০',
     barWidth: '81%',
-    bg: '#e3f4e9',
-    color: '#0b8a45',
-    barColor: '#0b8a45',
+    tone: 'bg-emerald-100 text-emerald-700',
+    barColor: 'bg-emerald-700',
   },
   {
     letter: 'ব',
@@ -30,9 +28,8 @@ const CATEGORIES = [
     budgetPct: '২১%',
     amount: '৫,২০০',
     barWidth: '63%',
-    bg: '#fdeedd',
-    color: '#c25f00',
-    barColor: '#c25f00',
+    tone: 'bg-orange-100 text-orange-700',
+    barColor: 'bg-orange-700',
   },
   {
     letter: 'য',
@@ -42,9 +39,8 @@ const CATEGORIES = [
     budgetPct: '১৪%',
     amount: '৩,৫৪০',
     barWidth: '42%',
-    bg: '#e2effa',
-    color: '#1a6fb5',
-    barColor: '#1a6fb5',
+    tone: 'bg-sky-100 text-sky-700',
+    barColor: 'bg-sky-700',
   },
   {
     letter: 'ক',
@@ -54,9 +50,8 @@ const CATEGORIES = [
     budgetPct: '১২%',
     amount: '৩,০০০',
     barWidth: '36%',
-    bg: '#efe6f8',
-    color: '#7a4bb0',
-    barColor: '#7a4bb0',
+    tone: 'bg-violet-100 text-violet-700',
+    barColor: 'bg-violet-700',
   },
 ];
 
@@ -72,16 +67,16 @@ export function ExpensesContent() {
             <span className="font-semibold">মাসিক বাজেট</span>
             <span className="font-semibold">২৫,০০০ টাকা</span>
           </div>
-          <div className="my-4 h-3 overflow-hidden rounded-xl bg-emerald-400">
+          <div className="my-4 h-2 overflow-hidden rounded-xl bg-emerald-400">
             <div className="h-full rounded-xl bg-emerald-700" style={{ width: '74%' }} />
           </div>
           <div className="flex justify-between">
             <div>
-              <div className="text-sm">খরচ হয়েছে</div>
+              <div className="">খরচ হয়েছে</div>
               <b>১৮,৫৪০ টাকা</b> <span className="font-semibold">(৭৪%)</span>
             </div>
             <div className="text-right">
-              <div className="text-sm">বাকি আছে</div>
+              <div className="">বাকি আছে</div>
               <b>৬,৪৬০ টাকা</b> <span className="font-semibold">(২৬%)</span>
             </div>
           </div>
@@ -90,14 +85,7 @@ export function ExpensesContent() {
         <Card className="mt-4">
           <div className="flex gap-3 font-semibold">
             {TABS.map((t, i) => (
-              <span
-                key={t}
-                onClick={() => setSelectedTab(i)}
-                className="cursor-pointer"
-                style={{
-                  background: i === selectedTab ? '#fff' : 'rgba(255,255,255,.18)',
-                  color: i === selectedTab ? '#0a6e38' : '#887e7e',
-                }}>
+              <span key={t} onClick={() => setSelectedTab(i)} className={`cursor-pointer rounded-xl px-2 py-1 ${i === selectedTab ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600'}`}>
                 {t}
               </span>
             ))}
@@ -108,24 +96,18 @@ export function ExpensesContent() {
           </div>
           {CATEGORIES.map((c) => (
             <div key={c.name} className="flex items-center gap-3 border-t border-slate-100 py-3">
-              <div
-                className="flex h-10 w-10 items-center justify-center rounded-xl"
-                style={{ background: c.bg, color: c.color }}>
-                {c.letter}
-              </div>
+              <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${c.tone}`}>{c.letter}</div>
               <div className="flex-1">
                 <div className="font-semibold">
                   {c.name}
                   <span className="ml-2 rounded-xl bg-slate-100 px-2">{c.count}</span>
                 </div>
                 <div className="flex gap-3 text-xs font-semibold">
-                  <span className="rounded-xl px-2" style={{ background: c.bg, color: c.color }}>
-                    খরচের {c.totalPct}
-                  </span>
+                  <span className={`rounded-xl px-2 ${c.tone}`}>খরচের {c.totalPct}</span>
                   <span className="rounded-xl bg-slate-100 px-2">বাজেটের {c.budgetPct}</span>
                 </div>
                 <div className="mt-2 h-1 overflow-hidden rounded-xl bg-slate-100">
-                  <div className="h-full rounded-xl" style={{ width: c.barWidth, background: c.barColor }} />
+                  <div className={`h-full rounded-xl ${c.barColor}`} style={{ width: c.barWidth }} />
                 </div>
               </div>
               <b className="">{c.amount}</b>
@@ -143,7 +125,7 @@ export function ExpensesContent() {
               <div className="font-semibold">
                 দুপুরের খাবার<span className="ml-2 rounded-xl bg-slate-100 px-2">খাবার</span>
               </div>
-              <div className="text-sm">আজ, ১৩:১০</div>
+              <div className="">আজ, ১৩:১০</div>
             </div>
             <b className="">১৮০</b>
           </div>
@@ -152,7 +134,7 @@ export function ExpensesContent() {
               <div className="font-semibold">
                 বাস ভাড়া<span className="ml-2 rounded-xl bg-slate-100 px-2">যাতায়াত</span>
               </div>
-              <div className="text-sm">আজ, ০৯:২০</div>
+              <div className="">আজ, ০৯:২০</div>
             </div>
             <b className="">১৮০</b>
           </div>
@@ -161,7 +143,7 @@ export function ExpensesContent() {
               <div className="font-semibold">
                 মোবাইল রিচার্জ<span className="ml-2 rounded-xl bg-slate-100 px-2">বিল ও রিচার্জ</span>
               </div>
-              <div className="text-sm">গতকাল, ২০:৪৫</div>
+              <div className="">গতকাল, ২০:৪৫</div>
             </div>
             <b className="">৩৫০</b>
           </div>

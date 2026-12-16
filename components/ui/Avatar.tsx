@@ -6,9 +6,5 @@ type AvatarProps = {
 };
 
 export function Avatar({ letter, tone = 'emerald' }: AvatarProps) {
-  return (
-    <div className={AVATAR_TONES[tone]}>
-      {letter}
-    </div>
-  );
+  return <div className={AVATAR_TONES[tone]}>{letter}</div>;
 }

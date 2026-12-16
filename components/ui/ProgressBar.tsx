@@ -11,11 +11,8 @@ export function ProgressBar({ percent, tone = 'emerald' }: ProgressBarProps) {
   };
 
   return (
-    <div className="h-2 w-full rounded-full bg-slate-200">
-      <div
-        className={fillClass[tone]}
-        style={{ width: `${clamped}%` }}
-      />
+    <div className="h-2 w-full rounded-full bg-slate-100">
+      <div className={fillClass[tone]} style={{ width: `${clamped}%` }} />
     </div>
   );
 }

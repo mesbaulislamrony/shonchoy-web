@@ -1,13 +1,10 @@
-import { createBrowserSupabaseClient } from "./supabase";
+import { createBrowserSupabaseClient } from './supabase';
 
 /* ─────────────────────────────────────────────────────────────────
    Configuration — per rules/api-guideline.md §4
    Base URL: {SUPABASE_URL}/functions/v1
    ───────────────────────────────────────────────────────────────── */
-const FUNCTIONS_BASE =
-  typeof process !== "undefined" && process.env.NEXT_PUBLIC_SUPABASE_URL
-    ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1`
-    : "";
+const FUNCTIONS_BASE = typeof process !== 'undefined' && process.env.NEXT_PUBLIC_SUPABASE_URL ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1` : '';
 
 /* ─────────────────────────────────────────────────────────────────
    Response envelope types (api-guideline §1)
@@ -61,19 +58,10 @@ export type ApiError = Error & {
   body?: unknown;
 };
 export function isErrorResponse(body: unknown): body is ErrorResponse {
-  return (
-    !!body &&
-    typeof body === "object" &&
-    "success" in body &&
-    (body as { success?: unknown }).success === false
-  );
+  return !!body && typeof body === 'object' && 'success' in body && (body as { success?: unknown }).success === false;
 }
 
-export function createApiError(
-  status: number,
-  message: string,
-  body?: unknown
-): ApiError {
+export function createApiError(status: number, message: string, body?: unknown): ApiError {
   const err = new Error(message) as ApiError;
   err.status = status;
   err.body = body;
@@ -91,22 +79,15 @@ async function resolveToken(): Promise<string | null> {
    Base request
    ───────────────────────────────────────────────────────────────── */
 export type RequestOpts = {
-  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   path: string;
   body?: unknown;
   query?: Record<string, string | number | boolean | null | undefined>;
   noAuth?: boolean;
-  parseAs?: "data" | "paginated" | "mutation" | "auth" | "overview";
+  parseAs?: 'data' | 'paginated' | 'mutation' | 'auth' | 'overview';
 };
 
-export async function request<T = unknown>({
-  method = "GET",
-  path,
-  body,
-  query,
-  noAuth = false,
-  parseAs,
-}: RequestOpts): Promise<T> {
+export async function request<T = unknown>({ method = 'GET', path, body, query, noAuth = false, parseAs }: RequestOpts): Promise<T> {
   const url = new URL(`${FUNCTIONS_BASE}${path}`);
   if (query) {
     for (const [key, value] of Object.entries(query)) {
@@ -116,7 +97,7 @@ export async function request<T = unknown>({
   }
 
   const headers: Record<string, string> = {
-    "Content-Type": "application/json",
+    'Content-Type': 'application/json',
     apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
   };
 
@@ -132,8 +113,8 @@ export async function request<T = unknown>({
   });
 
   let bodyText: unknown = null;
-  const contentType = res.headers.get("content-type") ?? "";
-  if (contentType.includes("application/json")) {
+  const contentType = res.headers.get('content-type') ?? '';
+  if (contentType.includes('application/json')) {
     try {
       bodyText = await res.json();
     } catch {
@@ -143,27 +124,24 @@ export async function request<T = unknown>({
 
   // ── Non-2xx → error envelope ──────────────────────────────────
   if (!res.ok) {
-    const msg =
-      bodyText && isErrorResponse(bodyText)
-        ? bodyText.message
-        : `Request failed with status ${res.status}`;
+    const msg = bodyText && isErrorResponse(bodyText) ? bodyText.message : `Request failed with status ${res.status}`;
     throw createApiError(res.status, msg, bodyText);
   }
 
   // ── 2xx → parse by envelope ───────────────────────────────────
-  if (parseAs === "auth") return bodyText as T;
-  if (parseAs === "overview") return bodyText as T;
-  if (parseAs === "mutation") return bodyText as T;
-  if (parseAs === "paginated") return bodyText as T;
-  if (parseAs === "data") return bodyText as T;
+  if (parseAs === 'auth') return bodyText as T;
+  if (parseAs === 'overview') return bodyText as T;
+  if (parseAs === 'mutation') return bodyText as T;
+  if (parseAs === 'paginated') return bodyText as T;
+  if (parseAs === 'data') return bodyText as T;
 
   // Auto-detect envelope when parseAs is omitted.
-  if (bodyText && typeof bodyText === "object") {
+  if (bodyText && typeof bodyText === 'object') {
     const b = bodyText as Record<string, unknown>;
-    if ("success" in b && "data" in b) return bodyText as T;
-    if ("success" in b && "message" in b) return bodyText as T;
-    if ("data" in b && "meta" in b) return bodyText as T;
-    if ("data" in b) return bodyText as T;
+    if ('success' in b && 'data' in b) return bodyText as T;
+    if ('success' in b && 'message' in b) return bodyText as T;
+    if ('data' in b && 'meta' in b) return bodyText as T;
+    if ('data' in b) return bodyText as T;
   }
   return bodyText as T;
 }

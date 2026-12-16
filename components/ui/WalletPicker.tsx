@@ -20,16 +20,16 @@ type WalletPickerProps = {
   defaultIndex?: number | null;
 };
 
-const COMMON = 'flex h-16 flex-col items-center justify-center rounded-xl border text-sm font-semibold';
+const COMMON = 'cursor-pointer flex h-16 flex-col items-center justify-center rounded-xl border font-semibold';
 
 const TONE_CLASSES: Record<NonNullable<WalletPickerProps['tone']>, { selected: string; idle: string }> = {
   green: {
-    selected: 'border-emerald-700 bg-emerald-100 text-emerald-700',
-    idle: 'border-slate-300 bg-white text-slate-700',
+    selected: 'border-slate-100 bg-emerald-100 text-emerald-700',
+    idle: 'border-slate-100 bg-white',
   },
   rose: {
-    selected: 'border-red-600 bg-red-100 text-red-700',
-    idle: 'border-slate-300 bg-white text-slate-700',
+    selected: 'border-slate-100 bg-red-100 text-red-700',
+    idle: 'border-slate-100 bg-white',
   },
 };
 
@@ -42,14 +42,9 @@ export function WalletPicker({ items = WALLETS, tone = 'green', defaultIndex = n
       {items.map((wallet, index) => {
         const isSelected = selected === index;
         return (
-          <button
-            key={wallet.name}
-            type="button"
-            onClick={() => setSelected(index)}
-            aria-pressed={isSelected}
-            className={`${COMMON} ${isSelected ? toneClasses.selected : toneClasses.idle}`}>
+          <button key={wallet.name} type="button" onClick={() => setSelected(index)} aria-pressed={isSelected} className={`${COMMON} ${isSelected ? toneClasses.selected : toneClasses.idle}`}>
             <span>{wallet.name}</span>
-            <span className="text-xs font-normal text-slate-600">{wallet.balance}</span>
+            <span className="text-xs">{wallet.balance}</span>
           </button>
         );
       })}

@@ -3,32 +3,23 @@
 import * as React from 'react';
 
 type ColorPickerProps = {
+  label?: string;
   colors: string[];
   defaultIndex?: number | null;
 };
 
-export function ColorPicker({ colors, defaultIndex = 0 }: ColorPickerProps) {
+export function ColorPicker({ label, colors, defaultIndex = 0 }: ColorPickerProps) {
   const [selected, setSelected] = React.useState<number | null>(defaultIndex);
 
   return (
-    <div className="flex gap-3">
-      {colors.map((color, index) => {
-        const isSelected = selected === index;
-        return (
-          <button
-            key={color}
-            type="button"
-            aria-label={`রঙ ${index + 1}`}
-            onClick={() => setSelected(index)}
-            className="h-11 w-11 rounded-full p-0"
-            style={{
-              background: color,
-              border: isSelected ? `2px solid ${color}` : '2px solid transparent',
-              boxShadow: 'inset 0 0 0 3px #fff',
-            }}
-          />
-        );
-      })}
+    <div className="flex flex-col gap-3">
+      {label && <div className="">{label}</div>}
+      <div className="flex gap-3">
+        {colors.map((tone, index) => {
+          const isSelected = selected === index;
+          return <button key={tone} type="button" aria-label={`রঙ ${index + 1}`} onClick={() => setSelected(index)} className={`size-12 rounded-full border-4 border-slate-100 p-1 ${tone} ${isSelected ? 'ring-2 ring-slate-100' : ''}`} />;
+        })}
+      </div>
     </div>
   );
 }

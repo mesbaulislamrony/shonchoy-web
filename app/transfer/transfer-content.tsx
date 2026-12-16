@@ -10,7 +10,7 @@ import { WalletPicker, WALLETS } from '@/components/ui/WalletPicker';
 import { ArrowDownUp } from 'lucide-react';
 
 export function WalletTransferContent() {
-  const [selectedTo, setSelectedTo] = React.useState(0);
+  const [selectedTo] = React.useState(0);
   const [selectedQuick, setSelectedQuick] = React.useState(2);
   const [amount, setAmount] = React.useState('');
 
@@ -20,59 +20,45 @@ export function WalletTransferContent() {
       <div className="-mt-12 mx-5">
         <Card>
           <div className="">
-            <div className="text-xs text-slate-600">কোথা থেকে পাঠাবেন</div>
+            <div className="text-xs">কোথা থেকে পাঠাবেন</div>
             <div className="mt-[6px] flex items-center justify-between">
               <div>
-                <div className="text-lg font-bold">বিকাশ</div>
-                <div className="text-xs text-slate-600">•••• ০১৩৪</div>
+                <div className="text-lg font-semibold">বিকাশ</div>
+                <div className="text-xs">•••• ০১৩৪</div>
               </div>
               <div className="text-right">
-                <div className="text-xs text-slate-600">ব্যালেন্স</div>
-                <div className="text-lg font-bold text-emerald-700">২৮,৪০০ টাকা</div>
+                <div className="text-xs">ব্যালেন্স</div>
+                <div className="text-lg font-semibold text-emerald-700">২৮,৪০০ টাকা</div>
               </div>
             </div>
           </div>
 
           <div className="relative z-[2] -my-[10px] flex justify-center">
-            <button
-              type="button"
-              aria-label="ওয়ালেট অদলবদল করুন"
-              className="flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-[#f4f8f5]">
+            <button type="button" aria-label="ওয়ালেট অদলবদল করুন" className="flex size-12 items-center justify-center rounded-full border-4 border-slate-100">
               <ArrowDownUp />
             </button>
           </div>
 
           <div className="">
-            <div className="mb-2 text-xs text-slate-600">কোন ওয়ালেটে পাবে</div>
+            <div className="mb-2 text-xs">কোন ওয়ালেটে পাবে</div>
             <WalletPicker items={WALLETS} defaultIndex={selectedTo} />
           </div>
         </Card>
 
         <Card className="mt-4">
-          <InputField
-            label="ট্রান্সফারের পরিমাণ"
-            placeholder="৫,০০০"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-          />
-          <QuickAmounts
-            selected={selectedQuick}
-            onSelect={(i, a) => {
-              setSelectedQuick(i);
-              setAmount(a);
-            }}
-          />
+          <InputField label="ট্রান্সফারের পরিমাণ" placeholder="৫,০০০" value={amount} onChange={(e) => setAmount(e.target.value)} />
+          <QuickAmounts selected={selectedQuick} onSelect={(i, a) => (setSelectedQuick(i), setAmount(a))} />
           <InputField className="mt-4" label="তারিখ ও সময়" placeholder="আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM" />
           <InputField className="mt-4" label="নোট (ঐচ্ছিক)" placeholder="যেমন: খরচের জন্য" />
         </Card>
 
         <Card className="mt-4">
           <div className="flex justify-between py-[10px]">
-            <span className="text-slate-600">বিকাশ-এ বাকি থাকবে</span>
+            <span className="">বিকাশ-এ বাকি থাকবে</span>
             <b className="text-red-700">২৩,৪০০ টাকা</b>
           </div>
-          <div className="flex justify-between border-t border-[#e8efea] py-[10px]">
-            <span className="text-slate-600">নগদ-এ হবে</span>
+          <div className="flex justify-between border-t border-slate-100 py-[10px]">
+            <span className="">নগদ-এ হবে</span>
             <b className="text-emerald-700">২৪,২৫০ টাকা</b>
           </div>
         </Card>

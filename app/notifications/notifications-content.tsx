@@ -1,5 +1,5 @@
-import { BackLink } from "@/components/ui/BackLink";
-import { ROUTES } from "@/lib/routes";
+import { BackLink } from '@/components/ui/BackLink';
+import { ROUTES } from '@/lib/routes';
 
 type Notif = {
   title: string;
@@ -53,34 +53,25 @@ export function NotificationsContent() {
       <header className="rounded-b-xl px-5 pt-6 pb-[70px] text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.home} />
-          <span className="flex-1 text-lg font-bold">নোটিফিকেশন</span>
-          <button
-            type="button"
-            className="min-h-[44px] border-0 bg-transparent px-1 text-sm font-semibold text-white">
+          <span className="flex-1 text-lg font-semibold">নোটিফিকেশন</span>
+          <button type="button" className="min-h-[44px] border-0 bg-transparent px-1 font-semibold text-white">
             সব পড়া হয়েছে
           </button>
         </div>
-        <div className="mt-3 text-sm opacity-95">২টি নতুন নোটিফিকেশন আছে</div>
+        <div className="mt-3 opacity-95">২টি নতুন নোটিফিকেশন আছে</div>
       </header>
 
       <div className="mx-4 -mt-[38px]">
         {NOTIFICATIONS.map((n) => (
-          <div
-            key={n.title + n.time}
-            className="mt-[10px] rounded-xl px-4 py-[14px] shadow-md"
-            style={{ background: n.isNew ? '#f1faf4' : '#fff' }}>
+          <div key={n.title + n.time} className={`mt-[10px] rounded-xl px-4 py-[14px] shadow-sm ${n.isNew ? 'bg-emerald-50' : 'bg-white'}`}>
             <div className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="truncate text-sm" style={{ fontWeight: n.isNew ? 700 : 600 }}>
-                  {n.title}
-                </span>
-                {n.isNew && (
-                  <span aria-label="নতুন" className="h-[10px] w-[10px] flex-none rounded-full" />
-                )}
+                <span className={`truncate ${n.isNew ? 'font-semibold' : 'font-normal'}`}>{n.title}</span>
+                {n.isNew && <span aria-label="নতুন" className="size-2 flex-none rounded-full bg-emerald-700" />}
               </div>
-              <span className="whitespace-nowrap text-xs text-slate-600">{n.time}</span>
+              <span className="whitespace-nowrap text-xs">{n.time}</span>
             </div>
-            <div className="mt-1 text-xs leading-[1.45] text-slate-600">{n.body}</div>
+            <div className="mt-1 text-xs leading-[1.45]">{n.body}</div>
           </div>
         ))}
       </div>

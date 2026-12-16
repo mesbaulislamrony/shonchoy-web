@@ -1,15 +1,9 @@
-import {
-  request,
-  type DataResponse,
-  type MutationResponse,
-  type PaginatedResponse,
-  paginationParams,
-} from "../api";
+import { request, type DataResponse, type MutationResponse, type PaginatedResponse, paginationParams } from '../api';
 
 /* ─────────────────────────────────────────────────────────────────
    3.9 Bokeya
    ───────────────────────────────────────────────────────────────── */
-export type BokeyaType = "given" | "taken";
+export type BokeyaType = 'given' | 'taken';
 
 export type Bokeya = {
   id: string;
@@ -45,47 +39,47 @@ export type UpdateBokeyaBody = {
 export async function listBokeyas(page = 1, limit = 20, type?: BokeyaType) {
   const { page: p, limit: l } = paginationParams(page, limit);
   return request<PaginatedResponse<Bokeya>>({
-    method: "GET",
-    path: "/bokeya",
+    method: 'GET',
+    path: '/bokeya',
     query: { ...(type ? { type } : {}), page: p, limit: l },
-    parseAs: "paginated",
+    parseAs: 'paginated',
   });
 }
 
 export async function getBokeya(id: string) {
   return request<DataResponse<Bokeya>>({
-    method: "GET",
-    path: "/bokeya",
+    method: 'GET',
+    path: '/bokeya',
     query: { id },
-    parseAs: "data",
+    parseAs: 'data',
   });
 }
 
 export async function createBokeya(body: CreateBokeyaBody) {
   return request<MutationResponse>({
-    method: "POST",
-    path: "/bokeya",
+    method: 'POST',
+    path: '/bokeya',
     body,
-    parseAs: "mutation",
+    parseAs: 'mutation',
   });
 }
 
 export async function updateBokeya(id: string, body: UpdateBokeyaBody) {
   return request<MutationResponse>({
-    method: "PATCH",
-    path: "/bokeya",
+    method: 'PATCH',
+    path: '/bokeya',
     query: { id },
     body,
-    parseAs: "mutation",
+    parseAs: 'mutation',
   });
 }
 
 export async function deleteBokeya(id: string) {
   return request<MutationResponse>({
-    method: "DELETE",
-    path: "/bokeya",
+    method: 'DELETE',
+    path: '/bokeya',
     query: { id },
-    parseAs: "mutation",
+    parseAs: 'mutation',
   });
 }
 
@@ -112,50 +106,40 @@ export type DeleteBokeyaPaymentBody = {
   payment_id: string;
 };
 
-export async function listBokeyaPayments(
-  bokeya_id: string,
-  page = 1,
-  limit = 20
-) {
+export async function listBokeyaPayments(bokeya_id: string, page = 1, limit = 20) {
   const { page: p, limit: l } = paginationParams(page, limit);
   return request<PaginatedResponse<BokeyaPayment>>({
-    method: "GET",
-    path: "/bokeya-payment",
+    method: 'GET',
+    path: '/bokeya-payment',
     query: { bokeya_id, page: p, limit: l },
-    parseAs: "paginated",
+    parseAs: 'paginated',
   });
 }
 
-export async function createBokeyaPayment(
-  bokeya_id: string,
-  body: CreateBokeyaPaymentBody
-) {
+export async function createBokeyaPayment(bokeya_id: string, body: CreateBokeyaPaymentBody) {
   return request<MutationResponse>({
-    method: "POST",
-    path: "/bokeya-payment",
+    method: 'POST',
+    path: '/bokeya-payment',
     query: { bokeya_id },
     body,
-    parseAs: "mutation",
+    parseAs: 'mutation',
   });
 }
 
-export async function deleteBokeyaPayment(
-  bokeya_id: string,
-  body: DeleteBokeyaPaymentBody
-) {
+export async function deleteBokeyaPayment(bokeya_id: string, body: DeleteBokeyaPaymentBody) {
   return request<MutationResponse>({
-    method: "DELETE",
-    path: "/bokeya-payment",
+    method: 'DELETE',
+    path: '/bokeya-payment',
     query: { bokeya_id },
     body,
-    parseAs: "mutation",
+    parseAs: 'mutation',
   });
 }
 
 /* ─────────────────────────────────────────────────────────────────
    3.11 Reports
    ───────────────────────────────────────────────────────────────── */
-export type ReportFilter = "weekly" | "monthly" | "last_7_days";
+export type ReportFilter = 'weekly' | 'monthly' | 'last_7_days';
 
 export type FinanceOverview = {
   total_balance: number;
@@ -179,29 +163,29 @@ export type CategoryReportItem = {
   percentage: number;
 };
 
-export async function getFinanceOverview(filter: ReportFilter = "monthly") {
+export async function getFinanceOverview(filter: ReportFilter = 'monthly') {
   return request<FinanceOverview>({
-    method: "GET",
-    path: "/reports/finance-overview",
+    method: 'GET',
+    path: '/reports/finance-overview',
     query: { filter },
-    parseAs: "overview",
+    parseAs: 'overview',
   });
 }
 
-export async function getIncomeByCategory(filter: ReportFilter = "monthly") {
+export async function getIncomeByCategory(filter: ReportFilter = 'monthly') {
   return request<{ data: CategoryReportItem[] }>({
-    method: "GET",
-    path: "/reports/income-by-category",
+    method: 'GET',
+    path: '/reports/income-by-category',
     query: { filter },
-    parseAs: "data",
+    parseAs: 'data',
   });
 }
 
-export async function getExpenseByCategory(filter: ReportFilter = "monthly") {
+export async function getExpenseByCategory(filter: ReportFilter = 'monthly') {
   return request<{ data: CategoryReportItem[] }>({
-    method: "GET",
-    path: "/reports/expense-by-category",
+    method: 'GET',
+    path: '/reports/expense-by-category',
     query: { filter },
-    parseAs: "data",
+    parseAs: 'data',
   });
 }

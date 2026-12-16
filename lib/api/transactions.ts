@@ -1,29 +1,18 @@
-import {
-  request,
-  type MutationResponse,
-  type PaginatedResponse,
-  paginationParams,
-} from "../api";
+import { request, type MutationResponse, type PaginatedResponse, paginationParams } from '../api';
 
 /* ─────────────────────────────────────────────────────────────────
    3.6 Transactions
    ───────────────────────────────────────────────────────────────── */
 export type Transaction = {
   id: string;
-  type: "deposit" | "withdraw" | "income" | "expense" | "send" | "receive";
+  type: 'deposit' | 'withdraw' | 'income' | 'expense' | 'send' | 'receive';
   amount: number;
   note: string | null;
   occurred_at: string;
   wallets: { id: string; name: string };
 };
 
-export type TransactionType =
-  | "deposit"
-  | "withdraw"
-  | "income"
-  | "expense"
-  | "send"
-  | "receive";
+export type TransactionType = 'deposit' | 'withdraw' | 'income' | 'expense' | 'send' | 'receive';
 
 type BaseTransactionBody = {
   amount: number;
@@ -50,28 +39,28 @@ export type TransferBody = {
 
 export async function deposit(body: DepositBody) {
   return request<MutationResponse>({
-    method: "POST",
-    path: "/transactions/deposit",
+    method: 'POST',
+    path: '/transactions/deposit',
     body,
-    parseAs: "mutation",
+    parseAs: 'mutation',
   });
 }
 
 export async function withdraw(body: WithdrawBody) {
   return request<MutationResponse>({
-    method: "POST",
-    path: "/transactions/withdraw",
+    method: 'POST',
+    path: '/transactions/withdraw',
     body,
-    parseAs: "mutation",
+    parseAs: 'mutation',
   });
 }
 
 export async function transfer(body: TransferBody) {
   return request<MutationResponse>({
-    method: "POST",
-    path: "/transactions/transfer",
+    method: 'POST',
+    path: '/transactions/transfer',
     body,
-    parseAs: "mutation",
+    parseAs: 'mutation',
   });
 }
 
@@ -88,14 +77,14 @@ export async function listTransactions({
 } = {}) {
   const { page: p, limit: l } = paginationParams(page, limit);
   return request<PaginatedResponse<Transaction>>({
-    method: "GET",
-    path: "/transactions",
+    method: 'GET',
+    path: '/transactions',
     query: {
       ...(wallet_id ? { wallet_id } : {}),
       ...(type ? { type } : {}),
       page: p,
       limit: l,
     },
-    parseAs: "paginated",
+    parseAs: 'paginated',
   });
 }

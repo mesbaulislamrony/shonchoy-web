@@ -12,9 +12,5 @@ type TagProps = {
 };
 
 export function Tag({ tone = 'current', children }: TagProps) {
-  return (
-    <span className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-semibold ${TONE_CLASSES[tone]}`}>
-      {children}
-    </span>
-  );
+  return <span className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-semibold ${TONE_CLASSES[tone]}`}>{children}</span>;
 }

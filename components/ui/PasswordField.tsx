@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import { InputField } from './InputField';
-import { Eye } from 'lucide-react';
 
 type PasswordFieldProps = {
   label: string;

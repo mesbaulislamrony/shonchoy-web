@@ -1,10 +1,4 @@
-import {
-  request,
-  type DataResponse,
-  type MutationResponse,
-  type PaginatedResponse,
-  paginationParams,
-} from "../api";
+import { request, type DataResponse, type MutationResponse, type PaginatedResponse, paginationParams } from '../api';
 
 /* ─────────────────────────────────────────────────────────────────
    3.7 Expenses
@@ -36,47 +30,47 @@ export type UpdateExpenseBody = {
 export async function listExpenses(page = 1, limit = 20, category_id?: string) {
   const { page: p, limit: l } = paginationParams(page, limit);
   return request<PaginatedResponse<Expense>>({
-    method: "GET",
-    path: "/expenses",
+    method: 'GET',
+    path: '/expenses',
     query: { ...(category_id ? { category_id } : {}), page: p, limit: l },
-    parseAs: "paginated",
+    parseAs: 'paginated',
   });
 }
 
 export async function getExpense(id: string) {
   return request<DataResponse<Expense>>({
-    method: "GET",
-    path: "/expenses",
+    method: 'GET',
+    path: '/expenses',
     query: { id },
-    parseAs: "data",
+    parseAs: 'data',
   });
 }
 
 export async function createExpense(body: CreateExpenseBody) {
   return request<MutationResponse>({
-    method: "POST",
-    path: "/expenses",
+    method: 'POST',
+    path: '/expenses',
     body,
-    parseAs: "mutation",
+    parseAs: 'mutation',
   });
 }
 
 export async function updateExpense(id: string, body: UpdateExpenseBody) {
   return request<MutationResponse>({
-    method: "PATCH",
-    path: "/expenses",
+    method: 'PATCH',
+    path: '/expenses',
     query: { id },
     body,
-    parseAs: "mutation",
+    parseAs: 'mutation',
   });
 }
 
 export async function deleteExpense(id: string) {
   return request<MutationResponse>({
-    method: "DELETE",
-    path: "/expenses",
+    method: 'DELETE',
+    path: '/expenses',
     query: { id },
-    parseAs: "mutation",
+    parseAs: 'mutation',
   });
 }
 
@@ -100,17 +94,17 @@ export type CreateBudgetBody = {
 
 export async function getBudget() {
   return request<DataResponse<Budget>>({
-    method: "GET",
-    path: "/budgets",
-    parseAs: "data",
+    method: 'GET',
+    path: '/budgets',
+    parseAs: 'data',
   });
 }
 
 export async function createOrUpdateBudget(body: CreateBudgetBody) {
   return request<MutationResponse>({
-    method: "POST",
-    path: "/budgets",
+    method: 'POST',
+    path: '/budgets',
     body,
-    parseAs: "mutation",
+    parseAs: 'mutation',
   });
 }

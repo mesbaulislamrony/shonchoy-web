@@ -14,23 +14,11 @@ type FieldProps = {
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
 };
 
-export function InputField({
-  label,
-  placeholder,
-  value,
-  defaultValue,
-  type = 'text',
-  locked = false,
-  className = '',
-  name,
-  autoComplete,
-  inputMode,
-  onChange,
-}: FieldProps) {
-  const inputClass = locked ? 'bg-slate-200  text-slate-600' : 'bg-white text-slate-700';
+export function InputField({ label, placeholder, value, defaultValue, type = 'text', locked = false, className = '', name, autoComplete, inputMode, onChange }: FieldProps) {
+  const inputClass = locked ? 'bg-slate-100' : 'bg-white';
   return (
     <div className={className}>
-      <label className="mb-1 block text-sm font-normal text-slate-600">{label}</label>
+      <label className="mb-1 block">{label}</label>
       <input
         name={name}
         autoComplete={autoComplete}
@@ -41,7 +29,7 @@ export function InputField({
         placeholder={placeholder}
         disabled={locked}
         onChange={onChange}
-        className={`h-12 w-full rounded-xl border border-slate-300 px-4 font-normal placeholder:text-slate-600 ${inputClass}`}
+        className={`h-12 w-full rounded-xl border border-slate-100 px-4 placeholder:text-slate-400 ${inputClass}`}
       />
     </div>
   );

@@ -1,4 +1,4 @@
-import { request, type AuthResponse } from "../api";
+import { request, type AuthResponse } from '../api';
 
 /* ─────────────────────────────────────────────────────────────────
    3.1 Auth
@@ -16,20 +16,20 @@ export type LoginBody = {
 
 export async function signup(body: SignupBody) {
   return request<AuthResponse>({
-    method: "POST",
-    path: "/auth/signup",
+    method: 'POST',
+    path: '/auth/signup',
     body,
     noAuth: true,
-    parseAs: "auth",
+    parseAs: 'auth',
   });
 }
 
 export async function login(body: LoginBody) {
   return request<AuthResponse>({
-    method: "POST",
-    path: "/auth/login",
+    method: 'POST',
+    path: '/auth/login',
     body,
     noAuth: true,
-    parseAs: "auth",
+    parseAs: 'auth',
   });
 }

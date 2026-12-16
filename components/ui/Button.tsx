@@ -15,18 +15,9 @@ const VARIANT_CLASSES: Record<NonNullable<ButtonProps['variant']>, string> = {
   danger: 'bg-red-600 text-white',
 };
 
-export function Button({
-  variant = 'primary',
-  loading = false,
-  disabled = false,
-  children,
-  ...props
-}: ButtonProps) {
+export function Button({ variant = 'primary', loading = false, disabled = false, children, ...props }: ButtonProps) {
   return (
-    <button
-      className={`mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl px-4 text-sm font-semibold ${VARIANT_CLASSES[variant]}`}
-      disabled={disabled || loading}
-      {...props}>
+    <button className={`mt-4 inline-flex h-12 w-full items-center justify-center rounded-xl px-4 font-semibold ${VARIANT_CLASSES[variant]}`} disabled={disabled || loading} {...props}>
       {loading ? (
         <span className="flex items-center gap-3">
           <LoaderCircle />

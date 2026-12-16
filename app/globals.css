@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 html {
   line-height: normal;
@@ -6,6 +6,6 @@ html {
 
 body {
   margin: 0;
-  background: #dfe8e2;
-  color: #14291c;
+  background: rgb(223 232 226);
+  color: rgb(69 85 108);
 }

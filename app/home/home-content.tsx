@@ -29,33 +29,27 @@ export function HomeContent() {
           <div className="mt-4 flex text-center items-center justify-between gap-3">
             <div className="">
               <div className="">আয়</div>
-              <div className="text-sm font-semibold text-emerald-700">৩০,০০০</div>
+              <div className="font-semibold text-emerald-700">৩০,০০০</div>
             </div>
             <div className="">
               <div className="">খরচ</div>
-              <div className="text-sm font-semibold text-red-600">২৫০</div>
+              <div className="font-semibold text-red-600">২৫০</div>
             </div>
             <div className="">
               <div className="">সঞ্চয়</div>
-              <div className="text-sm font-semibold text-red-600">২৯,৪৬০</div>
+              <div className="font-semibold text-red-600">২৯,৪৬০</div>
             </div>
           </div>
         </Card>
 
         <div className="mt-4 flex gap-3">
-          <Link
-            href={ROUTES.deposit}
-            className="flex py-4 flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md">
+          <Link href={ROUTES.deposit} className="flex py-4 flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md">
             <ArrowUpToLine /> টাকা জমা
           </Link>
-          <Link
-            href={ROUTES.withdraw}
-            className="flex py-4 flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md">
+          <Link href={ROUTES.withdraw} className="flex py-4 flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md">
             <ArrowUpToLine /> টাকা তুলুন
           </Link>
-          <Link
-            href={ROUTES.transfer}
-            className="flex py-4 flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md">
+          <Link href={ROUTES.transfer} className="flex py-4 flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md">
             <ArrowRightLeft /> ট্রান্সফার
           </Link>
         </div>
@@ -64,9 +58,7 @@ export function HomeContent() {
           <Card>
             <div className="flex items-center justify-between">
               <h2 className="font-semibold">এই মাসের খরচ</h2>
-              <span className="rounded-xl bg-red-100 px-2 py-1 text-xs font-semibold text-red-700">
-                বাজেটের ৭৪%
-              </span>
+              <span className="rounded-xl bg-red-100 px-2 py-1 text-xs font-semibold text-red-700">বাজেটের ৭৪%</span>
             </div>
             <div className="mt-1">৳ ১৮,৫৪০ / ২৫,০০০</div>
             <div className="mt-2">
@@ -83,9 +75,7 @@ export function HomeContent() {
                 </div>
               ))}
             </div>
-            <Link
-              href={ROUTES.expense}
-              className="mt-4 flex h-12 items-center justify-center gap-3 font-semibold text-emerald-700">
+            <Link href={ROUTES.expense} className="mt-4 flex h-12 items-center justify-center gap-3 font-semibold text-emerald-700">
               সব বিষয় দেখুন <ChevronRight />
             </Link>
           </Card>
@@ -103,10 +93,7 @@ export function HomeContent() {
               <article key={transaction.title} className="rounded-xl bg-white p-4 shadow-md">
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-semibold">{transaction.title}</span>
-                  <strong
-                    className={transaction.positive ? 'font-semibold text-emerald-700' : 'font-semibold text-red-600'}>
-                    {transaction.amount}
-                  </strong>
+                  <strong className={transaction.positive ? 'font-semibold text-emerald-700' : 'font-semibold text-red-600'}>{transaction.amount}</strong>
                 </div>
                 <div className="mt-1 text-xs">{transaction.details}</div>
               </article>
