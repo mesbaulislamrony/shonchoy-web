@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="bn" className={`${hindSiliguri.variable} h-full antialiased`}>
-      <body className={`${hindSiliguri.variable} antialiased`}>{children}</body>
+      <body className={hindSiliguri.variable}>{children}</body>
     </html>
   );
 }

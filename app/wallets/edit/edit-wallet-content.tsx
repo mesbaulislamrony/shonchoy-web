@@ -8,7 +8,7 @@ import { InputField } from '@/components/ui/InputField';
 import { SwitchField } from '@/components/ui/SwitchField';
 import { Header } from '@/components/ui/Header';
 
-const COLORS = ['bg-red-500', 'bg-orange-500', 'bg-slate-500', 'bg-sky-500', 'bg-emerald-600'];
+const COLORS = ['bg-red-600', 'bg-emerald-700', 'bg-emerald-100', 'bg-slate-300'];
 
 export function EditWalletContent() {
   const [selectedColor] = React.useState(0);
@@ -18,7 +18,7 @@ export function EditWalletContent() {
     <>
       <Header title="ওয়ালেট সম্পাদনা" subtitle="নাম, নম্বর, রঙ আর প্রধান ওয়ালেট বদলাতে পারবেন" backHref="/wallets" />
 
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card>
           <div className="flex flex-col gap-3">
             <InputField label="ওয়ালেটের নাম" type="text" name="name" placeholder="যেমন: আমার বিকাশ" />

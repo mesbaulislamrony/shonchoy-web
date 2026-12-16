@@ -12,7 +12,7 @@ type ButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'classNam
 
 const VARIANT_CLASSES: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary: 'bg-emerald-700 text-white',
-  danger: 'bg-red-600 text-white',
+  danger: 'border border-slate-100 bg-white text-red-600',
 };
 
 export function Button({ variant = 'primary', loading = false, disabled = false, children, ...props }: ButtonProps) {

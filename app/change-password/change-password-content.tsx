@@ -10,30 +10,30 @@ export function ChangePasswordContent() {
   return (
     <>
       <Header title="পাসওয়ার্ড পরিবর্তন" subtitle="নিরাপত্তার জন্য নতুন পাসওয়ার্ড বেছে নিন" backHref={ROUTES.profile} />
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card className="">
-          <InputField className="mt-[6px]" label="বর্তমান পাসওয়ার্ড" type="password" name="currentPassword" autoComplete="current-password" defaultValue="••••••••" />
-          <div className="mt-[6px] flex justify-end">
+          <InputField className="mt-2" label="বর্তমান পাসওয়ার্ড" type="password" name="currentPassword" autoComplete="current-password" defaultValue="••••••••" />
+          <div className="mt-2 flex justify-end">
             <span className="py-2 text-xs font-semibold text-emerald-700">পাসওয়ার্ড ভুলে গেছেন?</span>
           </div>
         </Card>
 
         <Card className="mt-4">
-          <InputField className="mt-[14px]" label="নতুন পাসওয়ার্ড" type="password" name="newPassword" autoComplete="new-password" defaultValue="••••••••••" />
-          <InputField className="mt-[14px]" label="নতুন পাসওয়ার্ড আবার দিন" type="password" name="confirmPassword" autoComplete="new-password" defaultValue="••••••••••" />
+          <InputField className="mt-4" label="নতুন পাসওয়ার্ড" type="password" name="newPassword" autoComplete="new-password" defaultValue="••••••••••" />
+          <InputField className="mt-4" label="নতুন পাসওয়ার্ড আবার দিন" type="password" name="confirmPassword" autoComplete="new-password" defaultValue="••••••••••" />
         </Card>
 
         <Card className="mt-4">
           <div className="mb-1 font-semibold">পাসওয়ার্ডে যা থাকতে হবে</div>
-          <div className="flex items-center gap-3 py-[5px]">
+          <div className="flex items-center gap-3 py-1">
             <Eye />
             কমপক্ষে ৬টি অক্ষর
           </div>
-          <div className="flex items-center gap-3 py-[5px]">
+          <div className="flex items-center gap-3 py-1">
             <Eye />
             নতুন ও আবার দেওয়া পাসওয়ার্ড মিলতে হবে
           </div>
-          <div className="flex items-center gap-3 py-[5px]">
+          <div className="flex items-center gap-3 py-1">
             <Eye />
             বর্তমান পাসওয়ার্ড থেকে আলাদা হতে হবে
           </div>

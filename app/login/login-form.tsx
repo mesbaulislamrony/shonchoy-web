@@ -9,7 +9,7 @@ import { InputField } from '@/components/ui/InputField';
 export function LoginForm() {
   return (
     <>
-      <header className="rounded-b-xl bg-emerald-700 px-4 pb-24 pt-4 text-white">
+      <header className="rounded-xl bg-emerald-700 px-4 pb-4 pt-4 text-white">
         <div className="flex items-center gap-3">
           <Wallet aria-hidden="true" />
           <h1 className="flex-1 text-lg font-semibold">স্বাগতম</h1>
@@ -17,7 +17,7 @@ export function LoginForm() {
         <p className="mt-3">সঞ্চয়-এ আপনার অ্যাকাউন্টে লগইন করুন</p>
       </header>
 
-      <Card className="-mt-12 mx-5">
+      <Card className="-mt-4 mx-4">
         <form noValidate>
           <InputField className="" label="ইমেইল" type="email" name="email" autoComplete="email" inputMode="email" placeholder="name@example.com" />
           <InputField className="mt-4" label="পাসওয়ার্ড" type="password" name="password" autoComplete="current-password" placeholder="••••••••" />

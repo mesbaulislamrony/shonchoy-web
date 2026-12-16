@@ -20,7 +20,7 @@ export function DepositContent() {
   return (
     <>
       <Header title="টাকা জমা দিন" subtitle="ওয়ালেটে টাকা যোগ করুন" backHref="/home" />
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card>
           <div className="mb-2">কোন ওয়ালেটে জমা হবে</div>
           <WalletPicker items={WALLETS} defaultIndex={selectedWallet} />
@@ -34,11 +34,11 @@ export function DepositContent() {
           <InputField className="mt-4" label="নোট (ঐচ্ছিক)" placeholder="যেমন: অক্টোবর মাসের বেতন" />
         </Card>
         <Card className="mt-4">
-          <div className="flex justify-between py-[10px]">
+          <div className="flex justify-between py-2">
             <span className="">জমার পরিমাণ</span>
             <b className="text-slate-600">৬,০০০ টাকা</b>
           </div>
-          <div className="flex justify-between border-t border-slate-100 py-[10px]">
+          <div className="flex justify-between border-t border-slate-100 py-2">
             <span className="">জমার পর বিকাশ ব্যালেন্স</span>
             <b className="text-emerald-700">৩৪,৪০০ টাকা</b>
           </div>

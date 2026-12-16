@@ -28,8 +28,7 @@ const CATEGORIES = [
     budgetPct: '২১%',
     amount: '৫,২০০',
     barWidth: '63%',
-    tone: 'bg-orange-100 text-orange-700',
-    barColor: 'bg-orange-700',
+    tone: 'bg-emerald-100 text-emerald-700',
   },
   {
     letter: 'য',
@@ -39,8 +38,7 @@ const CATEGORIES = [
     budgetPct: '১৪%',
     amount: '৩,৫৪০',
     barWidth: '42%',
-    tone: 'bg-sky-100 text-sky-700',
-    barColor: 'bg-sky-700',
+    tone: 'bg-emerald-100 text-emerald-700',
   },
   {
     letter: 'ক',
@@ -50,8 +48,7 @@ const CATEGORIES = [
     budgetPct: '১২%',
     amount: '৩,০০০',
     barWidth: '36%',
-    tone: 'bg-violet-100 text-violet-700',
-    barColor: 'bg-violet-700',
+    tone: 'bg-emerald-100 text-emerald-700',
   },
 ];
 
@@ -61,13 +58,13 @@ export function ExpensesContent() {
   return (
     <>
       <Header title="মোট খরচ" subtitle="১৮,৫৪০ টাকা" />
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card className="">
           <div className="flex items-baseline justify-between">
             <span className="font-semibold">মাসিক বাজেট</span>
             <span className="font-semibold">২৫,০০০ টাকা</span>
           </div>
-          <div className="my-4 h-2 overflow-hidden rounded-xl bg-emerald-400">
+          <div className="my-4 h-2 overflow-hidden rounded-xl bg-slate-100">
             <div className="h-full rounded-xl bg-emerald-700" style={{ width: '74%' }} />
           </div>
           <div className="flex justify-between">
@@ -96,7 +93,7 @@ export function ExpensesContent() {
           </div>
           {CATEGORIES.map((c) => (
             <div key={c.name} className="flex items-center gap-3 border-t border-slate-100 py-3">
-              <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${c.tone}`}>{c.letter}</div>
+              <div className={`flex size-12 items-center justify-center rounded-xl ${c.tone}`}>{c.letter}</div>
               <div className="flex-1">
                 <div className="font-semibold">
                   {c.name}
@@ -107,7 +104,7 @@ export function ExpensesContent() {
                   <span className="rounded-xl bg-slate-100 px-2">বাজেটের {c.budgetPct}</span>
                 </div>
                 <div className="mt-2 h-1 overflow-hidden rounded-xl bg-slate-100">
-                  <div className={`h-full rounded-xl ${c.barColor}`} style={{ width: c.barWidth }} />
+                  <div className="h-full rounded-xl bg-emerald-700" style={{ width: c.barWidth }} />
                 </div>
               </div>
               <b className="">{c.amount}</b>

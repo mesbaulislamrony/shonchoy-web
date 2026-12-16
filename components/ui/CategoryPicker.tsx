@@ -23,11 +23,7 @@ export function CategoryPicker({ categories, selected, onSelect }: CategoryPicke
         const isSelected = i === selected;
         if (typeof c === 'string') {
           return (
-            <button
-              key={c}
-              type="button"
-              onClick={() => onSelect(i)}
-              className={`inline-flex min-h-[40px] items-center rounded-xl border border-slate-100 px-[14px] ${isSelected ? 'bg-emerald-50 text-emerald-700' : 'bg-white'}`}>
+            <button key={c} type="button" onClick={() => onSelect(i)} className={`inline-flex h-12 items-center rounded-xl border border-slate-100 px-4 ${isSelected ? 'bg-emerald-50 text-emerald-700' : 'bg-white'}`}>
               {c}
             </button>
           );
@@ -37,8 +33,8 @@ export function CategoryPicker({ categories, selected, onSelect }: CategoryPicke
             key={c.name}
             type="button"
             onClick={() => onSelect(i)}
-            className={`flex min-h-[84px] flex-col items-center justify-center gap-3 rounded-xl border border-slate-100 p-1 text-xs font-semibold ${isSelected ? 'bg-emerald-50' : 'bg-white'}`}>
-            {c.letter && <span className={`flex h-[38px] w-[38px] items-center justify-center rounded-full font-semibold ${c.tone ?? 'bg-slate-100'}`}>{c.letter}</span>}
+            className={`flex h-16 flex-col items-center justify-center gap-2 rounded-xl border border-slate-100 p-1 text-xs font-semibold ${isSelected ? 'bg-emerald-50' : 'bg-white'}`}>
+            {c.letter && <span className={`flex size-12 items-center justify-center rounded-full font-semibold ${c.tone ?? 'bg-slate-100'}`}>{c.letter}</span>}
             {c.name}
           </button>
         );

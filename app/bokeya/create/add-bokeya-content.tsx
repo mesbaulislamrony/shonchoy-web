@@ -17,7 +17,7 @@ export function AddBokeyaContent() {
   return (
     <>
       <Header title="নতুন বকেয়া যোগ করুন" subtitle="কার কাছে কত পাবেন, কাকে কত দেবেন" backHref="/bokeya" />
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card className="mt-4">
           <Segmented options={options} activeIndex={tab} onChange={setTab} />
           <InputField className="mt-4" label="ব্যক্তির নাম" placeholder="যেমন: করিম হোসেন" />

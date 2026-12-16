@@ -17,7 +17,7 @@ export function ColorPicker({ label, colors, defaultIndex = 0 }: ColorPickerProp
       <div className="flex gap-3">
         {colors.map((tone, index) => {
           const isSelected = selected === index;
-          return <button key={tone} type="button" aria-label={`রঙ ${index + 1}`} onClick={() => setSelected(index)} className={`size-12 rounded-full border-4 border-slate-100 p-1 ${tone} ${isSelected ? 'ring-2 ring-slate-100' : ''}`} />;
+          return <button key={tone} type="button" aria-label={`রঙ ${index + 1}`} onClick={() => setSelected(index)} className={`size-12 rounded-full border border-slate-100 p-1 ${tone} ${isSelected ? 'ring-2 ring-emerald-700' : ''}`} />;
         })}
       </div>
     </div>

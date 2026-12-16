@@ -10,10 +10,10 @@ export function EditProfileContent() {
   return (
     <>
       <Header title="প্রোফাইল সম্পাদনা" subtitle="নাম, ছবি আর ভাষা বদলাতে পারবেন" backHref={ROUTES.profile} />
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card>
           <div className="flex justify-center">
-            <div className="flex size-20 items-center justify-center rounded-full bg-emerald-100 text-2xl font-semibold text-emerald-700">র</div>
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-2xl font-semibold text-emerald-700">র</div>
           </div>
 
           <InputField className="mt-4" label="নাম" placeholder="রাফি আহমেদ" />

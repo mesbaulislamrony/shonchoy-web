@@ -2,7 +2,7 @@ type TagTone = 'current' | 'partial' | 'paid';
 
 const TONE_CLASSES: Record<TagTone, string> = {
   current: 'bg-emerald-100 text-emerald-700',
-  partial: 'bg-red-100 text-red-700',
+  partial: 'bg-red-600 text-white',
   paid: 'bg-emerald-100 text-emerald-700',
 };
 

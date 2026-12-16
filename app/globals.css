@@ -1,11 +1,12 @@
 @import 'tailwindcss';
 
-html {
-  line-height: normal;
-}
+@layer base {
+  body {
+    @apply bg-slate-100 text-slate-900 text-sm font-normal;
+  }
 
-body {
-  margin: 0;
-  background: rgb(223 232 226);
-  color: rgb(69 85 108);
+  :focus-visible {
+    outline: 2px solid var(--color-emerald-700);
+    outline-offset: 2px;
+  }
 }

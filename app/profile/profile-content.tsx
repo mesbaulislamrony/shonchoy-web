@@ -13,19 +13,19 @@ export function ProfileContent() {
 
   return (
     <>
-      <header className="rounded-b-xl bg-emerald-700 px-4 pb-24 pt-4 text-white">
+      <header className="rounded-xl bg-emerald-700 px-4 pb-4 pt-4 text-white">
         <div className="flex items-center gap-3">
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-2xl font-semibold text-emerald-700">র</div>
           <div className="flex-1">
-            <div className="text-xl font-bold">রাফি আহমেদ</div>
-            <div className="text-xs opacity-95">rafi@example.com</div>
+            <div className="text-lg font-semibold">রাফি আহমেদ</div>
+            <div className="text-xs">rafi@example.com</div>
           </div>
-          <Link href={ROUTES.profileEdit} aria-label="প্রোফাইল সম্পাদনা" className="flex h-11 w-11 items-center justify-center rounded-xl border-0 bg-white/[0.18]">
+          <Link href={ROUTES.profileEdit} aria-label="প্রোফাইল সম্পাদনা" className="flex size-12 items-center justify-center rounded-xl bg-white text-emerald-700">
             <Pencil />
           </Link>
         </div>
       </header>
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card className="flex text-center items-center justify-between gap-3">
           <div className="">
             <div className="">মোট ব্যালেন্স</div>
@@ -44,41 +44,33 @@ export function ProfileContent() {
         <Card className="mt-4">
           <div className="pb-3 text-emerald-700 font-semibold">ম্যানেজ করুন</div>
           <div className="flex items-center gap-3 border-t border-slate-100 py-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">ও</div>
+            <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-100">ও</div>
             <div className="flex-1">
-              <Link href={ROUTES.wallets} className="hover:underline">
-                আমার ওয়ালেট
-              </Link>
+              <Link href={ROUTES.wallets}>আমার ওয়ালেট</Link>
             </div>
             <span className="">৪টি</span>
             <ChevronRight />
           </div>
           <div className="flex items-center gap-3 border-t border-slate-100 py-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">খ</div>
+            <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-100">খ</div>
             <div className="flex-1">
-              <Link href={ROUTES.categories} className="hover:underline">
-                খরচের বিষয়
-              </Link>
+              <Link href={ROUTES.categories}>খরচের বিষয়</Link>
             </div>
             <span className="">৮টি</span>
             <ChevronRight />
           </div>
           <div className="flex items-center gap-3 border-t border-slate-100 py-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">ব</div>
+            <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-100">ব</div>
             <div className="flex-1">
-              <Link href={ROUTES.budget} className="hover:underline">
-                মাসিক বাজেট
-              </Link>
+              <Link href={ROUTES.budget}>মাসিক বাজেট</Link>
             </div>
             <span className="">২৫,০০০ টাকা</span>
             <ChevronRight />
           </div>
           <div className="flex items-center gap-3 border-t border-slate-100 py-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">ব</div>
+            <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-100">ব</div>
             <div className="flex-1">
-              <Link href={ROUTES.bokeya} className="hover:underline">
-                বকেয়া হিসাব
-              </Link>
+              <Link href={ROUTES.bokeya}>বকেয়া হিসাব</Link>
             </div>
             <span className="">২৫,০০০ টাকা</span>
             <ChevronRight />
@@ -89,7 +81,7 @@ export function ProfileContent() {
           <div className="pb-3 text-emerald-700 font-semibold">সেটিংস</div>
           <div className="flex items-center gap-3 border-t border-slate-100 py-3">
             <div className="flex-1">নোটিফিকেশন</div>
-            <SwitchField checked={true} onChange={() => {}} label="চালু" />
+            <SwitchField checked={notifications} onChange={setNotifications} label="চালু" />
           </div>
           <div className="flex items-center gap-3 border-t border-slate-100 py-3">
             <div className="flex-1">ভাষা</div>
@@ -98,9 +90,7 @@ export function ProfileContent() {
           </div>
           <div className="flex items-center gap-3 border-t border-slate-100 py-3">
             <div className="flex-1">
-              <Link href={ROUTES.changePassword} className="hover:underline">
-                পাসওয়ার্ড ও নিরাপত্তা
-              </Link>
+              <Link href={ROUTES.changePassword}>পাসওয়ার্ড ও নিরাপত্তা</Link>
             </div>
             <span className="" />
             <ChevronRight />

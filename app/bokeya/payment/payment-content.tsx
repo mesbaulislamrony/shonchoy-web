@@ -12,7 +12,7 @@ export function PaymentContent() {
   return (
     <>
       <Header title="টাকা পরিশোধ করুন" subtitle="কার কাছে কত পাবেন, কাকে কত দেবেন" backHref="/bokeya" />
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card className="">
           <div className="flex items-center gap-3">
             <Avatar letter="ম" tone="violet" />
@@ -35,7 +35,7 @@ export function PaymentContent() {
           <InputField label="পরিশোধের পরিমাণ" placeholder="২,০০০" />
           <div className="mb-2 mt-4">কোন ওয়ালেট থেকে পরিশোধ করবেন</div>
           <WalletPicker items={WALLETS} defaultIndex={0} tone="rose" />
-          <div className="mt-2 text-xs font-semibold text-red-700">বিকাশ থেকে ২,০০০ টাকা কমবে</div>
+          <div className="mt-2 text-xs font-semibold text-red-600">বিকাশ থেকে ২,০০০ টাকা কমবে</div>
           <InputField className="mt-4" label="তারিখ" placeholder="আজ, ১৭ অক্টোবর ২০২৬" />
           <InputField className="mt-4" label="নোট (ঐচ্ছিক)" placeholder="যেমন: কিস্তির টাকা" />
         </Card>

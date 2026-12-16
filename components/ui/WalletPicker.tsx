@@ -28,7 +28,7 @@ const TONE_CLASSES: Record<NonNullable<WalletPickerProps['tone']>, { selected: s
     idle: 'border-slate-100 bg-white',
   },
   rose: {
-    selected: 'border-slate-100 bg-red-100 text-red-700',
+    selected: 'border-slate-100 bg-red-600 text-white',
     idle: 'border-slate-100 bg-white',
   },
 };

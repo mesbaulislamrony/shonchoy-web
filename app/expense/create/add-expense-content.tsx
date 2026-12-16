@@ -11,12 +11,12 @@ import { QuickAmounts } from '@/components/ui/QuickAmounts';
 
 const CATEGORIES = [
   { letter: 'খ', name: 'খাবার', tone: 'bg-emerald-100 text-emerald-700' },
-  { letter: 'ব', name: 'বিল ও রিচার্জ', tone: 'bg-orange-100 text-orange-700' },
-  { letter: 'য', name: 'যাতায়াত', tone: 'bg-sky-100 text-sky-700' },
-  { letter: 'ক', name: 'কেনাকাটা', tone: 'bg-violet-100 text-violet-700' },
-  { letter: 'স', name: 'স্বাস্থ্য', tone: 'bg-red-100 text-red-700' },
-  { letter: 'শ', name: 'শিক্ষা', tone: 'bg-teal-100 text-teal-700' },
-  { letter: 'ব', name: 'বিনোদন', tone: 'bg-pink-100 text-pink-700' },
+  { letter: 'ব', name: 'বিল ও রিচার্জ', tone: 'bg-emerald-100 text-emerald-700' },
+  { letter: 'য', name: 'যাতায়াত', tone: 'bg-emerald-100 text-emerald-700' },
+  { letter: 'ক', name: 'কেনাকাটা', tone: 'bg-emerald-100 text-emerald-700' },
+  { letter: 'স', name: 'স্বাস্থ্য', tone: 'bg-emerald-100 text-emerald-700' },
+  { letter: 'শ', name: 'শিক্ষা', tone: 'bg-emerald-100 text-emerald-700' },
+  { letter: 'ব', name: 'বিনোদন', tone: 'bg-emerald-100 text-emerald-700' },
   { letter: 'অ', name: 'অন্যান্য', tone: 'bg-slate-100' },
 ];
 
@@ -28,7 +28,7 @@ export function AddExpenseContent() {
   return (
     <>
       <Header title="খরচ যোগ করুন" subtitle="কত টাকা, কোন বিষয়ে খরচ করলেন লিখে রাখুন" backHref={ROUTES.expense} />
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card>
           <InputField label="খরচের পরিমাণ" placeholder="৫০০" value={amount} onChange={(e) => setAmount(e.target.value)} />
           <QuickAmounts selected={selectedQuick} onSelect={(i, a) => (setSelectedQuick(i), setAmount(a))} />

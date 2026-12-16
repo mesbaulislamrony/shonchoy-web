@@ -19,11 +19,11 @@ export function MonthlyBudgetContent() {
     <>
       <Header title="মাসিক বাজেট" subtitle="প্রতি মাসে কত টাকা খরচ করবেন ঠিক করুন" backHref="/profile" />
 
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card className="">
           <InputField label="মাসিক বাজেট" placeholder="25,000" value={amount} onChange={(e) => setAmount(e.target.value)} />
           <QuickAmounts selected={selectedQuick} onSelect={(i, a) => (setSelectedQuick(i), setAmount(a))} />
-          <div className="mt-4 rounded-xl bg-emerald-100 px-4 py-3 text-emerald-700 font-semibold">দিনে গড়ে ৮৩৩ টাকা খরচ করতে পারবেন</div>
+          <div className="mt-4 rounded-xl bg-emerald-100 px-4 py-3 font-semibold text-emerald-700">দিনে গড়ে ৮৩৩ টাকা খরচ করতে পারবেন</div>
         </Card>
 
         <Card className="mt-4">
@@ -31,7 +31,7 @@ export function MonthlyBudgetContent() {
             <span className="">এই মাসের অবস্থা</span>
             <span className="">১৮,৫৪০ / ২৫,০০০</span>
           </div>
-          <div className="my-3 h-3 overflow-hidden rounded-full bg-slate-100">
+          <div className="my-3 h-2 overflow-hidden rounded-full bg-slate-100">
             <div className="h-full rounded-full bg-emerald-700" style={{ width: '74%' }} />
           </div>
           <div className="flex justify-between">

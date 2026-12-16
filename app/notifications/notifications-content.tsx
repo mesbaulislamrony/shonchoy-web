@@ -50,28 +50,28 @@ const NOTIFICATIONS: Notif[] = [
 export function NotificationsContent() {
   return (
     <>
-      <header className="rounded-b-xl px-5 pt-6 pb-[70px] text-white">
+      <header className="rounded-xl bg-emerald-700 px-4 pt-4 pb-4 text-white">
         <div className="flex items-center gap-3">
           <BackLink href={ROUTES.home} />
           <span className="flex-1 text-lg font-semibold">নোটিফিকেশন</span>
-          <button type="button" className="min-h-[44px] border-0 bg-transparent px-1 font-semibold text-white">
+          <button type="button" className="h-12 px-2 font-semibold text-white">
             সব পড়া হয়েছে
           </button>
         </div>
-        <div className="mt-3 opacity-95">২টি নতুন নোটিফিকেশন আছে</div>
+        <div className="mt-3">২টি নতুন নোটিফিকেশন আছে</div>
       </header>
 
-      <div className="mx-4 -mt-[38px]">
+      <div className="mx-4 -mt-4">
         {NOTIFICATIONS.map((n) => (
-          <div key={n.title + n.time} className={`mt-[10px] rounded-xl px-4 py-[14px] shadow-sm ${n.isNew ? 'bg-emerald-50' : 'bg-white'}`}>
+          <div key={n.title + n.time} className={`mt-2 rounded-xl px-4 py-4 shadow-md ${n.isNew ? 'bg-emerald-50' : 'bg-white'}`}>
             <div className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
-                <span className={`truncate ${n.isNew ? 'font-semibold' : 'font-normal'}`}>{n.title}</span>
+                <span className={`truncate ${n.isNew ? 'font-semibold' : ''}`}>{n.title}</span>
                 {n.isNew && <span aria-label="নতুন" className="size-2 flex-none rounded-full bg-emerald-700" />}
               </div>
               <span className="whitespace-nowrap text-xs">{n.time}</span>
             </div>
-            <div className="mt-1 text-xs leading-[1.45]">{n.body}</div>
+            <div className="mt-1 text-xs">{n.body}</div>
           </div>
         ))}
       </div>

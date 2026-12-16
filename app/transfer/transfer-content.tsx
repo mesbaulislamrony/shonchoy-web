@@ -17,11 +17,11 @@ export function WalletTransferContent() {
   return (
     <>
       <Header title="ওয়ালেট ট্রান্সফার" subtitle="এক ওয়ালেট থেকে অন্য ওয়ালেটে টাকা সরান" backHref="/home" />
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card>
           <div className="">
             <div className="text-xs">কোথা থেকে পাঠাবেন</div>
-            <div className="mt-[6px] flex items-center justify-between">
+            <div className="mt-2 flex items-center justify-between">
               <div>
                 <div className="text-lg font-semibold">বিকাশ</div>
                 <div className="text-xs">•••• ০১৩৪</div>
@@ -33,8 +33,8 @@ export function WalletTransferContent() {
             </div>
           </div>
 
-          <div className="relative z-[2] -my-[10px] flex justify-center">
-            <button type="button" aria-label="ওয়ালেট অদলবদল করুন" className="flex size-12 items-center justify-center rounded-full border-4 border-slate-100">
+          <div className="relative -my-2 flex justify-center">
+            <button type="button" aria-label="ওয়ালেট অদলবদল করুন" className="flex size-12 items-center justify-center rounded-full border border-slate-100 bg-white">
               <ArrowDownUp />
             </button>
           </div>
@@ -53,11 +53,11 @@ export function WalletTransferContent() {
         </Card>
 
         <Card className="mt-4">
-          <div className="flex justify-between py-[10px]">
+          <div className="flex justify-between py-2">
             <span className="">বিকাশ-এ বাকি থাকবে</span>
-            <b className="text-red-700">২৩,৪০০ টাকা</b>
+            <b className="text-red-600">২৩,৪০০ টাকা</b>
           </div>
-          <div className="flex justify-between border-t border-slate-100 py-[10px]">
+          <div className="flex justify-between border-t border-slate-100 py-2">
             <span className="">নগদ-এ হবে</span>
             <b className="text-emerald-700">২৪,২৫০ টাকা</b>
           </div>

@@ -18,7 +18,7 @@ export function InputField({ label, placeholder, value, defaultValue, type = 'te
   const inputClass = locked ? 'bg-slate-100' : 'bg-white';
   return (
     <div className={className}>
-      <label className="mb-1 block">{label}</label>
+      <label className="mb-1 block text-slate-600">{label}</label>
       <input
         name={name}
         autoComplete={autoComplete}
@@ -29,7 +29,7 @@ export function InputField({ label, placeholder, value, defaultValue, type = 'te
         placeholder={placeholder}
         disabled={locked}
         onChange={onChange}
-        className={`h-12 w-full rounded-xl border border-slate-100 px-4 placeholder:text-slate-400 ${inputClass}`}
+        className={`h-12 w-full rounded-xl border border-slate-100 px-4 placeholder:text-slate-600 ${inputClass}`}
       />
     </div>
   );

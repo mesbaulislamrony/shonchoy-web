@@ -167,7 +167,7 @@ export function BokeyaContent() {
     <>
       <Header title="বকেয়া হিসাব" subtitle="কার কাছে কত পাবেন, কাকে কত দেবেন" backHref="/profile" />
 
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card className="">
           <div className="flex mb-4">
             <div className="flex-1">

@@ -7,8 +7,8 @@ import { ProgressBar } from '@/components/ui/ProgressBar';
 
 const categories = [
   { letter: 'খ', name: 'খাবার', amount: '৬,৮০০', tone: 'emerald' as const, progress: 68 },
-  { letter: 'ব', name: 'বিল ও রিচার্জ', amount: '৫,২০০', tone: 'orange' as const, progress: 52 },
-  { letter: 'য', name: 'যাতায়াত', amount: '৩,৫৪০', tone: 'sky' as const, progress: 35 },
+  { letter: 'ব', name: 'বিল ও রিচার্জ', amount: '৫,২০০', tone: 'emerald' as const, progress: 52 },
+  { letter: 'য', name: 'যাতায়াত', amount: '৩,৫৪০', tone: 'emerald' as const, progress: 35 },
   { letter: '+৫', name: 'আরও ৫টি বিষয়', amount: '৩,০০০', tone: 'slate' as const, progress: 30 },
 ];
 
@@ -23,10 +23,10 @@ export function HomeContent() {
   return (
     <>
       <Header title="মোট ব্যালেন্স" subtitle="৬৩,৪৫০ টাকা" />
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card>
           <h2 className="font-semibold">আজকের হিসাব</h2>
-          <div className="mt-4 flex text-center items-center justify-between gap-3">
+          <div className="mt-4 flex items-center justify-between gap-3 text-center">
             <div className="">
               <div className="">আয়</div>
               <div className="font-semibold text-emerald-700">৩০,০০০</div>
@@ -37,19 +37,19 @@ export function HomeContent() {
             </div>
             <div className="">
               <div className="">সঞ্চয়</div>
-              <div className="font-semibold text-red-600">২৯,৪৬০</div>
+              <div className="font-semibold text-emerald-700">২৯,৪৬০</div>
             </div>
           </div>
         </Card>
 
         <div className="mt-4 flex gap-3">
-          <Link href={ROUTES.deposit} className="flex py-4 flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md">
+          <Link href={ROUTES.deposit} className="flex flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white p-4 shadow-md">
             <ArrowUpToLine /> টাকা জমা
           </Link>
-          <Link href={ROUTES.withdraw} className="flex py-4 flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md">
+          <Link href={ROUTES.withdraw} className="flex flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white p-4 shadow-md">
             <ArrowUpToLine /> টাকা তুলুন
           </Link>
-          <Link href={ROUTES.transfer} className="flex py-4 flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white shadow-md">
+          <Link href={ROUTES.transfer} className="flex flex-1 flex-col items-center justify-center gap-1 rounded-xl bg-white p-4 shadow-md">
             <ArrowRightLeft /> ট্রান্সফার
           </Link>
         </div>
@@ -58,7 +58,7 @@ export function HomeContent() {
           <Card>
             <div className="flex items-center justify-between">
               <h2 className="font-semibold">এই মাসের খরচ</h2>
-              <span className="rounded-xl bg-red-100 px-2 py-1 text-xs font-semibold text-red-700">বাজেটের ৭৪%</span>
+              <span className="rounded-xl bg-red-600 px-2 py-1 text-xs font-semibold text-white">বাজেটের ৭৪%</span>
             </div>
             <div className="mt-1">৳ ১৮,৫৪০ / ২৫,০০০</div>
             <div className="mt-2">

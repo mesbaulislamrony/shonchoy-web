@@ -16,7 +16,7 @@ export function WithdrawContent() {
   return (
     <>
       <Header title="টাকা তুলুন" subtitle="ওয়ালেট থেকে টাকা উত্তোলন করুন" backHref="/home" />
-      <div className="-mt-12 mx-5">
+      <div className="-mt-4 mx-4">
         <Card>
           <div className="mb-2">কোন ওয়ালেট থেকে তুলবেন</div>
           <WalletPicker items={WALLETS} defaultIndex={selectedWallet} />
@@ -31,13 +31,13 @@ export function WithdrawContent() {
         </Card>
 
         <Card className="mt-4">
-          <div className="flex justify-between py-[10px]">
+          <div className="flex justify-between py-2">
             <span className="">উত্তোলনের পরিমাণ</span>
             <b className="text-slate-600">৬,০০০ টাকা</b>
           </div>
-          <div className="flex justify-between border-t border-slate-100 py-[10px]">
+          <div className="flex justify-between border-t border-slate-100 py-2">
             <span className="">উত্তোলনের পর বিকাশ ব্যালেন্স</span>
-            <b className="text-red-700">২২,৪০০ টাকা</b>
+            <b className="text-red-600">২২,৪০০ টাকা</b>
           </div>
         </Card>
 
