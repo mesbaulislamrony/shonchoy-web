@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { Avatar } from "@/components/ui/Avatar";
-import { Card } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
-import { ProgressBar } from "@/components/ui/ProgressBar";
-import { WalletPicker, WALLETS } from "@/components/ui/WalletPicker";
-import { InputField } from "@/components/ui/InputField";
+import { Avatar } from '@/components/ui/Avatar';
+import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
+import { ProgressBar } from '@/components/ui/ProgressBar';
+import { WalletPicker, WALLETS } from '@/components/ui/WalletPicker';
+import { InputField } from '@/components/ui/InputField';
 
 export function PaymentContent() {
   return (
@@ -32,19 +32,9 @@ export function PaymentContent() {
         <InputField label="পরিশোধের পরিমাণ" placeholder="২,০০০" />
         <div className="mb-2 mt-4">কোন ওয়ালেট থেকে পরিশোধ করবেন</div>
         <WalletPicker items={WALLETS} defaultIndex={0} tone="rose" />
-        <div className="mt-2 text-xs font-semibold text-red-600">
-          বিকাশ থেকে ২,০০০ টাকা কমবে
-        </div>
-        <InputField
-          className="mt-4"
-          label="তারিখ"
-          placeholder="আজ, ১৭ অক্টোবর ২০২৬"
-        />
-        <InputField
-          className="mt-4"
-          label="নোট (ঐচ্ছিক)"
-          placeholder="যেমন: কিস্তির টাকা"
-        />
+        <div className="mt-2 text-xs font-semibold text-red-600">বিকাশ থেকে ২,০০০ টাকা কমবে</div>
+        <InputField className="mt-4" label="তারিখ" placeholder="আজ, ১৭ অক্টোবর ২০২৬" />
+        <InputField className="mt-4" label="নোট (ঐচ্ছিক)" placeholder="যেমন: কিস্তির টাকা" />
       </Card>
 
       <Button variant="danger" type="submit">

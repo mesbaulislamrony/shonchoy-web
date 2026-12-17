@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { WalletPicker, WALLETS } from '@/components/ui/WalletPicker';
 import { InputField } from '@/components/ui/InputField';
 import { QuickAmounts } from '@/components/ui/QuickAmounts';
-import Section from "../section-layout";
+import Section from '../section-layout';
 
 export function WithdrawContent() {
   const [selectedWallet] = React.useState(0);

@@ -8,7 +8,7 @@ import { InputField } from '@/components/ui/InputField';
 import { QuickAmounts } from '@/components/ui/QuickAmounts';
 import { WalletPicker, WALLETS } from '@/components/ui/WalletPicker';
 import { ArrowDownUp } from 'lucide-react';
-import Section from "../section-layout";
+import Section from '../section-layout';
 
 export function WalletTransferContent() {
   const [selectedTo] = React.useState(0);

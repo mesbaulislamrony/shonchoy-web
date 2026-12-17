@@ -6,7 +6,6 @@ import { LinkButton } from '@/components/ui/LinkButton';
 import { ROUTES } from '@/lib/routes';
 import { Header } from '@/components/ui/Header';
 import { Card } from '@/components/ui/Card';
-import Section from "../section-layout";
 
 const CATEGORIES = [
   { letter: 'খ', name: 'খাবার', limit: 'মাসিক সীমা ৮,০০০ টাকা', tone: 'bg-emerald-100 text-emerald-700' },

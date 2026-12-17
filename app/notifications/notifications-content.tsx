@@ -1,6 +1,6 @@
 import { BackLink } from '@/components/ui/BackLink';
 import { ROUTES } from '@/lib/routes';
-import Section from "../section-layout";
+import Section from '../section-layout';
 
 type Notif = {
   title: string;

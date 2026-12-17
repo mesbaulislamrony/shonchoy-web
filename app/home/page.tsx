@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { HomeContent } from './home-content';
-import { Header } from "@/components/ui/Header";
+import { Header } from '@/components/ui/Header';
 import AppLayout from '../app-layout';
 
 export const metadata: Metadata = {

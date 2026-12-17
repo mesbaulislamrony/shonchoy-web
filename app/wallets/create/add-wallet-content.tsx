@@ -7,7 +7,7 @@ import { ColorPicker } from '@/components/ui/ColorPicker';
 import { InputField } from '@/components/ui/InputField';
 import { SwitchField } from '@/components/ui/SwitchField';
 import { Header } from '@/components/ui/Header';
-import Section from "../../section-layout";
+import Section from '../../section-layout';
 
 const COLORS = ['bg-red-600', 'bg-emerald-700', 'bg-emerald-100', 'bg-slate-300'];
 

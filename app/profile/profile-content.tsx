@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { SwitchField } from '@/components/ui/SwitchField';
 import { ROUTES } from '@/lib/routes';
 import { ChevronRight, Pencil } from 'lucide-react';
-import Section from "../section-layout";
+import Section from '../section-layout';
 
 export function ProfileContent() {
   const [notifications, setNotifications] = React.useState(true);

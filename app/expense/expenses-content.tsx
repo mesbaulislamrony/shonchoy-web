@@ -5,7 +5,7 @@ import { LinkButton } from '@/components/ui/LinkButton';
 import { ROUTES } from '@/lib/routes';
 import { Card } from '@/components/ui/Card';
 import { Header } from '@/components/ui/Header';
-import Section from "../section-layout";
+import Section from '../section-layout';
 
 const TABS = ['এই সপ্তাহ', 'গত ৭ দিন', 'এই মাস'];
 

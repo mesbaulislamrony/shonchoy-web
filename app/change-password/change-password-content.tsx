@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/Card';
 import { InputField } from '@/components/ui/InputField';
 import { ROUTES } from '@/lib/routes';
 import { Header } from '@/components/ui/Header';
-import Section from "../section-layout";
+import Section from '../section-layout';
 
 /** Change Password screen — pure presentational UI. */
 export function ChangePasswordContent() {

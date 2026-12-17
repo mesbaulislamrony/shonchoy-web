@@ -2,7 +2,7 @@ import { ROUTES } from '@/lib/routes';
 import Link from 'next/link';
 import { LinkButton } from '@/components/ui/LinkButton';
 import { Header } from '@/components/ui/Header';
-import Section from "../section-layout";
+import Section from '../section-layout';
 
 /** Wallets screen — pure presentational UI (no API / data logic). */
 export function WalletsContent() {

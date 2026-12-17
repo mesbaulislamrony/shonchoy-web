@@ -7,7 +7,6 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { InputField } from '@/components/ui/InputField';
 import { ColorPicker } from '@/components/ui/ColorPicker';
-import Section from "../../section-layout";
 
 const TYPE_TABS = ['খরচ', 'আয়'];
 const COLORS = ['bg-emerald-700', 'bg-emerald-100', 'bg-red-600', 'bg-slate-300'];

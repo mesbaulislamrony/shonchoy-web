@@ -17,51 +17,51 @@ export function MonthlyBudgetContent() {
 
   return (
     <>
-        <Card className="">
-          <InputField label="মাসিক বাজেট" placeholder="25,000" value={amount} onChange={(e) => setAmount(e.target.value)} />
-          <QuickAmounts selected={selectedQuick} onSelect={(i, a) => (setSelectedQuick(i), setAmount(a))} />
-          <div className="mt-4 rounded-xl bg-emerald-100 px-4 py-3 font-semibold text-emerald-700">দিনে গড়ে ৮৩৩ টাকা খরচ করতে পারবেন</div>
-        </Card>
+      <Card className="">
+        <InputField label="মাসিক বাজেট" placeholder="25,000" value={amount} onChange={(e) => setAmount(e.target.value)} />
+        <QuickAmounts selected={selectedQuick} onSelect={(i, a) => (setSelectedQuick(i), setAmount(a))} />
+        <div className="mt-4 rounded-xl bg-emerald-100 px-4 py-3 font-semibold text-emerald-700">দিনে গড়ে ৮৩৩ টাকা খরচ করতে পারবেন</div>
+      </Card>
 
-        <Card className="mt-4">
-          <div className="flex items-baseline justify-between">
-            <span className="">এই মাসের অবস্থা</span>
-            <span className="">১৮,৫৪০ / ২৫,০০০</span>
-          </div>
-          <div className="my-3 h-2 overflow-hidden rounded-full bg-slate-100">
-            <div className="h-full rounded-full bg-emerald-700" style={{ width: '74%' }} />
-          </div>
-          <div className="flex justify-between">
-            <span className="font-semibold text-emerald-700">খরচ ৭৪%</span>
-            <span className="font-semibold text-emerald-700">বাকি ২৬% (৬,৪৬০ টাকা)</span>
-          </div>
-        </Card>
+      <Card className="mt-4">
+        <div className="flex items-baseline justify-between">
+          <span className="">এই মাসের অবস্থা</span>
+          <span className="">১৮,৫৪০ / ২৫,০০০</span>
+        </div>
+        <div className="my-3 h-2 overflow-hidden rounded-full bg-slate-100">
+          <div className="h-full rounded-full bg-emerald-700" style={{ width: '74%' }} />
+        </div>
+        <div className="flex justify-between">
+          <span className="font-semibold text-emerald-700">খরচ ৭৪%</span>
+          <span className="font-semibold text-emerald-700">বাকি ২৬% (৬,৪৬০ টাকা)</span>
+        </div>
+      </Card>
 
-        <Card className="mt-4">
-          <div className="flex items-center gap-3 pb-3">
-            <div className="flex-1">
-              <div className="">সতর্কবার্তা পান</div>
-              <div className="text-xs">বাজেটের কতটা খরচ হলে জানাবো</div>
-            </div>
-            <SwitchField checked={true} onChange={() => {}} label="চালু" />
+      <Card className="mt-4">
+        <div className="flex items-center gap-3 pb-3">
+          <div className="flex-1">
+            <div className="">সতর্কবার্তা পান</div>
+            <div className="text-xs">বাজেটের কতটা খরচ হলে জানাবো</div>
           </div>
-          <div className="flex gap-3 pb-3">
-            {THRESHOLDS.map((t, i) => (
-              <span key={t} onClick={() => setSelectedThreshold(i)} className={i === selectedThreshold ? 'cursor-pointer rounded-xl px-3 py-2 bg-emerald-100 text-emerald-700' : 'cursor-pointer rounded-xl px-3 py-2 bg-slate-100'}>
-                {t}
-              </span>
-            ))}
+          <SwitchField checked={true} onChange={() => {}} label="চালু" />
+        </div>
+        <div className="flex gap-3 pb-3">
+          {THRESHOLDS.map((t, i) => (
+            <span key={t} onClick={() => setSelectedThreshold(i)} className={i === selectedThreshold ? 'cursor-pointer rounded-xl px-3 py-2 bg-emerald-100 text-emerald-700' : 'cursor-pointer rounded-xl px-3 py-2 bg-slate-100'}>
+              {t}
+            </span>
+          ))}
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="flex-1">
+            <div className="flex-1">প্রতি মাসে একই বাজেট</div>
+            <div className="text-xs">নতুন মাসে নিজে থেকে চালু হবে</div>
           </div>
-          <div className="flex items-center gap-3">
-            <div className="flex-1">
-              <div className="flex-1">প্রতি মাসে একই বাজেট</div>
-              <div className="text-xs">নতুন মাসে নিজে থেকে চালু হবে</div>
-            </div>
-            <SwitchField checked={true} onChange={() => {}} label="চালু" />
-          </div>
-        </Card>
+          <SwitchField checked={true} onChange={() => {}} label="চালু" />
+        </div>
+      </Card>
 
-        <Button type="submit">সংরক্ষণ করুন</Button>
+      <Button type="submit">সংরক্ষণ করুন</Button>
     </>
   );
 }

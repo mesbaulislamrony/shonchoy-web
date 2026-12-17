@@ -5,7 +5,7 @@ import { ROUTES } from '@/lib/routes';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { InputField } from '@/components/ui/InputField';
-import Section from "../../section-layout";
+import Section from '../../section-layout';
 
 export function EditProfileContent() {
   return (

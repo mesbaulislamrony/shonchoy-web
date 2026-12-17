@@ -8,7 +8,7 @@ import { InputField } from '@/components/ui/InputField';
 import { CategoryPicker } from '@/components/ui/CategoryPicker';
 import { QuickAmounts } from '@/components/ui/QuickAmounts';
 import { WalletPicker, WALLETS } from '@/components/ui/WalletPicker';
-import Section from "../section-layout";
+import Section from '../section-layout';
 
 const CATEGORIES = ['বেতন', 'ব্যবসা', 'উপহার', 'অন্যান্য'];
 

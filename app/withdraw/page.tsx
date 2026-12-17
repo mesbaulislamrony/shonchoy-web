@@ -12,7 +12,7 @@ export default function WithdrawPage() {
     <AppLayout>
       <Header title="টাকা তুলুন" subtitle="ওয়ালেট থেকে টাকা উত্তোলন করুন" backHref="/home" />
       <section className="-mt-4 px-2">
-      <WithdrawContent />
+        <WithdrawContent />
       </section>
     </AppLayout>
   );
