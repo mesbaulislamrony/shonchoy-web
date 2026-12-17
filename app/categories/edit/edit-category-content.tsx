@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { InputField } from '@/components/ui/InputField';
 import { ColorPicker } from '@/components/ui/ColorPicker';
+import Section from "../../section-layout";
 
 const TYPE_TABS = ['খরচ', 'আয়'];
 const COLORS = ['bg-emerald-700', 'bg-emerald-100', 'bg-red-600', 'bg-slate-300'];
@@ -17,26 +18,23 @@ export function EditCategoryContent() {
 
   return (
     <>
-      <Header title="বিষয় সম্পাদনা" subtitle="ধরন, নাম আর রঙ দিয়ে বিষয় সম্পাদনা" backHref={ROUTES.categories} />
-      <div className="-mt-4 mx-4">
-        <Card>
-          <div className="mb-2 mt-4">বিষয়ের ধরন</div>
-          <div className="flex gap-3 rounded-xl bg-slate-100 p-1">
-            {TYPE_TABS.map((t, i) => (
-              <button key={t} type="button" onClick={() => setSelectedType(i)} className={`flex h-12 flex-1 items-center justify-center rounded-xl font-semibold ${i === selectedType ? 'bg-emerald-700 text-white' : 'text-slate-600'}`}>
-                {t}
-              </button>
-            ))}
-          </div>
+      <Card>
+        <div className="mb-2 mt-4">বিষয়ের ধরন</div>
+        <div className="flex gap-3 rounded-xl bg-slate-100 p-1">
+          {TYPE_TABS.map((t, i) => (
+            <button key={t} type="button" onClick={() => setSelectedType(i)} className={`flex h-12 flex-1 items-center justify-center rounded-xl font-semibold ${i === selectedType ? 'bg-emerald-700 text-white' : 'text-slate-600'}`}>
+              {t}
+            </button>
+          ))}
+        </div>
 
-          <InputField label="বিষয়ের নাম" placeholder="যেমন: ঘর ভাড়া" />
-          <InputField label="মাসিক সীমা (ঐচ্ছিক)" placeholder="০ টাকা" />
-          <div className="mb-2 mt-4">বিষয়ের রঙ</div>
-          <ColorPicker colors={COLORS} defaultIndex={selectedColor} />
-        </Card>
+        <InputField label="বিষয়ের নাম" placeholder="যেমন: ঘর ভাড়া" />
+        <InputField label="মাসিক সীমা (ঐচ্ছিক)" placeholder="০ টাকা" />
+        <div className="mb-2 mt-4">বিষয়ের রঙ</div>
+        <ColorPicker colors={COLORS} defaultIndex={selectedColor} />
+      </Card>
 
-        <Button type="submit">বিষয় যোগ করুন</Button>
-      </div>
+      <Button type="submit">বিষয় যোগ করুন</Button>
     </>
   );
 }

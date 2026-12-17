@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { InputField } from '@/components/ui/InputField';
 import { CategoryPicker } from '@/components/ui/CategoryPicker';
 import { QuickAmounts } from '@/components/ui/QuickAmounts';
+import Section from "../../section-layout";
 
 const CATEGORIES = [
   { letter: 'খ', name: 'খাবার', tone: 'bg-emerald-100 text-emerald-700' },
@@ -27,26 +28,23 @@ export function AddExpenseContent() {
 
   return (
     <>
-      <Header title="খরচ যোগ করুন" subtitle="কত টাকা, কোন বিষয়ে খরচ করলেন লিখে রাখুন" backHref={ROUTES.expense} />
-      <div className="-mt-4 mx-4">
-        <Card>
-          <InputField label="খরচের পরিমাণ" placeholder="৫০০" value={amount} onChange={(e) => setAmount(e.target.value)} />
-          <QuickAmounts selected={selectedQuick} onSelect={(i, a) => (setSelectedQuick(i), setAmount(a))} />
-          <InputField className="mt-4" label="ফি (ঐচ্ছিক)" placeholder="০ টাকা" />
-          <div className="mt-2 text-xs">ফি থাকলে খরচের হিসাবে যোগ হবে</div>
-        </Card>
-        <Card className="mt-4">
-          <div className="mb-2">কোন বিষয়ে খরচ</div>
-          <CategoryPicker categories={CATEGORIES} selected={selectedCategory} onSelect={setSelectedCategory} />
-        </Card>
+      <Card>
+        <InputField label="খরচের পরিমাণ" placeholder="৫০০" value={amount} onChange={(e) => setAmount(e.target.value)} />
+        <QuickAmounts selected={selectedQuick} onSelect={(i, a) => (setSelectedQuick(i), setAmount(a))} />
+        <InputField className="mt-4" label="ফি (ঐচ্ছিক)" placeholder="০ টাকা" />
+        <div className="mt-2 text-xs">ফি থাকলে খরচের হিসাবে যোগ হবে</div>
+      </Card>
+      <Card className="mt-4">
+        <div className="mb-2">কোন বিষয়ে খরচ</div>
+        <CategoryPicker categories={CATEGORIES} selected={selectedCategory} onSelect={setSelectedCategory} />
+      </Card>
 
-        <Card className="mt-4">
-          <InputField label="তারিখ" placeholder="আজ" />
-          <InputField className="mt-4" label="নোট (ঐচ্ছিক)" placeholder="যেমন: দুপুরের খাবার" />
-          <div className="mt-4 rounded-xl bg-emerald-100 px-4 py-3 font-semibold text-emerald-700">এই খরচের পর মাসের বাজেট বাকি থাকবে ৫,৯৬০ টাকা</div>
-        </Card>
-        <Button type="submit">খরচ সংরক্ষণ করুন</Button>
-      </div>
+      <Card className="mt-4">
+        <InputField label="তারিখ" placeholder="আজ" />
+        <InputField className="mt-4" label="নোট (ঐচ্ছিক)" placeholder="যেমন: দুপুরের খাবার" />
+        <div className="mt-4 rounded-xl bg-emerald-100 px-4 py-3 font-semibold text-emerald-700">এই খরচের পর মাসের বাজেট বাকি থাকবে ৫,৯৬০ টাকা</div>
+      </Card>
+      <Button type="submit">খরচ সংরক্ষণ করুন</Button>
     </>
   );
 }

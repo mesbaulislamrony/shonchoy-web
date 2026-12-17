@@ -10,7 +10,7 @@ import { PasswordField } from '@/components/ui/PasswordField';
 export function SignUpForm() {
   return (
     <>
-      <header className="rounded-xl bg-emerald-700 px-4 pb-4 pt-4 text-white">
+      <header className="rounded-b-xl bg-emerald-700 px-4 pb-24 pt-4 text-white">
         <div className="flex items-center gap-3">
           <Wallet aria-hidden="true" />
           <h1 className="flex-1 text-lg font-semibold">অ্যাকাউন্ট খুলুন</h1>

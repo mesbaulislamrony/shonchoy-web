@@ -165,73 +165,69 @@ export function BokeyaContent() {
 
   return (
     <>
-      <Header title="বকেয়া হিসাব" subtitle="কার কাছে কত পাবেন, কাকে কত দেবেন" backHref="/profile" />
+      <Card className="-mt-4 px-4">
+        <div className="flex mb-4">
+          <div className="flex-1">
+            <div className="">মোট পাওনা</div>
+            <div className="text-lg font-semibold text-emerald-700">৪২,৫০০ টাকা</div>
+          </div>
+          <div className="flex-1 border-l border-slate-100 pl-4">
+            <div className="">মোট দেনা</div>
+            <div className="text-lg font-semibold text-red-600">১৮,২০০ টাকা</div>
+          </div>
+        </div>
+        <div className="mb-4 flex h-2 overflow-hidden rounded-full bg-slate-100">
+          <div className="h-2 w-full bg-emerald-700" style={{ width: '70%' }} />
+          <div className="h-2 w-full bg-red-600" style={{ width: '30%' }} />
+        </div>
+        <div className="mb-4 flex items-center justify-between">
+          <span className="">আপনি পাবেন</span>
+          <b className="font-semibold text-emerald-700">+২৪,৩০০ টাকা</b>
+        </div>
+        <Segmented options={options} activeIndex={tab} onChange={setTab} tone={isPayable ? 'rose' : 'emerald'} />
+      </Card>
 
-      <div className="-mt-4 mx-4">
-        <Card className="">
-          <div className="flex mb-4">
+      {items.map((it, idx) => (
+        <Card key={idx} className="mt-4">
+          <div className="flex items-center gap-3">
+            <Avatar letter={it.initial} tone={it.avatarTone} />
             <div className="flex-1">
-              <div className="">মোট পাওনা</div>
-              <div className="text-lg font-semibold text-emerald-700">৪২,৫০০ টাকা</div>
+              <div className="font-semibold">{it.name}</div>
+              <div className={it.subLate ? 'text-xs font-semibold text-red-600' : 'text-xs'}>{it.sub}</div>
             </div>
-            <div className="flex-1 border-l border-slate-100 pl-4">
-              <div className="">মোট দেনা</div>
-              <div className="text-lg font-semibold text-red-600">১৮,২০০ টাকা</div>
+            <div className="flex flex-col items-end">
+              <div className="text-xs">{it.amountLabel}</div>
+              <div className={it.amountTone === 'emerald' ? ' font-semibold text-emerald-700' : it.amountTone === 'rose' ? ' font-semibold text-red-600' : ' font-semibold'}>{it.amount}</div>
             </div>
           </div>
-          <div className="mb-4 flex h-2 overflow-hidden rounded-full bg-slate-100">
-            <div className="h-2 w-full bg-emerald-700" style={{ width: '70%' }} />
-            <div className="h-2 w-full bg-red-600" style={{ width: '30%' }} />
+          <div className="mt-3 flex items-center justify-between">
+            <span className="text-xs">{it.paid}</span>
+            <Tag tone={it.badgeTone}>{it.badge}</Tag>
           </div>
-          <div className="mb-4 flex items-center justify-between">
-            <span className="">আপনি পাবেন</span>
-            <b className="font-semibold text-emerald-700">+২৪,৩০০ টাকা</b>
+          <div className="mt-2">
+            <ProgressBar percent={it.progress} tone={isPayable ? 'rose' : 'emerald'} />
           </div>
-          <Segmented options={options} activeIndex={tab} onChange={setTab} tone={isPayable ? 'rose' : 'emerald'} />
+          {it.buttons && (
+            <div className="mt-3 flex gap-3">
+              <Link
+                href={ROUTES.bokeyaPayment}
+                type="button"
+                className={
+                  isPayable
+                    ? 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-red-600 px-4 font-semibold text-white'
+                    : 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-700 px-4 font-semibold text-white'
+                }>
+                {it.buttonLabel}
+              </Link>
+              <button type="button" className="flex h-12 flex-1 items-center justify-center gap-3 rounded-xl border border-slate-100 bg-white px-4 font-semibold">
+                <BellRing />
+                রিমাইন্ডার
+              </button>
+            </div>
+          )}
         </Card>
-
-        {items.map((it, idx) => (
-          <Card key={idx} className="mt-4">
-            <div className="flex items-center gap-3">
-              <Avatar letter={it.initial} tone={it.avatarTone} />
-              <div className="flex-1">
-                <div className="font-semibold">{it.name}</div>
-                <div className={it.subLate ? 'text-xs font-semibold text-red-600' : 'text-xs'}>{it.sub}</div>
-              </div>
-              <div className="flex flex-col items-end">
-                <div className="text-xs">{it.amountLabel}</div>
-                <div className={it.amountTone === 'emerald' ? ' font-semibold text-emerald-700' : it.amountTone === 'rose' ? ' font-semibold text-red-600' : ' font-semibold'}>{it.amount}</div>
-              </div>
-            </div>
-            <div className="mt-3 flex items-center justify-between">
-              <span className="text-xs">{it.paid}</span>
-              <Tag tone={it.badgeTone}>{it.badge}</Tag>
-            </div>
-            <div className="mt-2">
-              <ProgressBar percent={it.progress} tone={isPayable ? 'rose' : 'emerald'} />
-            </div>
-            {it.buttons && (
-              <div className="mt-3 flex gap-3">
-                <Link
-                  href={ROUTES.bokeyaPayment}
-                  type="button"
-                  className={
-                    isPayable
-                      ? 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-red-600 px-4 font-semibold text-white'
-                      : 'inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-700 px-4 font-semibold text-white'
-                  }>
-                  {it.buttonLabel}
-                </Link>
-                <button type="button" className="flex h-12 flex-1 items-center justify-center gap-3 rounded-xl border border-slate-100 bg-white px-4 font-semibold">
-                  <BellRing />
-                  রিমাইন্ডার
-                </button>
-              </div>
-            )}
-          </Card>
-        ))}
-        <LinkButton href={ROUTES.bokeyaCreate}>নতুন বকেয়া যোগ করুন</LinkButton>
-      </div>
+      ))}
+      <LinkButton href={ROUTES.bokeyaCreate}>নতুন বকেয়া যোগ করুন</LinkButton>
     </>
   );
 }

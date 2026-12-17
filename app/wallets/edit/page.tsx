@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { EditWalletContent } from './edit-wallet-content';
+import { Header } from '@/components/ui/Header';
 import AppLayout from '../../app-layout';
 
 export const metadata: Metadata = {
@@ -9,7 +10,10 @@ export const metadata: Metadata = {
 export default function EditWalletPage() {
   return (
     <AppLayout>
-      <EditWalletContent />
+      <Header title="ওয়ালেট সম্পাদনা" subtitle="নাম, নম্বর, রঙ আর প্রধান ওয়ালেট বদলাতে পারবেন" backHref="/wallets" />
+      <section className="-mt-4 px-2">
+        <EditWalletContent />
+      </section>
     </AppLayout>
   );
 }

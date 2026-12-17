@@ -13,7 +13,7 @@ type HeaderProps = {
 
 export function Header({ title, subtitle, backHref, right }: HeaderProps) {
   return (
-    <header className="rounded-xl bg-emerald-700 px-4 pb-4 pt-4 text-white">
+    <header className="rounded-b-xl bg-emerald-700 px-4 pb-24 pt-4 text-white">
       <div className="flex items-center gap-3">
         {backHref && <BackLinkComponent href={backHref} />}
         <h1 className="flex-1 text-lg font-semibold">{title}</h1>

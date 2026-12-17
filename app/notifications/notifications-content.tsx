@@ -1,5 +1,6 @@
 import { BackLink } from '@/components/ui/BackLink';
 import { ROUTES } from '@/lib/routes';
+import Section from "../section-layout";
 
 type Notif = {
   title: string;
@@ -61,7 +62,7 @@ export function NotificationsContent() {
         <div className="mt-3">২টি নতুন নোটিফিকেশন আছে</div>
       </header>
 
-      <div className="mx-4 -mt-4">
+      <Section>
         {NOTIFICATIONS.map((n) => (
           <div key={n.title + n.time} className={`mt-2 rounded-xl px-4 py-4 shadow-md ${n.isNew ? 'bg-emerald-50' : 'bg-white'}`}>
             <div className="flex items-center justify-between gap-3">
@@ -74,7 +75,7 @@ export function NotificationsContent() {
             <div className="mt-1 text-xs">{n.body}</div>
           </div>
         ))}
-      </div>
+      </Section>
     </>
   );
 }

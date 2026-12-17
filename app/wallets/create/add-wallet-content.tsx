@@ -7,6 +7,7 @@ import { ColorPicker } from '@/components/ui/ColorPicker';
 import { InputField } from '@/components/ui/InputField';
 import { SwitchField } from '@/components/ui/SwitchField';
 import { Header } from '@/components/ui/Header';
+import Section from "../../section-layout";
 
 const COLORS = ['bg-red-600', 'bg-emerald-700', 'bg-emerald-100', 'bg-slate-300'];
 
@@ -16,28 +17,24 @@ export function AddWalletContent() {
 
   return (
     <>
-      <Header title="নতুন ওয়ালেট যোগ করুন" subtitle="ওয়ালেটের নাম ও নম্বর দিয়ে যুক্ত করুন" backHref="/wallets" />
+      <Card>
+        <div className="flex flex-col gap-3">
+          <InputField label="ওয়ালেটের নাম" type="text" name="name" placeholder="যেমন: আমার বিকাশ" />
+          <InputField label="অ্যাকাউন্ট নম্বর" type="tel" name="accountNumber" placeholder="০১XXXXXXXXX" />
+          <InputField label="শুরুর ব্যালেন্স (ঐচ্ছিক)" type="text" name="balance" placeholder="০ টাকা" />
+          <div className="text-xs">শুধু ওয়ালেট বানানোর সময় দেওয়া যায়। পরে বদলাতে চাইলে জমা, উত্তোলন বা ট্রান্সফার করতে হবে</div>
+          <ColorPicker label="ওয়ালেটের রঙ (তালিকায় আলাদা করে চেনার জন্য)" colors={COLORS} defaultIndex={selectedColor} />
+        </div>
+      </Card>
 
-      <div className="-mt-4 mx-4">
-        <Card>
-          <div className="flex flex-col gap-3">
-            <InputField label="ওয়ালেটের নাম" type="text" name="name" placeholder="যেমন: আমার বিকাশ" />
-            <InputField label="অ্যাকাউন্ট নম্বর" type="tel" name="accountNumber" placeholder="০১XXXXXXXXX" />
-            <InputField label="শুরুর ব্যালেন্স (ঐচ্ছিক)" type="text" name="balance" placeholder="০ টাকা" />
-            <div className="text-xs">শুধু ওয়ালেট বানানোর সময় দেওয়া যায়। পরে বদলাতে চাইলে জমা, উত্তোলন বা ট্রান্সফার করতে হবে</div>
-            <ColorPicker label="ওয়ালেটের রঙ (তালিকায় আলাদা করে চেনার জন্য)" colors={COLORS} defaultIndex={selectedColor} />
-          </div>
-        </Card>
+      <Card className="mt-4">
+        <div className="flex items-center justify-between">
+          <span className="font-semibold">প্রধান ওয়ালেট হিসেবে সেট করুন</span>
+          <SwitchField checked={principal} onChange={setPrincipal} label="প্রধান ওয়ালেট হিসেবে সেট করুন" />
+        </div>
+      </Card>
 
-        <Card className="mt-4">
-          <div className="flex items-center justify-between">
-            <span className="font-semibold">প্রধান ওয়ালেট হিসেবে সেট করুন</span>
-            <SwitchField checked={principal} onChange={setPrincipal} label="প্রধান ওয়ালেট হিসেবে সেট করুন" />
-          </div>
-        </Card>
-
-        <Button type="button">ওয়ালেট যোগ করুন</Button>
-      </div>
+      <Button type="button">ওয়ালেট যোগ করুন</Button>
     </>
   );
 }

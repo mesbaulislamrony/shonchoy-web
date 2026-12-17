@@ -8,6 +8,7 @@ import { InputField } from '@/components/ui/InputField';
 import { CategoryPicker } from '@/components/ui/CategoryPicker';
 import { QuickAmounts } from '@/components/ui/QuickAmounts';
 import { WalletPicker, WALLETS } from '@/components/ui/WalletPicker';
+import Section from "../section-layout";
 
 const CATEGORIES = ['বেতন', 'ব্যবসা', 'উপহার', 'অন্যান্য'];
 
@@ -19,33 +20,30 @@ export function DepositContent() {
 
   return (
     <>
-      <Header title="টাকা জমা দিন" subtitle="ওয়ালেটে টাকা যোগ করুন" backHref="/home" />
-      <div className="-mt-4 mx-4">
-        <Card>
-          <div className="mb-2">কোন ওয়ালেটে জমা হবে</div>
-          <WalletPicker items={WALLETS} defaultIndex={selectedWallet} />
-          <InputField className="mt-4" label="জমার পরিমাণ" placeholder="৬,০০০" value={amount} onChange={(e) => setAmount(e.target.value)} />
-          <QuickAmounts selected={selectedQuick} onSelect={(i, a) => (setSelectedQuick(i), setAmount(a))} />
-        </Card>
-        <Card className="mt-4">
-          <div className="mb-2">আয়ের বিষয়</div>
-          <CategoryPicker categories={CATEGORIES} selected={selectedCategory} onSelect={setSelectedCategory} />
-          <InputField className="mt-4" label="তারিখ ও সময়" placeholder="আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM" />
-          <InputField className="mt-4" label="নোট (ঐচ্ছিক)" placeholder="যেমন: অক্টোবর মাসের বেতন" />
-        </Card>
-        <Card className="mt-4">
-          <div className="flex justify-between py-2">
-            <span className="">জমার পরিমাণ</span>
-            <b className="text-slate-600">৬,০০০ টাকা</b>
-          </div>
-          <div className="flex justify-between border-t border-slate-100 py-2">
-            <span className="">জমার পর বিকাশ ব্যালেন্স</span>
-            <b className="text-emerald-700">৩৪,৪০০ টাকা</b>
-          </div>
-        </Card>
+      <Card>
+        <div className="mb-2">কোন ওয়ালেটে জমা হবে</div>
+        <WalletPicker items={WALLETS} defaultIndex={selectedWallet} />
+        <InputField className="mt-4" label="জমার পরিমাণ" placeholder="৬,০০০" value={amount} onChange={(e) => setAmount(e.target.value)} />
+        <QuickAmounts selected={selectedQuick} onSelect={(i, a) => (setSelectedQuick(i), setAmount(a))} />
+      </Card>
+      <Card className="mt-4">
+        <div className="mb-2">আয়ের বিষয়</div>
+        <CategoryPicker categories={CATEGORIES} selected={selectedCategory} onSelect={setSelectedCategory} />
+        <InputField className="mt-4" label="তারিখ ও সময়" placeholder="আজ, ১৮ অক্টোবর ২০২৬, ১০:০০ AM" />
+        <InputField className="mt-4" label="নোট (ঐচ্ছিক)" placeholder="যেমন: অক্টোবর মাসের বেতন" />
+      </Card>
+      <Card className="mt-4">
+        <div className="flex justify-between py-2">
+          <span className="">জমার পরিমাণ</span>
+          <b className="text-slate-600">৬,০০০ টাকা</b>
+        </div>
+        <div className="flex justify-between border-t border-slate-100 py-2">
+          <span className="">জমার পর বিকাশ ব্যালেন্স</span>
+          <b className="text-emerald-700">৩৪,৪০০ টাকা</b>
+        </div>
+      </Card>
 
-        <Button type="submit">টাকা জমা দিন</Button>
-      </div>
+      <Button type="submit">টাকা জমা দিন</Button>
     </>
   );
 }

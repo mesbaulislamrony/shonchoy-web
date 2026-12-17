@@ -17,9 +17,6 @@ export function MonthlyBudgetContent() {
 
   return (
     <>
-      <Header title="মাসিক বাজেট" subtitle="প্রতি মাসে কত টাকা খরচ করবেন ঠিক করুন" backHref="/profile" />
-
-      <div className="-mt-4 mx-4">
         <Card className="">
           <InputField label="মাসিক বাজেট" placeholder="25,000" value={amount} onChange={(e) => setAmount(e.target.value)} />
           <QuickAmounts selected={selectedQuick} onSelect={(i, a) => (setSelectedQuick(i), setAmount(a))} />
@@ -65,7 +62,6 @@ export function MonthlyBudgetContent() {
         </Card>
 
         <Button type="submit">সংরক্ষণ করুন</Button>
-      </div>
     </>
   );
 }

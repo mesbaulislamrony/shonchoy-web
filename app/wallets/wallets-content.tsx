@@ -2,6 +2,7 @@ import { ROUTES } from '@/lib/routes';
 import Link from 'next/link';
 import { LinkButton } from '@/components/ui/LinkButton';
 import { Header } from '@/components/ui/Header';
+import Section from "../section-layout";
 
 /** Wallets screen — pure presentational UI (no API / data logic). */
 export function WalletsContent() {
@@ -42,30 +43,27 @@ export function WalletsContent() {
 
   return (
     <>
-      <Header title="আমার ওয়ালেট" subtitle="৬৩,৪৫০ টাকা" />
-      <div className="-mt-4 mx-4">
-        {wallets.map((w) => (
-          <div key={w.name} className="mt-3 flex items-center gap-3 rounded-xl bg-white p-4 shadow-md">
-            <div className={`flex h-12 w-12 items-center justify-center rounded-full text-lg font-semibold ${w.tone}`}>{w.letter}</div>
-            <div className="flex-1">
-              <div className="font-semibold">
-                {w.name}
-                {w.principal && <span className="ml-2 rounded-xl bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-700">প্রধান</span>}
-              </div>
-              <div className="text-xs">•••• {w.last4}</div>
+      {wallets.map((w) => (
+        <div key={w.name} className="mb-3 flex items-center gap-3 rounded-xl bg-white p-4 shadow-md">
+          <div className={`flex h-12 w-12 items-center justify-center rounded-full text-lg font-semibold ${w.tone}`}>{w.letter}</div>
+          <div className="flex-1">
+            <div className="font-semibold">
+              {w.name}
+              {w.principal && <span className="ml-2 rounded-xl bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-700">প্রধান</span>}
             </div>
-            <div className="text-right">
-              <div className="text-xs">ব্যালেন্স</div>
-              <b className="text-lg">{w.balance}</b>
-            </div>
-            <Link href={ROUTES.walletEdit} aria-label="আরও অপশন" className="flex size-12 items-center justify-center">
-              ⋮
-            </Link>
+            <div className="text-xs">•••• {w.last4}</div>
           </div>
-        ))}
+          <div className="text-right">
+            <div className="text-xs">ব্যালেন্স</div>
+            <b className="text-lg">{w.balance}</b>
+          </div>
+          <Link href={ROUTES.walletEdit} aria-label="আরও অপশন" className="flex size-12 items-center justify-center">
+            ⋮
+          </Link>
+        </div>
+      ))}
 
-        <LinkButton href={ROUTES.walletCreate}>+ নতুন ওয়ালেট যোগ করুন</LinkButton>
-      </div>
+      <LinkButton href={ROUTES.walletCreate}>+ নতুন ওয়ালেট যোগ করুন</LinkButton>
     </>
   );
 }
